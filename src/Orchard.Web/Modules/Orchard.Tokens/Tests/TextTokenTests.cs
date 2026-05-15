@@ -1,8 +1,10 @@
-﻿using System.Web;
+using System.Web;
 using Autofac;
 using NUnit.Framework;
 using Orchard.Tokens.Implementation;
 using Orchard.Tokens.Providers;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tokens.Tests {
     [TestFixture]

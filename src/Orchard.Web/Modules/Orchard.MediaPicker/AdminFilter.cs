@@ -1,7 +1,8 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using Orchard.Mvc.Filters;
 using Orchard.UI.Resources;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaPicker {
     public class AdminFilter : FilterProvider, IResultFilter {

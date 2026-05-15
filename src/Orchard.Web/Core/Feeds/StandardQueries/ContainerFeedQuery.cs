@@ -1,5 +1,4 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using System.Xml.Linq;
 using Orchard.ContentManagement;
 using Orchard.Core.Common.Models;
@@ -7,6 +6,8 @@ using Orchard.Core.Feeds.Models;
 using Orchard.Core.Feeds.StandardBuilders;
 using Orchard.Mvc.Extensions;
 using Orchard.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Feeds.StandardQueries
 {

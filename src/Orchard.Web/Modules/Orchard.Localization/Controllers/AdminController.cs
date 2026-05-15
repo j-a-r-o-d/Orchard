@@ -1,12 +1,13 @@
-﻿using Orchard.ContentManagement;
+using Orchard.ContentManagement;
 using Orchard.Core.Contents;
 using Orchard.DisplayManagement;
 using Orchard.Localization.Models;
 using Orchard.Localization.Services;
 using Orchard.UI.Notify;
 using System;
-using System.Web.Mvc;
 using System.Linq;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Localization.Controllers
 {

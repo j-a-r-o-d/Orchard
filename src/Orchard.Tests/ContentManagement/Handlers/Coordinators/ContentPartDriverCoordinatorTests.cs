@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Autofac;
 using Moq;
@@ -10,6 +10,8 @@ using Orchard.ContentManagement.Handlers;
 using Orchard.ContentManagement.MetaData;
 using Orchard.DisplayManagement;
 using Orchard.DisplayManagement.Implementation;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement.Handlers.Coordinators {
     [TestFixture]

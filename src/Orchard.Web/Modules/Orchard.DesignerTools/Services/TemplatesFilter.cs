@@ -1,9 +1,11 @@
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.DisplayManagement;
 using Orchard.Mvc.Filters;
 using Orchard.Security;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.DesignerTools.Services {
     public class TemplatesFilter : FilterProvider, IResultFilter {

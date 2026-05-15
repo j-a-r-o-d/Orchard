@@ -1,20 +1,22 @@
-using System.Web;
-using System.Web.Routing;
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
+using System.Threading.Tasks;
+
 
 namespace Orchard.Specs.Hosting.Orchard.Web
 {
-    public class HelloYetAgainHandler : IRouteHandler, IHttpHandler
-    {
-        public IHttpHandler GetHttpHandler(RequestContext requestContext)
+    public class HelloYetAgainHandler     {
+RequestDelegate _next = null;        public IHttpHandler GetHttpHandler(RequestContext requestContext)
         {
             return this;
         }
-
-        public void ProcessRequest(HttpContext context)
+public asyncTask Invoke(HttpContext context)
         {
             context.Response.Write("Hello yet again");
         }
 
         public bool IsReusable { get { return false; } }
-    }
+publicHelloYetAgainHandler(RequestDelegatenext){}    }
 }

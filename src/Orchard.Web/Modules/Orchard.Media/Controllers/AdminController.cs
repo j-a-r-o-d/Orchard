@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.Localization;
 using Orchard.Logging;
@@ -9,6 +8,8 @@ using Orchard.Media.Services;
 using Orchard.Media.ViewModels;
 using Orchard.Mvc;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Media.Controllers {
     [ValidateInput(false)]

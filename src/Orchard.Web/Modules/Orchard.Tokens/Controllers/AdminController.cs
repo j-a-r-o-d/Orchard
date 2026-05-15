@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Themes;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Tokens.Controllers {
     public class AdminController : Controller {

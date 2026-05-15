@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Autofac;
@@ -14,6 +14,8 @@ using Orchard.FileSystems.Dependencies;
 using Orchard.FileSystems.VirtualPath;
 using Orchard.Services;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.Loaders {
     [TestFixture]

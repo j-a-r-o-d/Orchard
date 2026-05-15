@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Web.Mvc;
 using System.Web.Security;
 using Orchard.ContentManagement;
 using Orchard.Localization;
@@ -18,6 +17,8 @@ using Orchard.Users.Events;
 using Orchard.Users.Models;
 using Orchard.Users.Services;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Users.Controllers {
     [HandleError, Themed]

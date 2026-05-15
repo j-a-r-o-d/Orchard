@@ -1,5 +1,4 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using Orchard.ContentManagement;
 using Orchard.DynamicForms.Helpers;
 using Orchard.DynamicForms.Services;
@@ -11,6 +10,8 @@ using Orchard.Tokens;
 using Orchard.UI.Notify;
 using Orchard.Utility.Extensions;
 using IController = Orchard.DynamicForms.Services.IController;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.DynamicForms.Controllers {
     public class FormController : Controller, IController, IUpdateModel {

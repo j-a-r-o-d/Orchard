@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Threading;
 using Autofac;
@@ -36,6 +36,8 @@ using Orchard.UI.PageClass;
 using Orchard.Users.Handlers;
 using Orchard.Users.Models;
 using Orchard.Users.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Users.Services
 {

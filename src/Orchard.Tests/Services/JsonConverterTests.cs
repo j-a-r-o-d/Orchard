@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using NUnit.Framework;
 using Newtonsoft.Json.Linq;
 using Orchard.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Services {
 

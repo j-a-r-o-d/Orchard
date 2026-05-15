@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Orchard.Caching;
@@ -11,9 +11,6 @@ using Orchard.Utility;
 using Orchard.Utility.Extensions;
 using Orchard.Exceptions;
 using System.Diagnostics;
-using NHibernate.Cfg;
-using NHibernate.Linq.Functions;
-using System.Web.Http.Results;
 using System.Threading;
 using System.Security.Cryptography;
 using System.Text;
@@ -25,7 +22,7 @@ namespace Orchard.Environment.Extensions {
         private readonly ICacheManager _cacheManager;
         private readonly IParallelCacheContext _parallelCacheContext;
         private readonly IEnumerable<IExtensionLoader> _loaders;
-       
+
         public Localizer T { get; set; }
         public ILogger Logger { get; set; }
 
@@ -53,8 +50,8 @@ namespace Orchard.Environment.Extensions {
         }
 
         private MD5 _md5;
-        // This method does not load extension types, simply parses extension manifests from 
-        // the filesystem. 
+        // This method does not load extension types, simply parses extension manifests from
+        // the filesystem.
         public ExtensionDescriptor GetExtension(string id) {
             return AvailableExtensions().FirstOrDefault(x => x.Id == id);
         }
@@ -161,7 +158,7 @@ namespace Orchard.Environment.Extensions {
             catch (Exception ex) {
                 if (ex.IsFatal()) {
                     throw;
-                } 
+                }
                 Logger.Error(ex, "Error loading extension '{0}'", extensionId);
                 throw new OrchardException(T("Error while loading extension '{0}'.", extensionId), ex);
             }

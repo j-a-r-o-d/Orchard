@@ -1,8 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Core.Feeds.Models;
 using Orchard.Logging;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Feeds.Controllers {
     public class FeedController : Controller {

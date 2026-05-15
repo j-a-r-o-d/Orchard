@@ -1,6 +1,8 @@
-﻿using System.Linq;
+using System.Linq;
 using NUnit.Framework;
 using Orchard.Parameters;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests {
     [TestFixture]

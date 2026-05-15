@@ -1,8 +1,10 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Handlers;
 using Orchard.ContentManagement.MetaData.Builders;
 using Orchard.Tests.ContentManagement.Models;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement.Handlers {
     [TestFixture]

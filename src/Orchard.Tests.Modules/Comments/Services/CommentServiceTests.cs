@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Autofac;
 using Moq;
@@ -36,6 +36,8 @@ using Orchard.UI.PageClass;
 using Orchard.Tests.Utility;
 using Orchard.Messaging.Services;
 using Orchard.Users.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Comments.Services {
     [TestFixture]

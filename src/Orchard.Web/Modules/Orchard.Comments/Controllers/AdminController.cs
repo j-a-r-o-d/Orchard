@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Web.Mvc;
 using Orchard.Comments.Models;
 using Orchard.ContentManagement;
 using Orchard.DisplayManagement;
@@ -14,6 +13,8 @@ using Orchard.UI.Navigation;
 using Orchard.UI.Notify;
 using Orchard.Comments.ViewModels;
 using Orchard.Comments.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Comments.Controllers {
     using Orchard.Settings;

@@ -1,11 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Security.Claims;
 using System.Web.Helpers;
-using Microsoft.Owin.Security;
-using Microsoft.Owin.Security.Cookies;
 using Orchard.Environment.Extensions;
 using Orchard.Owin;
 using Owin;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
 
 namespace Orchard.OpenId.OwinMiddlewares {
     [OrchardFeature("Orchard.OpenId")]

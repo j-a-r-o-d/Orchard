@@ -15,7 +15,8 @@ namespace Orchard.Logging {
         public OrchardLog4netFactory(string configFilename, IHostEnvironment hostEnvironment) {
             if (!_isFileWatched && !string.IsNullOrWhiteSpace(configFilename)) {
                 // Only monitor configuration file in full trust
-                XmlConfigurator.ConfigureAndWatch(GetConfigFile(configFilename));
+                var repository = LogManager.GetRepository(System.Reflection.Assembly.GetEntryAssembly());
+                XmlConfigurator.ConfigureAndWatch(repository, GetConfigFile(configFilename));
                 _isFileWatched = true;
             }
         }

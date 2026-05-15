@@ -1,10 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Autofac;
 using Orchard.Caching;
 using Orchard.Data;
@@ -16,6 +14,10 @@ using Orchard.Localization;
 using Orchard.Logging;
 using Orchard.Tasks;
 using Orchard.Exceptions;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Commands {
     

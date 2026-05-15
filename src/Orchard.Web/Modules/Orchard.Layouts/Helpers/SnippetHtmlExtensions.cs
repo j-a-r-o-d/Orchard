@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Web;
-using System.Web.Mvc;
 using Orchard.Layouts.Elements;
 using Orchard.Layouts.Models;
 using Orchard.Localization;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Layouts.Helpers {
     public static class SnippetHtmlExtensions {

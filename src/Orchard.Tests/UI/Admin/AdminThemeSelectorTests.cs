@@ -1,7 +1,10 @@
-﻿using System.Web.Routing;
 using NUnit.Framework;
 using Orchard.Tests.Stubs;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.UI.Admin {
     [TestFixture]

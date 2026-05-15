@@ -2,6 +2,8 @@
 using NUnit.Framework;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Records;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement {
     [TestFixture]
@@ -14,7 +16,7 @@ namespace Orchard.Tests.ContentManagement {
         private Mock<IContentManager> _contentManager;
 
         #region Init
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void TestInit() {
             _testItemIdentity1 = new ContentIdentity("/ItemId=1");
             _testItemIdentity2 = new ContentIdentity("/ItemId=2");

@@ -1,4 +1,5 @@
-using System.Web.Routing;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Themes {
     public class ThemeSelectorResult {
@@ -7,7 +8,7 @@ namespace Orchard.Themes {
     }
 
     public interface IThemeSelector : IDependency {
-        ThemeSelectorResult GetTheme(RequestContext context);
+        ThemeSelectorResult GetTheme(RouteContext context);
     }
 
 }

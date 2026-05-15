@@ -1,8 +1,10 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Orchard.Data.Bags;
 using Orchard.Data.Bags.Serialization;
 using System.Collections.Generic;
 using System.IO;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Data.Bags {
     [TestFixture]

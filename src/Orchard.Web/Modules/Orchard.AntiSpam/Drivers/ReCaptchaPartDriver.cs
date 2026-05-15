@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Text;
-using System.Web;
 using Orchard.AntiSpam.Models;
 using Orchard.AntiSpam.ViewModels;
 using Orchard.ContentManagement;
@@ -14,6 +13,8 @@ using Orchard.UI.Admin;
 using Orchard.UI.Notify;
 using Orchard.Services;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.AntiSpam.Drivers {
     public class ReCaptchaPartDriver : ContentPartDriver<ReCaptchaPart> {
@@ -73,7 +74,7 @@ namespace Orchard.AntiSpam.Drivers {
                 return null;
             }
 
-            var context = workContext.HttpContext;
+            HttpContext context = workContext.HttpContext;
 
             try {
                 var result = ValidateRequest(//ExecuteValidateRequest(

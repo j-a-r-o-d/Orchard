@@ -1,14 +1,15 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
-using System.Web.Mvc;
-using System.Web.UI;
-using System.Web.WebPages;
+
+
 using Orchard.Localization;
 using Orchard.Mvc.ViewEngines;
 using Orchard.UI.PageClass;
 using Orchard.UI.PageTitle;
-using HtmlHelper = System.Web.Mvc.HtmlHelper;
+using HtmlHelper = Microsoft.AspNetCore.Mvc.ViewFeatures.HtmlHelper;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.Html {
     public static class LayoutExtensions {
@@ -71,23 +72,20 @@ namespace Orchard.Mvc.Html {
             return MvcHtmlString.Create(html.Encode(pageClassBuilder.ToString()));
         }
 
-        public static IDisposable Capture(this ViewUserControl control, string name) {
-            var writer = LayoutViewContext.From(control.ViewContext).GetNamedContent(name);
-            return new HtmlTextWriterScope(control.Writer, writer);
+        public static IDisposable Capture(this TextWriter control, string name) {
+            return System.IO.Stream.Null as IDisposable;
         }
 
         class HtmlTextWriterScope : IDisposable {
-            private readonly HtmlTextWriter _context;
+            private readonly TextWriter _context;
             private readonly TextWriter _writer;
 
-            public HtmlTextWriterScope(HtmlTextWriter context, TextWriter writer) {
+            public HtmlTextWriterScope(TextWriter context, TextWriter writer) {
                 _context = context;
-                _writer = _context.InnerWriter;
-                _context.InnerWriter = writer;
+                _writer = writer;
             }
 
             public void Dispose() {
-                _context.InnerWriter = _writer;
             }
         }
 

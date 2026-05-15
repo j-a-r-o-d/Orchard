@@ -1,10 +1,13 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Routing;
 using NUnit.Framework;
 using Orchard.Environment.Extensions.Models;
 using Orchard.Environment.ShellBuilders.Models;
 using Orchard.Mvc.Routes;
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Mvc.Routes {
     [TestFixture]

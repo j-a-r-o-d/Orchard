@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using Orchard.Scripting.Compiler;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Scripting {
     public abstract class EvaluatorTestsBase {

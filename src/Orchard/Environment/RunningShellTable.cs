@@ -1,17 +1,19 @@
-﻿using System;
+using System;
+using Microsoft.Extensions.Primitives;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using System.Web;
 using Orchard.Environment.Configuration;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Environment {
     public interface IRunningShellTable {
         void Add(ShellSettings settings);
         void Remove(ShellSettings settings);
         void Update(ShellSettings settings);
-        ShellSettings Match(HttpContextBase httpContext);
+        ShellSettings Match(HttpContext httpContext);
         ShellSettings Match(string host, string appRelativeCurrentExecutionFilePath);
     }
 
@@ -79,7 +81,7 @@ namespace Orchard.Environment {
                 .ToList();
 
             _shellsByHost = qualified
-                .SelectMany(s => s.RequestUrlHost == null || s.RequestUrlHost.IndexOf(',') == -1 ? new[] {s} : 
+                .SelectMany(s => s.RequestUrlHost == null || s.RequestUrlHost.IndexOf(',') == -1 ? new[] {s} :
                     s.RequestUrlHost.Split(new [] {','}, StringSplitOptions.RemoveEmptyEntries)
                      .Select(h => new ShellSettings(s) {RequestUrlHost = h}))
                 .GroupBy(s => s.RequestUrlHost ?? string.Empty)
@@ -96,7 +98,7 @@ namespace Orchard.Environment {
                 _fallback = unqualified.Single();
             }
             else if (unqualified.Any()) {
-                // two or more shells had no request criteria. 
+                // two or more shells had no request criteria.
                 // this is technically a misconfiguration - so fallback to the default shell
                 // if it's one which will catch all requests
                 _fallback = unqualified.SingleOrDefault(x => x.Name == ShellSettings.DefaultName);
@@ -110,7 +112,7 @@ namespace Orchard.Environment {
             _shellsByHostAndPrefix.Clear();
         }
 
-        public ShellSettings Match(HttpContextBase httpContext) {
+        public ShellSettings Match(HttpContext httpContext) {
             // use Host header to prevent proxy alteration of the orignal request
             try {
                 var httpRequest = httpContext.Request;
@@ -123,7 +125,7 @@ namespace Orchard.Environment {
 
                 return Match(host ?? string.Empty, appRelativeCurrentExecutionFilePath);
             }
-            catch(HttpException) {
+        catch (Exception) {
                 // can happen on cloud service for an unknown reason
                 return null;
             }
@@ -150,7 +152,7 @@ namespace Orchard.Environment {
                 string hostAndPrefix = host + "/" + appRelativePath.Split('/')[1];
 
                 return _shellsByHostAndPrefix.GetOrAdd(hostAndPrefix, key => {
-                    
+
                     // filtering shells by host
                     IEnumerable<ShellSettings> shells;
 
@@ -163,7 +165,7 @@ namespace Orchard.Environment {
                                 );
 
                             if (subHostKey == null) {
-                                return _fallback; 
+                                return _fallback;
                             }
 
                             shells = _shellsByHost[subHostKey];
@@ -182,10 +184,10 @@ namespace Orchard.Environment {
 
                             return key.Equals(host + "/" + settings.RequestUrlPrefix, StringComparison.OrdinalIgnoreCase);
                         });
-                    
+
                     return mostQualifiedMatch ?? _fallback;
                 });
-                
+
             }
             finally {
                 _lock.ExitReadLock();

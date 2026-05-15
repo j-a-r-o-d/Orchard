@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using Orchard.Workflows.Activities;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Workflows.Activities {
     [TestFixture]

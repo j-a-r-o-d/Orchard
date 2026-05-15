@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using System.Threading;
-using System.Web;
+using Microsoft.AspNetCore.Http;
 
 namespace Orchard.WarmupStarter {
     public class Starter<T> where T : class {
@@ -40,7 +40,7 @@ namespace Orchard.WarmupStarter {
             // Initialization resulted in an error
             if (_error != null) {
                 // Save error for next requests and restart async initialization.
-                // Note: The reason we have to retry the initialization is that the 
+                // Note: The reason we have to retry the initialization is that the
                 //       application environment may change between requests,
                 //       e.g. App_Data is made read-write for the AppPool.
                 bool restartInitialization = false;
@@ -73,7 +73,7 @@ namespace Orchard.WarmupStarter {
             // Only notify if the initialization has successfully completed
             if (_initializationResult != null) {
                 _endRequest(application, _initializationResult);
-            }            
+            }
         }
 
         /// <summary>

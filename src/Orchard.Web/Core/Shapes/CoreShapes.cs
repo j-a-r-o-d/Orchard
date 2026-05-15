@@ -1,12 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using System.Web.Mvc.Html;
-using System.Web.Routing;
 using Orchard.ContentManagement;
 using Orchard.DisplayManagement;
 using Orchard.DisplayManagement.Descriptors;
@@ -19,6 +17,12 @@ using Orchard.UI;
 using Orchard.UI.Resources;
 using Orchard.UI.Zones;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 // ReSharper disable InconsistentNaming
 
@@ -35,7 +39,7 @@ namespace Orchard.Core.Shapes {
             Work<IResourceManager> resourceManager,
             Work<IHttpContextAccessor> httpContextAccessor,
             Work<IShapeFactory> shapeFactory,
-            IResourceFileHashProvider resourceHashProvider 
+            IResourceFileHashProvider resourceHashProvider
             ) {
             _workContext = workContext;
             _resourceManager = resourceManager;
@@ -336,7 +340,7 @@ namespace Orchard.Core.Shapes {
                 return new { item, position };
             }).ToList();
 
-            // since this isn't sticking around (hence, the "hack" in the name), throwing (in) a gnome 
+            // since this isn't sticking around (hence, the "hack" in the name), throwing (in) a gnome
             while (i < ordering.Count()) {
                 if (flatPositionComparer.Compare(ordering[i].position, ordering[i - 1].position) > -1) {
                     if (i == progress)
@@ -449,7 +453,7 @@ namespace Orchard.Core.Shapes {
                     break;
                 default:
                     Debug.Assert(site.ResourceDebugMode == ResourceDebugMode.FromAppSetting, "Unknown ResourceDebugMode value.");
-                    var context = _httpContextAccessor.Value.Current();
+                    HttpContext context = _httpContextAccessor.Value.Current();
                     debugMode = context != null && context.IsDebuggingEnabled;
                     break;
             }
@@ -460,7 +464,7 @@ namespace Orchard.Core.Shapes {
                 Culture = _workContext.Value.CurrentCulture,
             };
             var requiredResources = _resourceManager.Value.BuildRequiredResources(resourceType);
-            var httpContext = _httpContextAccessor.Value.Current();
+            HttpContext httpContext = _httpContextAccessor.Value.Current();
             var appPath = httpContext == null || httpContext.Request == null
                 ? null
                 : httpContext.Request.ApplicationPath;
@@ -895,7 +899,7 @@ namespace Orchard.Core.Shapes {
         }
 
         /// <summary>
-        /// Encodes dashed and dots so that they don't conflict in filenames 
+        /// Encodes dashed and dots so that they don't conflict in filenames
         /// </summary>
         /// <param name="alternateElement"></param>
         /// <returns></returns>

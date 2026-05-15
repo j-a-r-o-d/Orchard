@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
+using System.Collections.Generic;
 using Orchard.ContentManagement;
 using Orchard.Environment.Extensions;
 using Orchard.Localization;
 using Orchard.OpenId.Models;
 using Orchard.UI.Admin.Notification;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Azure.Authentication.Services.ActiveDirectoryFederationServices {
     [OrchardFeature("Orchard.OpenId.ActiveDirectoryFederationServices")]

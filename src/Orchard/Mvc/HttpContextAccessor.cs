@@ -1,18 +1,19 @@
 using System;
-using System.Web;
 using Autofac;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Mvc {
     public class HttpContextAccessor : IHttpContextAccessor {
         readonly ILifetimeScope _lifetimeScope;
-        private HttpContextBase _httpContext;
+        private HttpContext _httpContext;
         private IWorkContextAccessor _wca;
 
         public HttpContextAccessor(ILifetimeScope lifetimeScope) {
             _lifetimeScope = lifetimeScope;
         }
 
-        public HttpContextBase Current() {
+        public HttpContext Current() {
             var httpContext = GetStaticProperty();
 
             if (!IsBackgroundHttpContext(httpContext))
@@ -28,7 +29,7 @@ namespace Orchard.Mvc {
             return workContext != null ? workContext.HttpContext : null;
         }
 
-        public void Set(HttpContextBase httpContext) {
+        public void Set(HttpContext httpContext) {
             _httpContext = httpContext;
         }
 
@@ -37,7 +38,8 @@ namespace Orchard.Mvc {
         }
 
         private static HttpContext GetStaticProperty() {
-            var httpContext = HttpContext.Current;
+            var httpContext = /* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current;
             if (httpContext == null) {
                 return null;
             }

@@ -1,11 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Net.Configuration;
 using System.Net.Mail;
-using System.Web.Mvc;
 using MailKit.Security;
 using MimeKit;
 using Orchard.ContentManagement;
@@ -13,6 +12,8 @@ using Orchard.DisplayManagement;
 using Orchard.Email.Models;
 using Orchard.Logging;
 using SmtpClient = MailKit.Net.Smtp.SmtpClient;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Email.Services {
     public class SmtpMessageChannel : Component, ISmtpChannel, IDisposable {

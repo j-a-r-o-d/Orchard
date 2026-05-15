@@ -1,4 +1,4 @@
-﻿using System.Web.Security;
+
 
 namespace Orchard.Security.Providers {
     public class DefaultSslSettingsProvider : ISslSettingsProvider {

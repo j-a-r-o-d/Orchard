@@ -1,5 +1,6 @@
-﻿using System.Web.Mvc;
 using Orchard.Themes;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Common.Controllers {
     [Themed]

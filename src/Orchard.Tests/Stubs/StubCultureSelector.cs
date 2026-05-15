@@ -1,5 +1,6 @@
-﻿using System.Web;
 using Orchard.Localization.Services;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Tests.Stubs {
     public class StubCultureSelector : ICultureSelector {
@@ -9,7 +10,7 @@ namespace Orchard.Tests.Stubs {
             _cultureName = cultureName;
         }
 
-        public CultureSelectorResult GetCulture(HttpContextBase context) {
+        public CultureSelectorResult GetCulture(HttpContext context) {
             return new CultureSelectorResult { Priority = 1, CultureName = _cultureName };
         }
     }

@@ -1,10 +1,12 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Orchard.Caching;
 using Orchard.Environment;
 using Autofac;
 using Orchard.FileSystems.AppData;
 using Orchard.FileSystems.WebSite;
 using Orchard.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Caching {
     [TestFixture]

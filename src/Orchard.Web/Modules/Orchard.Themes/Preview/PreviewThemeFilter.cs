@@ -1,9 +1,10 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+using System.Linq;
 using Orchard.DisplayManagement;
 using Orchard.Environment.Extensions.Models;
 using Orchard.Environment.Features;
 using Orchard.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Themes.Preview {
     public class PreviewThemeFilter : FilterProvider, IResultFilter {

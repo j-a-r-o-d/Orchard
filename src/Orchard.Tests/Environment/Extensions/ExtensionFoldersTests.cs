@@ -1,10 +1,12 @@
-﻿using System.IO;
+using System.IO;
 using System.Linq;
 using Moq;
 using NUnit.Framework;
 using Orchard.Environment.Extensions;
 using Orchard.Environment.Extensions.Folders;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.Extensions {
     [TestFixture]

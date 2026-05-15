@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Script.Serialization;
 using Orchard.ContentManagement.MetaData.Builders;
 using Orchard.ContentManagement.MetaData.Models;
 using Orchard.ContentTypes.Settings;
+using System.Text.Json;
+
 
 namespace Orchard.ContentTypes.Extensions {
     public enum PlacementType {
@@ -21,7 +22,7 @@ namespace Orchard.ContentTypes.Extensions {
 
             placementSettings = placementSettings.Where(x => x.ShapeType != shapeType && x.Differentiator != differentiator).ToList();
             
-            var placement = serializer.Serialize(placementSettings.ToArray());
+            var placement = JsonSerializer.Serialize(placementSettings.ToArray());
 
             return builder.WithSetting("ContentTypeSettings.Placement." + placementType, placement);
         }
@@ -63,7 +64,7 @@ namespace Orchard.ContentTypes.Extensions {
                 Position = position
             });
 
-            var placement = serializer.Serialize(placementSettings.ToArray());
+            var placement = JsonSerializer.Serialize(placementSettings.ToArray());
             return placement;
         }
         /// <summary>
@@ -81,7 +82,7 @@ namespace Orchard.ContentTypes.Extensions {
 
             currentSettings.TryGetValue("ContentTypeSettings.Placement." + placementType, out placement);
 
-            return String.IsNullOrEmpty(placement) ? new PlacementSettings[0] : serializer.Deserialize<PlacementSettings[]>(placement);
+            return String.IsNullOrEmpty(placement) ? new PlacementSettings[0] : JsonSerializer.Deserialize<PlacementSettings[]>(placement);
         }
     }
 }

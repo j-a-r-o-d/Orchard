@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Indexing.Services;
 using Orchard.Localization;
 using Orchard.Logging;
@@ -8,6 +7,8 @@ using Orchard.Security;
 using Orchard.Indexing.ViewModels;
 using Orchard.UI.Notify;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Indexing.Controllers {
     public class AdminController : Controller {

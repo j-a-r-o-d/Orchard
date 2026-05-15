@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Caching;
 using Orchard.Data;
 using Orchard.DisplayManagement;
@@ -15,6 +14,8 @@ using Orchard.Security;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
 using FormParametersHelper = Orchard.Forms.Services.FormParametersHelper;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaProcessing.Controllers {
     [ValidateInput(false), Admin]

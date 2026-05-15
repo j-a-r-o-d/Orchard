@@ -1,8 +1,6 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Web;
-using System.Web.Mvc;
-using System.Web.UI;
 using Autofac;
 using Orchard.DisplayManagement;
 using Orchard.DisplayManagement.Shapes;
@@ -12,6 +10,8 @@ using Orchard.Mvc.Spooling;
 using Orchard.Security;
 using Orchard.Security.Permissions;
 using Orchard.UI.Resources;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc {
     public class ViewPage<TModel> : System.Web.Mvc.ViewPage<TModel>, IOrchardViewPage {
@@ -54,7 +54,7 @@ namespace Orchard.Mvc {
             get {
                 return _authorizer ?? (_authorizer = _workContext.Resolve<IAuthorizer>());
             }
-        }     
+        }
 
         public ResourceRegister Style {
             get {
@@ -62,7 +62,7 @@ namespace Orchard.Mvc {
                     (_stylesheetRegister = new ResourceRegister(Html.ViewDataContainer, Html.GetWorkContext().Resolve<IResourceManager>(), "stylesheet"));
             }
         }
-        
+
         public override void InitHelpers() {
             base.InitHelpers();
 
@@ -85,15 +85,15 @@ namespace Orchard.Mvc {
         public virtual void SetMeta(MetaEntry meta) {
             Html.GetWorkContext().Resolve<IResourceManager>().SetMeta(meta);
         }
-        
+
         public void AppendMeta(string name, string content, string contentSeparator) {
             AppendMeta(new MetaEntry { Name = name, Content = content }, contentSeparator);
-        }        
+        }
 
         public virtual void AppendMeta(MetaEntry meta, string contentSeparator) {
             Html.GetWorkContext().Resolve<IResourceManager>().AppendMeta(meta, contentSeparator);
         }
-                
+
         public MvcHtmlString H(string value) {
             return MvcHtmlString.Create(Html.Encode(value));
         }

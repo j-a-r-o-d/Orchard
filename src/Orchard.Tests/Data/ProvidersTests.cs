@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using NUnit.Framework;
 using Orchard.Environment.ShellBuilders.Models;
 using Orchard.Tests.Records;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Data {
     [TestFixture]

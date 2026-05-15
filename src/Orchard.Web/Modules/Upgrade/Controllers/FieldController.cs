@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.MetaData;
@@ -10,6 +9,8 @@ using Orchard.Security;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
 using Upgrade.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Upgrade.Controllers {
     [Admin]

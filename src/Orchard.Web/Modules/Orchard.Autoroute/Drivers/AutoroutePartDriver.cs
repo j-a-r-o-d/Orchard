@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Orchard.Alias;
@@ -16,6 +16,8 @@ using Orchard.Mvc;
 using Orchard.Security;
 using Orchard.UI.Notify;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Autoroute.Drivers {
     public class AutoroutePartDriver : ContentPartDriver<AutoroutePart> {
@@ -70,7 +72,7 @@ namespace Orchard.Autoroute.Drivers {
             if (settings.UseCulturePattern) {
                 // Hack: if the LocalizedPart is attached to the content item, it will submit the following form value,
                 // which we use to determine what culture to use for alias generation.
-                var context = _httpContextAccessor.Current();
+                HttpContext context = _httpContextAccessor.Current();
                 if (!String.IsNullOrEmpty(context.Request.Form["Localization.SelectedCulture"])) {
                     itemCulture = context.Request.Form["Localization.SelectedCulture"].ToString();
                 }

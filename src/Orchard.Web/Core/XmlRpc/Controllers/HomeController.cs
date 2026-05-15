@@ -1,13 +1,14 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Web;
-using System.Web.Mvc;
 using System.Xml;
 using Orchard.Core.XmlRpc.Models;
 using Orchard.Core.XmlRpc.Services;
 using Orchard.Logging;
 using Orchard.Security;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.XmlRpc.Controllers {
     public class HomeController : Controller {

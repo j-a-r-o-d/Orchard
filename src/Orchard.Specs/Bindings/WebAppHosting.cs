@@ -13,6 +13,8 @@ using NUnit.Framework;
 using Orchard.Specs.Hosting;
 using TechTalk.SpecFlow;
 using Path = Bleroy.FluentPath.Path;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Specs.Bindings {
     [Binding]
@@ -347,7 +349,7 @@ namespace Orchard.Specs.Bindings {
                         //  (3) empty value (e.g. select with no options)
                             .GroupBy(
                                 sel => sel.GetAttributeValue("name", sel.GetAttributeValue("id", "")),
-                                sel => (sel.Descendants("option").SingleOrDefault(opt => opt.Attributes["selected"] != null) ?? sel.Descendants("option").FirstOrDefault() ?? new HtmlNode(HtmlNodeType.Element, _doc, 0)).GetOptionValue()))
+                                sel => (sel.Descendants("option").SingleOrDefault(opt => opt.Attributes["selected"] != null) ?? sel.Descendants("option").FirstOrDefault() ?? HtmlNode.CreateNode("<option/>")).GetOptionValue()))
                     .ToDictionary(elt => elt.Key, elt => (IEnumerable<string>)elt);
 
             if (submit.Attributes.Contains("name"))

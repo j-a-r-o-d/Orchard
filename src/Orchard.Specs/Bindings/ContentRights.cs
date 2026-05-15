@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using NUnit.Framework;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Aspects;
@@ -8,6 +8,8 @@ using Orchard.Security;
 using Orchard.Security.Permissions;
 using Orchard.Specs.Hosting.Orchard.Web;
 using TechTalk.SpecFlow;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Specs.Bindings {
     [Binding]

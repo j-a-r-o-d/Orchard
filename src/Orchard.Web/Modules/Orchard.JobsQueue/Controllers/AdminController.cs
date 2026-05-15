@@ -1,15 +1,16 @@
-﻿using Orchard.ContentManagement;
+using Orchard.ContentManagement;
 using Orchard.DisplayManagement;
 using Orchard.Environment.Extensions;
 using Orchard.JobsQueue.Models;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.JobsQueue.Services;
 using Orchard.Localization;
 using Orchard.Mvc;
 using Orchard.UI.Admin;
 using Orchard.UI.Navigation;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.JobsQueue.Controllers {
     [Admin]

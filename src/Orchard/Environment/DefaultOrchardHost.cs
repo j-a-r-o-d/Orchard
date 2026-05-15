@@ -16,6 +16,8 @@ using Orchard.Mvc.Extensions;
 using Orchard.Utility.Extensions;
 using Orchard.Utility;
 using System.Threading;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Environment {
     // All the event handlers that DefaultOrchardHost implements have to be declared in OrchardStarter.
@@ -28,7 +30,7 @@ namespace Orchard.Environment {
         private readonly IExtensionLoaderCoordinator _extensionLoaderCoordinator;
         private readonly IExtensionMonitoringCoordinator _extensionMonitoringCoordinator;
         private readonly ICacheManager _cacheManager;
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly Microsoft.AspNetCore.Http.IHttpContextAccessor _httpContextAccessor;
         private readonly static object _syncLock = new object();
         private readonly static object _shellContextsWriteLock = new object();
         private readonly NamedReaderWriterLock _shellActivationLock = new NamedReaderWriterLock();
@@ -47,8 +49,8 @@ namespace Orchard.Environment {
             IExtensionLoaderCoordinator extensionLoaderCoordinator,
             IExtensionMonitoringCoordinator extensionMonitoringCoordinator,
             ICacheManager cacheManager,
-            IHostLocalRestart hostLocalRestart, 
-            IHttpContextAccessor httpContextAccessor) {
+            IHostLocalRestart hostLocalRestart,
+            Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor) {
 
             _shellSettingsManager = shellSettingsManager;
             _shellContextFactory = shellContextFactory;
@@ -289,7 +291,7 @@ namespace Orchard.Environment {
 
             ShellSettings currentShellSettings = null;
 
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.HttpContext;
             if (httpContext != null) {
                 currentShellSettings = _runningShellTable.Match(httpContext);
             }
@@ -410,7 +412,7 @@ namespace Orchard.Environment {
         }
 
         private void BlockRequestsDuringSetup() {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.HttpContext;
             if (httpContext.IsBackgroundContext())
                 return;
 

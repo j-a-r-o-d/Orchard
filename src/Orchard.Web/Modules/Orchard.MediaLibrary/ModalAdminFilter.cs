@@ -1,6 +1,7 @@
-﻿using System.Web.Mvc;
 using Orchard.Mvc.Filters;
 using Orchard.UI.Resources;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaLibrary {
     public class ModalAdminFilter : FilterProvider, IResultFilter {

@@ -1,9 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Autofac;
 using NUnit.Framework;
 using Orchard.DisplayManagement;
 using Orchard.Messaging.Services;
 using Orchard.Tests.Modules.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Email {
     [TestFixture]

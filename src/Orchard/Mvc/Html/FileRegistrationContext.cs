@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Web.Mvc;
-using System.Web.Routing;
-using System.Web.UI;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Mvc.Html {
     public class FileRegistrationContext : RequestContext {
@@ -18,17 +18,7 @@ namespace Orchard.Mvc.Html {
         public FileRegistrationContext(ControllerContext viewContext, IViewDataContainer viewDataContainer, string tagName, string fileName, string position, string filePathAttributeName, TagRenderMode fileTagRenderMode)
             : base(viewContext.HttpContext, viewContext.RouteData) {
             _fileTagRenderMode = fileTagRenderMode;
-            Container = viewDataContainer as TemplateControl;
-
-            if (Container != null) {
-                ContainerVirtualPath = Container.AppRelativeVirtualPath.Substring(
-                    0,
-                    Container.AppRelativeVirtualPath.IndexOf(
-                        "/Views",
-                        StringComparison.InvariantCultureIgnoreCase
-                        )
-                    );
-            }
+            Container = null;
 
             FileName = fileName;
             Position = position;
@@ -36,7 +26,7 @@ namespace Orchard.Mvc.Html {
             _tagBuilder = new TagBuilder(tagName);
         }
 
-        public TemplateControl Container { get; set; }
+        public object Container { get; set; }
         public string ContainerVirtualPath { get; set; }
         public string FileName { get; set; }
         public string FilePathAttributeName { get; private set; }
@@ -53,9 +43,7 @@ namespace Orchard.Mvc.Html {
 
         internal string GetFilePath(string containerRelativePath) {
             //todo: (heskew) maybe not here but file paths for non-app locations need to be taken into account
-            return Container != null
-                       ? Container.ResolveUrl(ContainerVirtualPath + containerRelativePath + FileName)
-                       : (ContainerVirtualPath + containerRelativePath + FileName);
+            return ContainerVirtualPath + containerRelativePath + FileName;
         }
 
         internal string GetTag() {

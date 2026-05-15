@@ -1,10 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Core.Settings.Controllers;
 using Orchard.Mvc.Routes;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Core.Settings {
     public class Routes : IRouteProvider {
@@ -32,7 +35,7 @@ namespace Orchard.Core.Settings {
     }
 
     public class SettingsActionConstraint : IRouteConstraint {
-        public bool Match(HttpContextBase httpContext, Route route, string parameterName, RouteValueDictionary values, RouteDirection routeDirection) {
+        public bool Match(HttpContext httpContext, Route route, string parameterName, RouteValueDictionary values, RouteDirection routeDirection) {
             if (routeDirection == RouteDirection.UrlGeneration)
                 return true;
 

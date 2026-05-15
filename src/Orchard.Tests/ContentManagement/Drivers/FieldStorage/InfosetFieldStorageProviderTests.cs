@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using Autofac;
 using NUnit.Framework;
@@ -8,6 +8,8 @@ using Orchard.ContentManagement.FieldStorage.InfosetStorage;
 using Orchard.ContentManagement.MetaData.Builders;
 using Orchard.ContentManagement.MetaData.Models;
 using Orchard.ContentManagement.Records;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement.Drivers.FieldStorage {
     public class InfosetFieldStorageProviderTests {

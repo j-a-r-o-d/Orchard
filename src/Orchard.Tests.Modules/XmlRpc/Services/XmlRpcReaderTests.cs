@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using System.Xml.Linq;
 using NUnit.Framework;
 using Orchard.Core.XmlRpc.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.XmlRpc.Services {
     [TestFixture]

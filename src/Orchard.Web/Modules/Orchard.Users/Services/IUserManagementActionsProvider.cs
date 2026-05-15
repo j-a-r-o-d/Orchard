@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web.Mvc;
 using Orchard.Security;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Users.Services {
     public interface IUserManagementActionsProvider : IDependency {

@@ -1,4 +1,3 @@
-﻿using System.Web.Mvc;
 using Orchard.AuditTrail.Helpers;
 using Orchard.AuditTrail.Models;
 using Orchard.ContentManagement;
@@ -9,6 +8,8 @@ using Orchard.Security;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.AuditTrail.Controllers {
     [Admin]

@@ -6,7 +6,6 @@ using FluentNHibernate.Automapping;
 using FluentNHibernate.Automapping.Alterations;
 using FluentNHibernate.Cfg;
 using FluentNHibernate.Cfg.Db;
-using FluentNHibernate.Diagnostics;
 using NHibernate;
 using NHibernate.Tool.hbm2ddl;
 using Orchard.Data;
@@ -69,7 +68,7 @@ namespace Orchard.Tests {
                 return _types;
             }
 
-            public void LogSource(IDiagnosticLogger logger) {
+            public void LogSource(Action<string> logger) {
                 throw new NotImplementedException();
             }
 

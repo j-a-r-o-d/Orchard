@@ -1,19 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Web.Http.Routing;
-using System.Web.Mvc;
-using System.Web.Routing;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.WebApi.Extensions {
     public static class RouteExtension {
-        public static string GetAreaName(this IHttpRoute route){
-            var routeWithArea = route as IRouteWithArea;
-            if (routeWithArea != null) {
-                return routeWithArea.Area;
-            }
-
+        public static string GetAreaName(this IRouter route){
             var castRoute = route as Route;
             if (castRoute != null && castRoute.DataTokens != null) {
                 return castRoute.DataTokens["area"] as string;
@@ -22,13 +18,17 @@ namespace Orchard.WebApi.Extensions {
             return null;
         }
 
-        public static string GetAreaName(this IHttpRouteData routeData) {
+        public static string GetAreaName(this RouteData routeData) {
             object area;
-            if (routeData.Route.Defaults.TryGetValue("area", out area)) {
+            if (routeData.Values.TryGetValue("area", out area)) {
                 return area as string;
             }
 
-            return GetAreaName(routeData.Route);
+            if (routeData.DataTokens.TryGetValue("area", out area)) {
+                return area as string;
+            }
+
+            return null;
         }
     }
 }

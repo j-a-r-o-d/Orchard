@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autofac;
@@ -19,6 +19,8 @@ using Orchard.Tasks.Scheduling;
 using Orchard.Tests.Modules;
 using Orchard.Tests.Stubs;
 using Orchard.UI.PageClass;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Core.Tests.Scheduling {
     [TestFixture]

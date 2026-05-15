@@ -1,13 +1,15 @@
-﻿using System.Web;
-using System.Web.Http.Controllers;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Autofac;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard {
     public static class WorkContextExtensions {
         public static WorkContext GetContext(this IWorkContextAccessor workContextAccessor, ControllerContext controllerContext) {
-            return workContextAccessor.GetContext(controllerContext.RequestContext.HttpContext);
+            return workContextAccessor.GetContext(controllerContext.HttpContext);
         }
 
         public static WorkContext GetLogicalContext(this IWorkContextAccessor workContextAccessor) {
@@ -15,14 +17,10 @@ namespace Orchard {
             return wca != null ? wca.GetLogicalContext() : null;
         }
 
-        public static WorkContext GetWorkContext(this RequestContext requestContext) {
-            if (requestContext == null)
-                return null;
-
-            var routeData = requestContext.RouteData;
+        public static WorkContext GetWorkContext(this RouteData routeData) {
             if (routeData == null || routeData.DataTokens == null)
                 return null;
-            
+
             object workContextValue;
             if (!routeData.DataTokens.TryGetValue("IWorkContextAccessor", out workContextValue)) {
                 workContextValue = FindWorkContextInParent(routeData);
@@ -32,28 +30,10 @@ namespace Orchard {
                 return null;
 
             var workContextAccessor = (IWorkContextAccessor)workContextValue;
-            return workContextAccessor.GetContext(requestContext.HttpContext);
-        }
-
-        public static WorkContext GetWorkContext(this HttpControllerContext controllerContext) {
-            if (controllerContext == null)
-                return null;
-
-            var routeData = controllerContext.RouteData;
-            if (routeData == null || routeData.Values == null)
-                return null;
-
-            object workContextValue;
-            if (!routeData.Values.TryGetValue("IWorkContextAccessor", out workContextValue)) {
-                return null;
-            }
-
-            if (workContextValue == null || !(workContextValue is IWorkContextAccessor))
-                return null;
-
-            var workContextAccessor = (IWorkContextAccessor)workContextValue;
             return workContextAccessor.GetContext();
         }
+
+
 
         private static object FindWorkContextInParent(RouteData routeData) {
             object parentViewContextValue;
@@ -78,10 +58,10 @@ namespace Orchard {
             if (controllerContext == null)
                 return null;
 
-            return GetWorkContext(controllerContext.RequestContext);
+            return GetWorkContext(controllerContext.RouteData);
         }
 
-        public static IWorkContextScope CreateWorkContextScope(this ILifetimeScope lifetimeScope, HttpContextBase httpContext) {
+        public static IWorkContextScope CreateWorkContextScope(this ILifetimeScope lifetimeScope, HttpContext httpContext) {
             return lifetimeScope.Resolve<IWorkContextAccessor>().CreateWorkContextScope(httpContext);
         }
 

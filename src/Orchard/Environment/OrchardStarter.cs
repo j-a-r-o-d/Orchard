@@ -1,13 +1,13 @@
-﻿using System;
+using System;
+using Microsoft.AspNetCore.Hosting;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Web.Hosting;
-using System.Web.Http;
-using System.Web.Http.Dispatcher;
-using System.Web.Mvc;
+
 using Autofac;
 using Autofac.Configuration;
+using Microsoft.Extensions.Configuration;
 using Orchard.Caching;
 using Orchard.Data;
 using Orchard.Environment.AutofacUtil;
@@ -36,6 +36,8 @@ using Orchard.Services;
 using Orchard.UI.Resources;
 using Orchard.WebApi;
 using Orchard.WebApi.Filters;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Environment {
     public static class OrchardStarter {
@@ -85,7 +87,7 @@ namespace Orchard.Environment {
             RegisterVolatileProvider<DefaultAssemblyProbingFolder, IAssemblyProbingFolder>(builder);
             RegisterVolatileProvider<DefaultVirtualPathMonitor, IVirtualPathMonitor>(builder);
             RegisterVolatileProvider<DefaultVirtualPathProvider, IVirtualPathProvider>(builder);
-            
+
             builder.RegisterType<DefaultOrchardHost>().As<IOrchardHost>().As<IEventHandler>()
                 .Named<IEventHandler>(typeof(IShellSettingsManagerEventHandler).Name)
                 .Named<IEventHandler>(typeof(IShellDescriptorManagerEventHandler).Name)
@@ -132,13 +134,13 @@ namespace Orchard.Environment {
 
             registrations(builder);
 
-            var autofacSection = ConfigurationManager.GetSection(ConfigurationSettingsReaderConstants.DefaultSectionName);
-            if (autofacSection != null)
-                builder.RegisterModule(new ConfigurationSettingsReader());
-
             var optionalHostConfig = HostingEnvironment.MapPath("~/Config/Host.config");
-            if (File.Exists(optionalHostConfig))
-                builder.RegisterModule(new ConfigurationSettingsReader(ConfigurationSettingsReaderConstants.DefaultSectionName, optionalHostConfig));
+            if (File.Exists(optionalHostConfig)) {
+                var hostConfig = new ConfigurationBuilder()
+                    .AddXmlFile(optionalHostConfig)
+                    .Build();
+                builder.RegisterModule(new ConfigurationModule(hostConfig));
+            }
 
             var optionalComponentsConfig = HostingEnvironment.MapPath("~/Config/HostComponents.config");
             if (File.Exists(optionalComponentsConfig))
@@ -155,18 +157,7 @@ namespace Orchard.Environment {
                 }
             }
 
-            ControllerBuilder.Current.SetControllerFactory(new OrchardControllerFactory());
-            FilterProviders.Providers.Add(new OrchardFilterProvider());
-
-            GlobalConfiguration.Configuration.Services.Replace(typeof(IHttpControllerSelector), new DefaultOrchardWebApiHttpControllerSelector(GlobalConfiguration.Configuration));
-            GlobalConfiguration.Configuration.Services.Replace(typeof(IHttpControllerActivator), new DefaultOrchardWebApiHttpControllerActivator(GlobalConfiguration.Configuration));
-            GlobalConfiguration.Configuration.DependencyResolver = new AutofacWebApiDependencyResolver(container);
-
-            GlobalConfiguration.Configuration.Filters.Add(new OrchardApiActionFilterDispatcher());
-            GlobalConfiguration.Configuration.Filters.Add(new OrchardApiExceptionFilterDispatcher());
-            GlobalConfiguration.Configuration.Filters.Add(new OrchardApiAuthorizationFilterDispatcher());
-
-            ViewEngines.Engines.Clear();
+            // ViewEngines.Engines.Clear(); // Not applicable in ASP.NET Core
             ViewEngines.Engines.Add(new ThemeAwareViewEngineShim());
 
             var hostContainer = new DefaultOrchardHostContainer(container);
@@ -174,8 +165,7 @@ namespace Orchard.Environment {
             OrchardHostContainerRegistry.RegisterHostContainer(hostContainer);
 
             // Register localized data annotations
-            ModelValidatorProviders.Providers.Clear();
-            ModelValidatorProviders.Providers.Add(new LocalizedModelValidatorProvider());
+
 
             return container;
         }

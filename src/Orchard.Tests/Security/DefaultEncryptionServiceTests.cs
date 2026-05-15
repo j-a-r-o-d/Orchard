@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Security.Cryptography;
 using System.Text;
 using Autofac;
@@ -7,6 +7,8 @@ using Orchard.Environment.Configuration;
 using Orchard.Security;
 using Orchard.Security.Providers;
 using Orchard.Utility.Extensions;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Security {
     [TestFixture]

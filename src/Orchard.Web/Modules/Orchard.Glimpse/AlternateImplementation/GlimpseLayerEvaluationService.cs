@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using Orchard.Conditions.Services;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Utilities;
@@ -12,6 +11,8 @@ using Orchard.Logging;
 using Orchard.Mvc.Html;
 using Orchard.Widgets.Models;
 using Orchard.Widgets.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Glimpse.AlternateImplementation {
     [OrchardFeature(FeatureNames.Layers)]

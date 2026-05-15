@@ -1,21 +1,22 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Text;
-using System.Web;
 using Orchard.AntiSpam.Models;
 using Orchard.Logging;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.AntiSpam.Services {
     public class AkismetApiSpamFilter : ISpamFilter {
         private readonly string _endpoint;
         private readonly string _apiKey;
-        private readonly HttpContextBase _context;
+        private readonly HttpContext _context;
 
         private const string AkismetApiPattern = "http://{0}.{1}/1.1/{2}";
 
-        public AkismetApiSpamFilter(string endpoint, string apiKey, HttpContextBase context) {
+        public AkismetApiSpamFilter(string endpoint, string apiKey, HttpContext context) {
             _endpoint = endpoint;
             _apiKey = apiKey;
             _context = context;
@@ -89,7 +90,7 @@ namespace Orchard.AntiSpam.Services {
             }
         }
 
-        internal static bool HandleValidateResponse(HttpContextBase context, string response) {
+        internal static bool HandleValidateResponse(HttpContext context, string response) {
             if (!String.IsNullOrEmpty(response)) {
                 string[] results = response.Split('\n');
                 if (results.Length > 0) {

@@ -1,11 +1,9 @@
 ﻿using System;
-using Glimpse.Core.Message;
-using Orchard.ContentManagement;
 using Orchard.Glimpse.Models;
-using Orchard.Security.Permissions;
 
+// Glimpse.Core.Message.MessageBase has no .NET 8.0 equivalent. Plain DTO.
 namespace Orchard.Glimpse.Tabs.Authorizer {
-    public class AuthorizerMessage : MessageBase, IDurationMessage {
+    public class AuthorizerMessage : IDurationMessage {
         public string Message { get; set; }
         public IContent Content { get; set; }
         public Permission Permission { get; set; }

@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.FileSystems.Media;
 using Orchard.Localization;
@@ -12,6 +11,8 @@ using Orchard.MediaLibrary.ViewModels;
 using Orchard.Mvc;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaLibrary.Controllers {
     [Admin]

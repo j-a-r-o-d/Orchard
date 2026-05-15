@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Web;
-using System.Web.Mvc;
 using System.Xml.Linq;
 using Orchard.Logging;
 using Orchard.Security;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.XmlRpc.Controllers {
     public class LiveWriterController : Controller {

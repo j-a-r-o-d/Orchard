@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Web;
-using System.Web.Mvc;
 using Orchard.DisplayManagement;
 using Orchard.Logging;
 using Orchard.Mvc.Spooling;
 using Orchard.Themes;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.ViewEngines.ThemeAwareness {
     public interface ILayoutAwareViewEngine : IDependency, IViewEngine {

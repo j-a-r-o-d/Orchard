@@ -1,6 +1,7 @@
 using System.Collections.Generic;
-using System.Web.Mvc;
 using Orchard.Layouts.Helpers;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Layouts.Framework.Elements {
     public class ElementDataDictionary : Dictionary<string, string> {

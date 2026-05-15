@@ -1,7 +1,9 @@
-﻿using System.Collections.Specialized;
+using System.Collections.Specialized;
 using System.Web;
 using NUnit.Framework;
 using Orchard.Utility.Extensions;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Utility.Extensions {
     [TestFixture]

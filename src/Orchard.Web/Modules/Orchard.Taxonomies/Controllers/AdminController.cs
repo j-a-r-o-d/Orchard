@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.Localization;
 using Orchard.Settings;
@@ -19,7 +18,10 @@ using Orchard.Core.Contents.Settings;
 using Orchard.Mvc.Html;
 using Orchard.Utility.Extensions;
 using Orchard.Mvc.Extensions;
-using System.Web.Routing;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Taxonomies.Controllers {
 

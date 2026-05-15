@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using System.Web.UI.WebControls;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.MetaData;
@@ -12,6 +11,8 @@ using Orchard.Taxonomies.Models;
 using Orchard.Taxonomies.Services;
 using Orchard.Taxonomies.Settings;
 using Orchard.Taxonomies.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Taxonomies.Controllers {
     [OrchardFeature("Orchard.Taxonomies.LocalizationExtensions")]

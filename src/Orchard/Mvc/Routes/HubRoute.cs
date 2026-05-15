@@ -1,11 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Environment;
 using Orchard.Environment.Configuration;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Mvc.Routes {
 
@@ -38,7 +41,7 @@ namespace Orchard.Mvc.Routes {
             routes.Add(route);
         }
 
-        public override RouteData GetRouteData(HttpContextBase httpContext) {
+        public override RouteData GetRouteData(HttpContext httpContext) {
             var settings = _runningShellTable.Match(httpContext);
 
             if (settings == null)

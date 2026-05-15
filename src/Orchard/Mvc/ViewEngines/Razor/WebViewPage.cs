@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
-using System.Web.WebPages;
+
 using Orchard.ContentManagement;
 using Orchard.DisplayManagement;
 using Orchard.DisplayManagement.Shapes;
@@ -13,10 +12,12 @@ using Orchard.Mvc.Spooling;
 using Orchard.Security;
 using Orchard.Security.Permissions;
 using Orchard.UI.Resources;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.ViewEngines.Razor {
 
-    public abstract class WebViewPage<TModel> : System.Web.Mvc.WebViewPage<TModel>, IOrchardViewPage {
+    public abstract class WebViewPage<TModel> : Microsoft.AspNetCore.Mvc.Razor.RazorPage<TModel>, IOrchardViewPage {
         private ScriptRegister _scriptRegister;
         private ResourceRegister _stylesheetRegister;
         private Localizer _localizer = NullLocalizer.Instance;
@@ -29,7 +30,7 @@ namespace Orchard.Mvc.ViewEngines.Razor {
                 if (_localizer == NullLocalizer.Instance) {
 
                     // if the Model is a shape, get localization scopes from binding sources
-                    // e.g., Logon.cshtml in a theme, overriging Users/Logon.cshtml, needs T to 
+                    // e.g., Logon.cshtml in a theme, overriging Users/Logon.cshtml, needs T to
                     // fallback to the one in Users
                     var shape = Model as IShape;
                     if (shape != null && shape.Metadata.BindingSources.Count > 1) {
@@ -118,7 +119,7 @@ namespace Orchard.Mvc.ViewEngines.Razor {
 
         public void RegisterImageSet(string imageSet, string style = "", int size = 16) {
             // hack to fake the style "alternate" for now so we don't have to change stylesheet names when this is hooked up
-            // todo: (heskew) deal in shapes so we have real alternates 
+            // todo: (heskew) deal in shapes so we have real alternates
             var imageSetStylesheet = !string.IsNullOrWhiteSpace(style)
                 ? string.Format("{0}-{1}.css", imageSet, style)
                 : string.Format("{0}.css", imageSet);

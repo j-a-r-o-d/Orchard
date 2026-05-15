@@ -1,8 +1,10 @@
-﻿using System.Linq;
+using System.Linq;
 using NUnit.Framework;
 using Orchard.Environment;
 using Orchard.FileSystems.Dependencies;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.FileSystems.Dependencies {
     [TestFixture]

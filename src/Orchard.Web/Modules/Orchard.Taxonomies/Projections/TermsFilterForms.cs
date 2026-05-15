@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement.Handlers;
 using Orchard.Taxonomies.Helpers;
 using Orchard.Taxonomies.Services;
 using Orchard.DisplayManagement;
 using Orchard.Events;
 using Orchard.Localization;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Taxonomies.Projections {
     public interface IFormProvider : IEventHandler {

@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.ViewEngines.ThemeAwareness {
     public class ViewEngineCollectionWrapper : IViewEngine {

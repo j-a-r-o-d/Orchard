@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Media.Models;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Media.Helpers {
     public static class MediaHelpers {

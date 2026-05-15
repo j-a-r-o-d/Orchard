@@ -2,12 +2,14 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using Glimpse.Ado.AlternateType;
 using NHibernate.Driver;
 using NHibernate.Engine;
 using NHibernate.SqlCommand;
 using NHibernate.SqlTypes;
 
+// Glimpse.Ado.AlternateType (GlimpseDbConnection / GlimpseDbCommand) has no .NET 8.0
+// equivalent. GlimpseDriver now delegates to the underlying driver without Glimpse wrapping.
+// For SQL profiling on .NET 8.0 consider MiniProfiler.NHibernate.
 namespace Orchard.Glimpse.ADO {
     public class GlimpseDriver : IDriver {
         private readonly IDriver _decoratedService;
@@ -21,11 +23,11 @@ namespace Orchard.Glimpse.ADO {
         }
 
         public DbConnection CreateConnection() {
-            return new GlimpseDbConnection(_decoratedService.CreateConnection() as DbConnection);
+            return _decoratedService.CreateConnection();
         }
 
         public DbCommand GenerateCommand(CommandType type, SqlString sqlString, SqlType[] parameterTypes) {
-            return new GlimpseDbCommand(_decoratedService.GenerateCommand(type, sqlString, parameterTypes) as DbCommand);
+            return _decoratedService.GenerateCommand(type, sqlString, parameterTypes);
         }
 
         public void PrepareCommand(DbCommand command) {
@@ -53,19 +55,12 @@ namespace Orchard.Glimpse.ADO {
         }
 
         public bool SupportsMultipleOpenReaders => _decoratedService.SupportsMultipleOpenReaders;
-
         public bool SupportsMultipleQueries => _decoratedService.SupportsMultipleQueries;
-
         public bool RequiresTimeSpanForTime => _decoratedService.RequiresTimeSpanForTime;
-
         public bool SupportsSystemTransactions => _decoratedService.SupportsSystemTransactions;
-
         public bool SupportsNullEnlistment => _decoratedService.SupportsNullEnlistment;
-
         public bool SupportsEnlistmentWhenAutoEnlistmentIsDisabled => _decoratedService.SupportsEnlistmentWhenAutoEnlistmentIsDisabled;
-
         public bool HasDelayedDistributedTransactionCompletion => _decoratedService.HasDelayedDistributedTransactionCompletion;
-
         public DateTime MinDate => _decoratedService.MinDate;
     }
 }

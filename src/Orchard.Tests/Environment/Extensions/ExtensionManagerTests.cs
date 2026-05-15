@@ -13,6 +13,8 @@ using Orchard.Environment.Extensions.Models;
 using Orchard.FileSystems.Dependencies;
 using Orchard.Tests.Extensions.ExtensionTypes;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.Extensions {
     [TestFixture]

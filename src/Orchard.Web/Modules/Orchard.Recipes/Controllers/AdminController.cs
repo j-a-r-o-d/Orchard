@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+using System.Linq;
 using Orchard.DisplayManagement;
 using Orchard.Environment.Configuration;
 using Orchard.Environment.Extensions;
@@ -11,6 +10,8 @@ using Orchard.Recipes.ViewModels;
 using Orchard.Security;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Recipes.Controllers {
     [Admin]

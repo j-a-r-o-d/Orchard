@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.ContentManagement;
 using Orchard.Core.Settings.Models;
 using Orchard.DisplayManagement;
@@ -21,6 +19,10 @@ using Orchard.Users.ViewModels;
 using Orchard.Utility.Extensions;
 using Orchard.Mvc.Html;
 using Orchard.Users.Constants;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Users.Controllers {
     [ValidateInput(false)]

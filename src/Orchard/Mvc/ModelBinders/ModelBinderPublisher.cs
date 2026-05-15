@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
+using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.ModelBinders {
     public class ModelBinderPublisher : IModelBinderPublisher {

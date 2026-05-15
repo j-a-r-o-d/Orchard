@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -15,6 +15,8 @@ using Orchard.Environment.Extensions.Models;
 using Orchard.FileSystems.VirtualPath;
 using Orchard.Tests.Localization;
 using Orchard.UI.Resources;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.DisplayManagement.Descriptors {
     [TestFixture]

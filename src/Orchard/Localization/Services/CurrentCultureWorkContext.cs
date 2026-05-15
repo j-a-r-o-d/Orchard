@@ -1,16 +1,18 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Orchard.Mvc;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Services {
     public class CurrentCultureWorkContext : IWorkContextStateProvider {
         private readonly IEnumerable<ICultureSelector> _cultureSelectors;
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly Microsoft.AspNetCore.Http.IHttpContextAccessor _httpContextAccessor;
         private readonly ICultureManager _cultureManager;
 
         public CurrentCultureWorkContext(IEnumerable<ICultureSelector> cultureSelectors,
-            IHttpContextAccessor httpContextAccessor,
+            Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor,
             ICultureManager cultureManager) {
             _cultureSelectors = cultureSelectors;
             _httpContextAccessor = httpContextAccessor;
@@ -26,7 +28,7 @@ namespace Orchard.Localization.Services {
         }
 
         private string GetCurrentCulture() {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.HttpContext;
 
             var supportedCultures = _cultureManager.ListCultures().ToList();
 

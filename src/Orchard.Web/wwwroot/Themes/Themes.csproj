@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Themes</AssemblyName>
+    <OutputType>Library</OutputType>
+    <Prefer32Bit>false</Prefer32Bit>
+    <RootNamespace>Themes</RootNamespace>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Orchard/Orchard.Framework.csproj" />
+    <ProjectReference Include="../Modules/Orchard.Layouts/Orchard.Layouts.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.ViewEngines {
     public class CreateThemeViewEngineParams {

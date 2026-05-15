@@ -1,4 +1,3 @@
-﻿using System.Web;
 using Autofac;
 using Moq;
 using NUnit.Framework;
@@ -6,12 +5,16 @@ using Orchard.Environment;
 using Orchard.Mvc;
 using Orchard.Tests.Stubs;
 using Orchard.Tests.Utility;
+using NUnit.Framework.Legacy;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Tests.Environment {
     [TestFixture]
     public class DefaultWorkContextAccessorTests : ContainerTestBase {
 
-        HttpContextBase _httpContextCurrent;
+        HttpContext _httpContextCurrent;
 
         public override void Init() {
             _httpContextCurrent = null;

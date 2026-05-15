@@ -1,11 +1,15 @@
-﻿using System.Web.Mvc;
-using System.Web.Routing;
 using Moq;
 using NUnit.Framework;
 using Orchard.Localization;
 using Orchard.Security;
 using Orchard.Tests.Stubs;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.UI.Admin {
     [TestFixture]

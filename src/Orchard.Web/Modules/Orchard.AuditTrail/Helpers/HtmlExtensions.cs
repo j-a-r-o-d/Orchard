@@ -1,6 +1,7 @@
-﻿using System.Web;
-using System.Web.Mvc;
+using System.Web;
 using System.Web.Mvc.Html;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.AuditTrail.Helpers {
     public static class HtmlExtensions {

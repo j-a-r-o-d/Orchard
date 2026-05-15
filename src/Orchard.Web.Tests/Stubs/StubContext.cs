@@ -1,4 +1,5 @@
-﻿using System.Web;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Web.Tests.Stubs {
     internal class StubContext : HttpContextBase {

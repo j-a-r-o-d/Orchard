@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
@@ -22,7 +22,7 @@ namespace Orchard.Environment.Configuration {
 
             var connectionStringSettings = ConfigurationManager.ConnectionStrings[tenantName] ?? ConfigurationManager.ConnectionStrings[name];
             if (connectionStringSettings != null) {
-                return connectionStringSettings.ConnectionString;
+                return connectionStringSettings;
             }
 
             return String.Empty;

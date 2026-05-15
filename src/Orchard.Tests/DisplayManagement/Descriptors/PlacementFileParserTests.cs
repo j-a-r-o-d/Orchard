@@ -1,10 +1,12 @@
-﻿using System.Linq;
+using System.Linq;
 using Autofac;
 using NUnit.Framework;
 using Orchard.Caching;
 using Orchard.DisplayManagement.Descriptors.ShapePlacementStrategy;
 using Orchard.FileSystems.WebSite;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.DisplayManagement.Descriptors {
     [TestFixture]

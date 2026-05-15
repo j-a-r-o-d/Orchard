@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement.MetaData;
 using Orchard.ContentManagement.MetaData.Models;
 using Orchard.Data;
@@ -12,6 +11,8 @@ using Orchard.Layouts.Framework.Harvesters;
 using Orchard.Layouts.Helpers;
 using Orchard.Layouts.Services;
 using Orchard.Mvc.Html;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Layouts.Providers {
     public class ContentFieldElementHarvester : Component, IElementHarvester {

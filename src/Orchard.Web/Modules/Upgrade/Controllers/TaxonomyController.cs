@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Net;
-using System.Web.Mvc;
 using Orchard;
 using Orchard.ContentManagement;
 using Orchard.Environment.Features;
@@ -13,6 +12,8 @@ using Orchard.Taxonomies.Services;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
 using Upgrade.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Upgrade.Controllers {
     [Admin]

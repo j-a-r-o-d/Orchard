@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using Autofac;
 using NUnit.Framework;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.AutofacUtil {
     [TestFixture]

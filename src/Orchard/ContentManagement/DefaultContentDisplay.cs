@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Web;
-using System.Web.Routing;
 using Orchard.ContentManagement.Handlers;
 using Orchard.DisplayManagement;
 using Orchard.DisplayManagement.Descriptors;
@@ -10,6 +9,9 @@ using Orchard.FileSystems.VirtualPath;
 using Orchard.Logging;
 using Orchard.Mvc.Routes;
 using Orchard.UI.Zones;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.ContentManagement {
     public class DefaultContentDisplay : IContentDisplay {
@@ -17,7 +19,7 @@ namespace Orchard.ContentManagement {
         private readonly IShapeFactory _shapeFactory;
         private readonly Lazy<IShapeTableLocator> _shapeTableLocator;
 
-        private readonly RequestContext _requestContext;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IVirtualPathProvider _virtualPathProvider;
         private readonly IWorkContextAccessor _workContextAccessor;
         private readonly ShellSettings _shellSettings;
@@ -27,14 +29,14 @@ namespace Orchard.ContentManagement {
             Lazy<IEnumerable<IContentHandler>> handlers,
             IShapeFactory shapeFactory,
             Lazy<IShapeTableLocator> shapeTableLocator,
-            RequestContext requestContext,
+            IHttpContextAccessor httpContextAccessor,
             IVirtualPathProvider virtualPathProvider,
             IWorkContextAccessor workContextAccessor,
             ShellSettings shellSettings) {
             _handlers = handlers;
             _shapeFactory = shapeFactory;
             _shapeTableLocator = shapeTableLocator;
-            _requestContext = requestContext;
+            _httpContextAccessor = httpContextAccessor;
             _virtualPathProvider = virtualPathProvider;
             _workContextAccessor = workContextAccessor;
             _shellSettings = shellSettings;
@@ -60,7 +62,7 @@ namespace Orchard.ContentManagement {
             itemShape.Metadata.DisplayType = actualDisplayType;
 
             var context = new BuildDisplayContext(itemShape, content, actualDisplayType, groupId, _shapeFactory);
-            var workContext = _workContextAccessor.GetContext(_requestContext.HttpContext);
+            var workContext = _workContextAccessor.GetContext(_httpContextAccessor.HttpContext);
             context.Layout = workContext.Layout;
 
             BindPlacement(context, actualDisplayType, stereotype);
@@ -84,7 +86,7 @@ namespace Orchard.ContentManagement {
             ((IShape)itemShape).Metadata.Alternates.Add(actualShapeType + "__" + content.ContentItem.ContentType);
 
             var context = new BuildEditorContext(itemShape, content, groupId, _shapeFactory);
-            var workContext = _workContextAccessor.GetContext(_requestContext.HttpContext);
+            var workContext = _workContextAccessor.GetContext(_httpContextAccessor.HttpContext);
             context.Layout = workContext.Layout;
             BindPlacement(context, null, stereotype);
 
@@ -105,7 +107,7 @@ namespace Orchard.ContentManagement {
             dynamic itemShape = CreateItemShape(actualShapeType);
             itemShape.ContentItem = content.ContentItem;
 
-            var workContext = _workContextAccessor.GetContext(_requestContext.HttpContext);
+                var workContext = _workContextAccessor.GetContext(_httpContextAccessor.HttpContext);
 
             var theme = workContext.CurrentTheme;
             var shapeTable = _shapeTableLocator.Value.Lookup(theme.Id);
@@ -129,7 +131,7 @@ namespace Orchard.ContentManagement {
         private void BindPlacement(BuildShapeContext context, string displayType, string stereotype) {
             context.FindPlacement = (partShapeType, differentiator, defaultLocation) => {
 
-                var workContext = _workContextAccessor.GetContext(_requestContext.HttpContext);
+                    var workContext = _workContextAccessor.GetContext(_httpContextAccessor.HttpContext);
 
                 var theme = workContext.CurrentTheme;
                 var shapeTable = _shapeTableLocator.Value.Lookup(theme.Id);
@@ -166,7 +168,7 @@ namespace Orchard.ContentManagement {
         /// Gets the current app-relative path, i.e. ~/my-blog/foo.
         /// </summary>
         private string GetPath() {
-            var appRelativePath = _virtualPathProvider.ToAppRelative(_requestContext.HttpContext.Request.Path);
+            var appRelativePath = _virtualPathProvider.ToAppRelative(_httpContextAccessor.HttpContext.Request.Path);
             // If the tenant has a prefix, we strip the tenant prefix away.
             if (_urlPrefix != null)
                 appRelativePath = _urlPrefix.RemoveLeadingSegments(appRelativePath);

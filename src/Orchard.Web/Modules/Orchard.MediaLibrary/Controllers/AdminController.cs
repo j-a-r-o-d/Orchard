@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.MetaData;
 using Orchard.Core.Title.Models;
@@ -16,6 +15,8 @@ using Orchard.Mvc;
 using Orchard.Themes;
 using Orchard.UI.Navigation;
 using Orchard.Validation;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaLibrary.Controllers {
     [ValidateInput(false)]

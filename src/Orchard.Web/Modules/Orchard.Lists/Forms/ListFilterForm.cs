@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.Core.Containers.Models;
 using Orchard.Core.Containers.Services;
 using Orchard.DisplayManagement;
 using Orchard.Lists.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Lists.Forms {
     public class ListFilterForm : Component, IFormProvider {

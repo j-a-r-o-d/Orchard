@@ -1,9 +1,17 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web.Http.Dependencies;
 using Autofac;
 
 namespace Orchard.WebApi {
+    public interface IDependencyScope : IDisposable {
+        object GetService(Type serviceType);
+        IEnumerable<object> GetServices(Type serviceType);
+    }
+
+    public interface IDependencyResolver : IDependencyScope {
+        IDependencyScope BeginScope();
+    }
+
     public class AutofacWebApiDependencyResolver : IDependencyResolver {
         readonly ILifetimeScope _container;
         readonly IDependencyScope _rootDependencyScope;
@@ -39,3 +47,4 @@ namespace Orchard.WebApi {
         }
     }
 }
+// No System.Web.Http.Dependencies reference needed - interfaces defined inline above

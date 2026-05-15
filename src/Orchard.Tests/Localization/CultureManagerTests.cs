@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -20,6 +20,8 @@ using Orchard.Security;
 using Orchard.Tests.ContentManagement;
 using Orchard.Tests.Stubs;
 using Orchard.UI.Notify;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Localization {
     [TestFixture]

@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Environment;
 using Orchard.Environment.Configuration;
 using Orchard.Logging;
@@ -10,6 +9,8 @@ using Orchard.Localization;
 using Orchard.Recipes.Services;
 using Orchard.Themes;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Setup.Controllers {
     [ValidateInput(false), Themed]

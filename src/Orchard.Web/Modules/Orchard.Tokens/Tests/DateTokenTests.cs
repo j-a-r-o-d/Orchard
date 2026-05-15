@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using Autofac;
 using NUnit.Framework;
@@ -7,6 +7,8 @@ using Orchard.Services;
 using Orchard.Tokens.Implementation;
 using Orchard.Tokens.Providers;
 using Orchard.Localization.Models;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tokens.Tests {
     [TestFixture]

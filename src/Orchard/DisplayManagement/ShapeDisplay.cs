@@ -1,22 +1,25 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.DisplayManagement.Implementation;
 using Orchard.DisplayManagement.Shapes;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.DisplayManagement {
     public class ShapeDisplay : IShapeDisplay {
         private readonly IDisplayHelperFactory _displayHelperFactory;
         private readonly IWorkContextAccessor _workContextAccessor;
-        private readonly HttpContextBase _httpContextBase;
+        private readonly HttpContext _httpContextBase;
         private readonly RequestContext _requestContext;
 
         public ShapeDisplay(
             IDisplayHelperFactory displayHelperFactory, 
             IWorkContextAccessor workContextAccessor, 
-            HttpContextBase httpContextBase,
+            HttpContext httpContextBase,
             RequestContext requestContext) {
             _displayHelperFactory = displayHelperFactory;
             _workContextAccessor = workContextAccessor;

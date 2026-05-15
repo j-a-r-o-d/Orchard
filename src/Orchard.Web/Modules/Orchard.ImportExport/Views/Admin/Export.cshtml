@@ -1,4 +1,4 @@
-﻿@model Orchard.ImportExport.ViewModels.ExportViewModel
+@model Orchard.ImportExport.ViewModels.ExportViewModel
 @{ Layout.Title = T("Export").ToString(); }
 @using (Html.BeginFormAntiForgeryPost(Url.Action("Export", new { area = "Orchard.ImportExport" }), FormMethod.Post, new { enctype = "multipart/form-data" })) {
     Html.ValidationSummary();

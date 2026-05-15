@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Globalization;
-using System.Web.Mvc;
 using Orchard.DisplayManagement;
 using Orchard.Forms.Services;
 using Orchard.Localization;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Projections.PropertyEditors.Forms {
     public class DateTimePropertyForm : IFormProvider {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autofac;
@@ -24,6 +24,8 @@ using Orchard.Tests.Modules;
 using Orchard.Tests.Stubs;
 using Orchard.UI.Notify;
 using Orchard.UI.PageClass;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Core.Tests.Body {
     [TestFixture]

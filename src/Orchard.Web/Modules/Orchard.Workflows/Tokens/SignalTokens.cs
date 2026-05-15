@@ -1,11 +1,12 @@
-﻿using System;
+using System;
 using System.Web;
-using System.Web.Mvc;
 using Orchard.Localization;
 using Orchard.Mvc.Extensions;
 using Orchard.Tokens;
 using Orchard.Workflows.Models;
 using Orchard.Workflows.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Workflows.Tokens {
     public class SignalTokens : ITokenProvider {

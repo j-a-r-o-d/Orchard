@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using log4net;
 using Orchard.Data;
@@ -6,6 +6,8 @@ using Orchard.Logging;
 using Orchard.Mvc;
 using Orchard.Recipes.Events;
 using Orchard.Recipes.Models;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Recipes.Services {
     public class RecipeManager : Component, IRecipeManager {
@@ -58,7 +60,7 @@ namespace Orchard.Recipes.Services {
             }
 
             // Sets the request timeout to a configurable amount of seconds to give enough time to execute custom recipes.
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             if (httpContext != null) {
                 httpContext.Server.ScriptTimeout = RecipeExecutionTimeout;
             }

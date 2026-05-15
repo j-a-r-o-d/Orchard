@@ -1,15 +1,18 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
-using System.Web.Mvc;
-using System.Web.Mvc.Html;
-using System.Web.Routing;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Orchard.Localization;
 using Orchard.Utility;
 using Orchard.Utility.Extensions;
 using System.Web;
+using HtmlString = Microsoft.AspNetCore.Html.HtmlString;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Mvc.Html {
     public static class HtmlHelperExtensions {
@@ -305,7 +308,7 @@ namespace Orchard.Mvc.Html {
         }
         #endregion
 
-        
+
         #region BeginFormAntiForgeryPost
 
         public static MvcForm BeginFormAntiForgeryPost(this HtmlHelper htmlHelper) {
@@ -443,10 +446,10 @@ namespace Orchard.Mvc.Html {
 
             var viewContext = htmlHelper.ViewContext;
             var newViewContext = new ViewContext(
-                viewContext.Controller.ControllerContext, 
-                viewContext.View, 
-                viewDataContainer.ViewData, 
-                viewContext.TempData, 
+                viewContext.Controller.ControllerContext,
+                viewContext.View,
+                viewDataContainer.ViewData,
+                viewContext.TempData,
                 viewContext.Writer);
 
             return new HtmlHelper<TModel>(newViewContext, viewDataContainer, htmlHelper.RouteCollection);

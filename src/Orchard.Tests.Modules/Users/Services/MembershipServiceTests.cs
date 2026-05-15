@@ -34,6 +34,8 @@ using Orchard.UI.PageClass;
 using Orchard.Users.Handlers;
 using Orchard.Users.Models;
 using Orchard.Users.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Users.Services 
 {
@@ -47,7 +49,7 @@ namespace Orchard.Tests.Modules.Users.Services
         private StubClock _clock;
         private Mock<WorkContext> _workContext;
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void InitFixture() {
             var databaseFileName = System.IO.Path.GetTempFileName();
             _sessionFactory = DataUtility.CreateSessionFactory(
@@ -63,7 +65,7 @@ namespace Orchard.Tests.Modules.Users.Services
                 typeof(ContentTypePartDefinitionRecord));
         }
 
-        [TestFixtureTearDown]
+        [OneTimeTearDown]
         public void TermFixture() {
 
         }

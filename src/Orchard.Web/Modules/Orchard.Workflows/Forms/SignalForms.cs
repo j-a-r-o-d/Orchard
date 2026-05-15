@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using System.Xml.Linq;
 using Newtonsoft.Json;
 using Orchard.Data;
@@ -9,6 +8,8 @@ using Orchard.Forms.Services;
 using Orchard.Localization;
 using Orchard.Workflows.Activities;
 using Orchard.Workflows.Models;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Workflows.Forms {
     public class SignalForms : IFormProvider {

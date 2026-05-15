@@ -1,5 +1,6 @@
-﻿using System;
-using System.Web;
+using System;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Services {
     public class SiteCalendarSelector : ICalendarSelector {
@@ -9,7 +10,7 @@ namespace Orchard.Localization.Services {
             _workContextAccessor = workContextAccessor;
         }
 
-        public CalendarSelectorResult GetCalendar(HttpContextBase context) {
+        public CalendarSelectorResult GetCalendar(HttpContext context) {
             string currentCalendarName = _workContextAccessor.GetContext().CurrentSite.SiteCalendar;
 
 			if (String.IsNullOrEmpty(currentCalendarName)) {

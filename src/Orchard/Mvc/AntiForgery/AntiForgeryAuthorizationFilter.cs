@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Specialized;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Environment.Extensions;
 using Orchard.Mvc.Filters;
 using Orchard.Security;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Mvc.AntiForgery {
     public class AntiForgeryAuthorizationFilter : FilterProvider, IAuthorizationFilter {
@@ -83,11 +86,11 @@ namespace Orchard.Mvc.AntiForgery {
         #region HackHttpContext
 
         private class HackHttpContext : HttpContextWrapper {
-            private readonly HttpContextBase _originalHttpContextBase;
+            private readonly HttpContext _originalHttpContextBase;
             private readonly HttpContext _originalHttpContext;
             private HttpRequestWrapper _request;
 
-            public HackHttpContext(HttpContextBase httpContextBase, HttpContext httpContext)
+            public HackHttpContext(HttpContext httpContextBase, HttpContext httpContext)
                 : base(httpContext) {
                 _originalHttpContextBase = httpContextBase;
                 _originalHttpContext = httpContext;

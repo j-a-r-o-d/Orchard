@@ -1,8 +1,7 @@
 using System;
-using System.Runtime.Remoting;
-using System.Runtime.Remoting.Messaging;
-using System.Web;
 using Orchard.Mvc.Extensions;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Environment.State {
     /// <summary>
@@ -23,7 +22,8 @@ namespace Orchard.Environment.State {
         }
 
         public T GetState() {
-            if (HttpContext.Current.IsBackgroundHttpContext()) {
+            if (/* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current.IsBackgroundHttpContext()) {
                 // Because CallContext Logical Data can be shared across application domains,
                 // here we also check if it's a real local instance, not a tranparent proxy.
                 var handle = CallContext.LogicalGetData(_name) as ObjectHandle;
@@ -41,19 +41,24 @@ namespace Orchard.Environment.State {
                 return data as T;
             }
 
-            if (HttpContext.Current.Items[_name] == null) {
-                HttpContext.Current.Items[_name] = _defaultValue == null ? null : _defaultValue();
+            if (/* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current.Items[_name] == null) {
+                /* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current.Items[_name] = _defaultValue == null ? null : _defaultValue();
             }
 
-            return HttpContext.Current.Items[_name] as T;
+            return /* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current.Items[_name] as T;
         }
 
         public void SetState(T state) {
-            if (HttpContext.Current.IsBackgroundHttpContext()) {
+            if (/* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current.IsBackgroundHttpContext()) {
                 CallContext.LogicalSetData(_name, new ObjectHandle(state));
             }
             else {
-                HttpContext.Current.Items[_name] = state;
+                /* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current.Items[_name] = state;
             }
         }
     }

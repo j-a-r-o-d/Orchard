@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autofac;
@@ -11,6 +11,8 @@ using Orchard.Roles.Models;
 using Orchard.Roles.Services;
 using Orchard.Security.Permissions;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Roles.Services {
     [TestFixture]

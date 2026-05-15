@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.Environment.Extensions;
 using Orchard.Indexing;
@@ -8,6 +7,8 @@ using Orchard.MediaLibrary.Models;
 using Orchard.MediaLibrary.ViewModels;
 using Orchard.Themes;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Search.Controllers {
     [Admin]

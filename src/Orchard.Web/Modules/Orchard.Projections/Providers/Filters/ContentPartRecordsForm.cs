@@ -1,11 +1,12 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement.Records;
 using Orchard.DisplayManagement;
 using Orchard.Environment.ShellBuilders.Models;
 using Orchard.Forms.Services;
 using Orchard.Localization;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Projections.Providers.Filters {
     public class ContentPartRecordsForm : IFormProvider {

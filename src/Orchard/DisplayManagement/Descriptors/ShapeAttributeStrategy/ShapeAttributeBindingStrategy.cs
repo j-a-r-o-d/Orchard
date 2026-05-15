@@ -8,13 +8,15 @@ using System.Linq.Expressions;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Autofac;
 using Autofac.Core;
 using Microsoft.CSharp.RuntimeBinder;
 using Orchard.DisplayManagement.Implementation;
 using Orchard.Mvc.Spooling;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.DisplayManagement.Descriptors.ShapeAttributeStrategy {
     public class ShapeAttributeBindingStrategy : IShapeTableProvider {
@@ -49,7 +51,7 @@ namespace Orchard.DisplayManagement.Descriptors.ShapeAttributeStrategy {
             ShapeAttributeOccurrence attributeOccurrence,
             ShapeDescriptor descriptor) {
             return context => {
-                var serviceInstance = _componentContext.ResolveComponent(attributeOccurrence.Registration, Enumerable.Empty<Parameter>());
+                var serviceInstance = _componentContext.ResolveComponent(new Autofac.Core.Resolving.Pipeline.ResolveRequest(new Autofac.Core.TypedService(attributeOccurrence.Registration.Activator.LimitType), attributeOccurrence.Registration, Enumerable.Empty<Parameter>()));
 
                 // oversimplification for the sake of evolving
                 return PerformInvoke(context, attributeOccurrence.MethodInfo, serviceInstance);

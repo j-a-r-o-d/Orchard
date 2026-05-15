@@ -1,9 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using Orchard.Commands;
 using System;
 using System.Linq;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Commands {
     [TestFixture]

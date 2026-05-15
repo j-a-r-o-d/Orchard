@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Web;
-using System.Web.Hosting;
-using System.Web.Mvc;
+using Microsoft.Extensions.Hosting;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.UI.Resources {
     public class ResourceDefinition {
         private static readonly char[] _queryStringChars = new [] { '?' };
-        
+
         private static readonly Dictionary<string, string> _resourceTypeTagNames = new Dictionary<string, string> {
             { "script", "script" },
             { "stylesheet", "link" }

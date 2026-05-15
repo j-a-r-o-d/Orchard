@@ -1,6 +1,8 @@
-﻿using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.SecureSocketsLayer.Models;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.SecureSocketsLayer.Services {
     public interface ISecureSocketsLayerService : IDependency {

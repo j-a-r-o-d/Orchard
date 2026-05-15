@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Html;
 using System.Text;
-using System.Web.Mvc;
-using System.Web.Routing;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Core.Feeds.Services {
     public class FeedManager : IFeedManager {
@@ -31,7 +34,7 @@ namespace Orchard.Core.Feeds.Services {
         public void Register(string title, string format, string url) {
             _links.Add(new Link { Title = title, Url = url });
         }
-        
+
         public MvcHtmlString GetRegisteredLinks(HtmlHelper html) {
             var urlHelper = new UrlHelper(html.ViewContext.RequestContext, html.RouteCollection);
 

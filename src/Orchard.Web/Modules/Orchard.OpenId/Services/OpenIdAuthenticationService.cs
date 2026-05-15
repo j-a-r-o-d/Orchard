@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Security;
 using Orchard.Environment.Configuration;
 using Orchard.Environment.Extensions;
@@ -9,6 +8,8 @@ using Orchard.Mvc.Extensions;
 using Orchard.Security;
 using Orchard.Security.Providers;
 using Orchard.Services;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.OpenId.Services {
     [OrchardFeature("Orchard.OpenId")]
@@ -104,7 +105,7 @@ namespace Orchard.OpenId.Services {
         }
 
         public bool IsLocalUser() {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
 
             if (httpContext.IsBackgroundContext()) {
                 return true;

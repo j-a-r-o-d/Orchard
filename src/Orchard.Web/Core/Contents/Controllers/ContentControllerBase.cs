@@ -1,8 +1,10 @@
-﻿using System;
-using System.Web.Mvc;
-using System.Web.Routing;
+using System;
 using Orchard.ContentManagement;
 using Orchard.Mvc.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Core.Contents.Controllers {
     public abstract class ContentControllerBase : Controller {

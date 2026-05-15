@@ -1,5 +1,7 @@
-﻿using System;
+using System;
 using Orchard.Mvc;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Themes.Preview {
     public class PreviewTheme : IPreviewTheme {
@@ -11,7 +13,7 @@ namespace Orchard.Themes.Preview {
         }
 
         public string GetPreviewTheme() {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             if (httpContext.Session != null) {
                 return Convert.ToString(httpContext.Session[PreviewThemeKey]);
             }
@@ -20,7 +22,7 @@ namespace Orchard.Themes.Preview {
         }
 
         public void SetPreviewTheme(string themeName) {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             if (httpContext.Session != null) {
                 if (string.IsNullOrEmpty(themeName)) {
                     httpContext.Session.Remove(PreviewThemeKey);

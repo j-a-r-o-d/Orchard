@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Web.Routing;
 using Orchard.Alias.Implementation.Holder;
 using System.Collections.Concurrent;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Alias.Implementation.Map {
     public class AliasMap {

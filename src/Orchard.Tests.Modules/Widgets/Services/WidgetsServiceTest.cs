@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autofac;
@@ -25,6 +25,8 @@ using Orchard.UI.Notify;
 using Orchard.UI.PageClass;
 using Orchard.Widgets.Models;
 using Orchard.Widgets.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Widgets.Services {
 

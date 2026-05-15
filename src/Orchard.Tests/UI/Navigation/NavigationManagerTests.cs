@@ -1,7 +1,5 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Autofac;
 using NUnit.Framework;
 using Orchard.ContentManagement;
@@ -14,6 +12,12 @@ using Orchard.Security.Permissions;
 using Orchard.Tests.Stubs;
 using Orchard.UI.Navigation;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.UI.Navigation {
     [TestFixture]

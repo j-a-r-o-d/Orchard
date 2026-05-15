@@ -1,6 +1,8 @@
 using System;
-using System.Web.Mvc;
-using System.Web.Routing;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Core.Feeds {
     public interface IFeedManager : IDependency {

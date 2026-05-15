@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using System.Xml.Linq;
 using Orchard.Comments.Models;
 using Orchard.ContentManagement;
@@ -9,6 +8,8 @@ using Orchard.Core.Feeds.Models;
 using Orchard.Core.Feeds.StandardBuilders;
 using Orchard.Localization;
 using Orchard.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Comments.Feeds {
     public class CommentFeedItemBuilder : IFeedItemBuilder {

@@ -1,9 +1,10 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using Orchard.DisplayManagement;
 using Orchard.Events;
 using Orchard.Localization;
 using Orchard.Tags.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Tags.Projections {
     public interface IFormProvider : IEventHandler {

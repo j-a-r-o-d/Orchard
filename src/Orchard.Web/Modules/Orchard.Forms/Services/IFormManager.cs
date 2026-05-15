@@ -1,5 +1,6 @@
-﻿using System.Web.Mvc;
 using Orchard.ContentManagement.Handlers;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Forms.Services {
     public interface IFormManager : IDependency {

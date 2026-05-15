@@ -1,7 +1,8 @@
 using System.Data;
-using System.Web.Mvc;
 using NHibernate;
 using Orchard.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Data {
     public interface ITransactionManager : IDependency {

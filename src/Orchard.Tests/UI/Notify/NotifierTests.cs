@@ -1,6 +1,8 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Orchard.Localization;
 using Orchard.UI.Notify;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.UI.Notify {
     [TestFixture]

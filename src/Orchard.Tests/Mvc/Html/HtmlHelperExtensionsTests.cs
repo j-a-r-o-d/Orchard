@@ -1,11 +1,14 @@
-﻿using System.IO;
+using System.IO;
 using System.Web;
-using System.Web.Mvc;
 using System.Web.Mvc.Html;
 using Moq;
 using NUnit.Framework;
 using Orchard.Mvc.Html;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Mvc.Html {
     [TestFixture]

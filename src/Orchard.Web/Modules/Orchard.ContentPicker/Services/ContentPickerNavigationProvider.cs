@@ -1,9 +1,11 @@
-﻿using System;
+using System;
 using System.Linq;
 using Orchard.ContentManagement.MetaData;
 using Orchard.ContentPicker.Settings;
 using Orchard.Localization;
 using Orchard.UI.Navigation;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.ContentPicker.Services {
     public class ContentPickerNavigationProvider : INavigationProvider {
@@ -26,7 +28,7 @@ namespace Orchard.ContentPicker.Services {
 
         public void GetNavigation(NavigationBuilder builder) {
             var workContext = _workContextAccessor.GetContext();
-            var httpContext = workContext.HttpContext;
+            HttpContext httpContext = workContext.HttpContext;
 
             if (httpContext == null) {
                 return;

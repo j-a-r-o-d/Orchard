@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+using System.Linq;
 using Orchard.ContentManagement;
 using Orchard.Data;
 using Orchard.DisplayManagement;
@@ -12,6 +11,8 @@ using Orchard.Layouts.Services;
 using Orchard.Layouts.ViewModels;
 using Orchard.Localization;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Layouts.Controllers {
     [Admin]

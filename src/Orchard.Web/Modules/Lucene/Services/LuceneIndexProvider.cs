@@ -10,13 +10,13 @@ using Lucene.Net.Documents;
 using Lucene.Net.Index;
 using Lucene.Net.Search;
 using Lucene.Net.Store;
+using Lucene.Net.Util;
 using Orchard.Environment.Configuration;
 using Orchard.FileSystems.AppData;
 using Orchard.Indexing;
 using Orchard.Localization;
 using Orchard.Logging;
 using Directory = Lucene.Net.Store.Directory;
-using Version = Lucene.Net.Util.Version;
 
 namespace Lucene.Services {
     /// <summary>
@@ -27,7 +27,7 @@ namespace Lucene.Services {
         private readonly string _basePath;
         private ILuceneAnalyzerProvider _analyzerProvider;
 
-        public static readonly Version LuceneVersion = Version.LUCENE_29;
+        public static readonly LuceneVersion LuceneVersion = LuceneVersion.LUCENE_48;
         public static readonly DateTime DefaultMinDateTime = new DateTime(1980, 1, 1);
         public static readonly int BatchSize = BooleanQuery.MaxClauseCount;
 
@@ -86,8 +86,8 @@ namespace Lucene.Services {
                 return true;
             }
 
-            using (var reader = IndexReader.Open(GetDirectory(indexName), true)) {
-                return reader.NumDocs() == 0;
+            using (var reader = DirectoryReader.Open(GetDirectory(indexName))) {
+                return reader.NumDocs == 0;
             }
         }
 
@@ -96,13 +96,16 @@ namespace Lucene.Services {
                 return 0;
             }
 
-            using (var reader = IndexReader.Open(GetDirectory(indexName), true)) {
-                return reader.NumDocs();
+            using (var reader = DirectoryReader.Open(GetDirectory(indexName))) {
+                return reader.NumDocs;
             }
         }
 
         public void CreateIndex(string indexName) {
-            using (new IndexWriter(GetDirectory(indexName), _analyzerProvider.GetAnalyzer(indexName), true, IndexWriter.MaxFieldLength.UNLIMITED)) {
+            var config = new IndexWriterConfig(LuceneVersion, _analyzerProvider.GetAnalyzer(indexName)) {
+                OpenMode = OpenMode.CREATE
+            };
+            using (new IndexWriter(GetDirectory(indexName), config)) {
             }
         }
 
@@ -129,7 +132,10 @@ namespace Lucene.Services {
             // Remove any previous document for these content items
             Delete(indexName, indexDocuments.Select(i => i.ContentItemId));
 
-            using (var writer = new IndexWriter(GetDirectory(indexName), _analyzerProvider.GetAnalyzer(indexName), false, IndexWriter.MaxFieldLength.UNLIMITED)) {
+            var config = new IndexWriterConfig(LuceneVersion, _analyzerProvider.GetAnalyzer(indexName)) {
+                OpenMode = OpenMode.CREATE_OR_APPEND
+            };
+            using (var writer = new IndexWriter(GetDirectory(indexName), config)) {
                 foreach (var indexDocument in indexDocuments) {
                     var doc = CreateDocument(indexDocument);
 
@@ -150,7 +156,10 @@ namespace Lucene.Services {
                 return;
             }
 
-            using (var writer = new IndexWriter(GetDirectory(indexName), _analyzerProvider.GetAnalyzer(indexName), false, IndexWriter.MaxFieldLength.UNLIMITED)) {
+            var config = new IndexWriterConfig(LuceneVersion, _analyzerProvider.GetAnalyzer(indexName)) {
+                OpenMode = OpenMode.CREATE_OR_APPEND
+            };
+            using (var writer = new IndexWriter(GetDirectory(indexName), config)) {
                 // Process documents by batch as there is a max number of terms a query can contain (1024 by default).
                 var pageCount = documentIds.Count() / BatchSize + 1;
                 for (int page = 0; page < pageCount; page++) {
@@ -187,8 +196,10 @@ namespace Lucene.Services {
                 return Enumerable.Empty<string>();
             }
 
-            using(var reader = IndexReader.Open(GetDirectory(indexName), true)) {
-                return reader.GetFieldNames(IndexReader.FieldOption.ALL).ToList();
+            using (var reader = DirectoryReader.Open(GetDirectory(indexName))) {
+                return MultiFields.GetMergedFieldInfos(reader)
+                    .Select(fi => fi.Name)
+                    .ToList();
             }
         }
     }

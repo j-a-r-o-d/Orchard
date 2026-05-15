@@ -1,11 +1,12 @@
 using System;
 using System.Web;
-using System.Web.Mvc;
 using Orchard.Localization;
 using Orchard.Media;
 using Orchard.Media.Services;
 using Orchard.Media.ViewModels;
 using Orchard.Themes;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaPicker.Controllers {
     [Themed(false)]

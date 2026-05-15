@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using System.Web.Routing;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Drivers;
 using Orchard.ContentManagement.Handlers;
@@ -14,6 +13,8 @@ using Orchard.FileSystems.VirtualPath;
 using Orchard.Logging;
 using Orchard.Themes.Services;
 using Orchard.UI.Zones;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.ContentTypes.Services {
 

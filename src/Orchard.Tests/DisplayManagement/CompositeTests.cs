@@ -1,5 +1,7 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Orchard.DisplayManagement.Shapes;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.DisplayManagement {
     [TestFixture]

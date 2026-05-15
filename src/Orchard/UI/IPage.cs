@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using Orchard.DisplayManagement.Shapes;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.UI {
     public interface IPage {

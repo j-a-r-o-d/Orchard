@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -20,6 +20,8 @@ using Orchard.Recipes.Services;
 using Orchard.Services;
 using Orchard.Tests.Environment.Extensions;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Recipes.Services {
     [TestFixture]

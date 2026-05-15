@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Authentication;
-using System.Web.Mvc;
 using System.Xml.Linq;
 using Orchard;
 using Orchard.Caching;
@@ -20,6 +19,8 @@ using Orchard.Settings;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
 using Upgrade.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Upgrade.Controllers {
     [Admin]

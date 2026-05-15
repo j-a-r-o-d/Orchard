@@ -1,18 +1,20 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Web;
-using System.Web.Routing;
 using Orchard.Logging;
 using Orchard.Mvc.Extensions;
 using Orchard.Mvc.Routes;
 using Orchard.Mvc.Wrappers;
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Alias.Implementation {
     public static class Utils {
         public static IDictionary<string, string> LookupRouteValues
-            (HttpContextBase httpContext, IEnumerable<RouteDescriptor>
+            (HttpContext httpContext, IEnumerable<RouteDescriptor>
             routeDescriptors,
             string routePath) {
             var queryStringIndex = routePath.IndexOf('?');
@@ -29,7 +31,7 @@ namespace Orchard.Alias.Implementation {
         }
 
         public static IEnumerable<VirtualPathData> LookupVirtualPaths(
-            HttpContextBase httpContext,
+            HttpContext httpContext,
             IEnumerable<RouteDescriptor> routeDescriptors,
             RouteValueDictionary routeValues) {
 
@@ -47,7 +49,7 @@ namespace Orchard.Alias.Implementation {
         }
 
         public static IEnumerable<VirtualPathData> LookupVirtualPaths(
-            HttpContextBase httpContext,
+            HttpContext httpContext,
             IEnumerable<RouteDescriptor> routeDescriptors,
             string areaName,
             IDictionary<string, string> routeValues) {
@@ -111,7 +113,7 @@ namespace Orchard.Alias.Implementation {
         public class LookupHttpContext : HttpContextBaseWrapper {
             private readonly string _path;
 
-            public LookupHttpContext(HttpContextBase httpContext, string path)
+            public LookupHttpContext(HttpContext httpContext, string path)
                 : base(httpContext) {
                 _path = path;
             }
@@ -123,7 +125,7 @@ namespace Orchard.Alias.Implementation {
             private class LookupHttpRequest : HttpRequestBaseWrapper {
                 private readonly string _path;
 
-                public LookupHttpRequest(HttpContextBase httpContextBase, HttpRequestBase httpRequestBase, string path)
+                public LookupHttpRequest(HttpContext httpContextBase, HttpRequestBase httpRequestBase, string path)
                     : base( /*httpContextBase,*/ httpRequestBase) {
                     _path = path;
                 }

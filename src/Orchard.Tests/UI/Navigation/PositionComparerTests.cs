@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using Orchard.UI;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.UI.Navigation {
     [TestFixture]

@@ -1,5 +1,6 @@
-﻿using System.Web.Security;
-using Microsoft.Owin.Security.DataProtection;
+using System.Web.Security;
+using Microsoft.AspNetCore.DataProtection;
+
 
 namespace Orchard.OpenId.Security {
     public class MachineKeyProtectionProvider : IDataProtectionProvider {

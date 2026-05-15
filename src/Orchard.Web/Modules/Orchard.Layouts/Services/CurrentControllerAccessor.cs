@@ -1,12 +1,14 @@
-using System.Web;
-using System.Web.Mvc;
 using Orchard.Layouts.Filters;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Layouts.Services {
     public class CurrentControllerAccessor : ICurrentControllerAccessor {
-        private readonly HttpContextBase _httpContext;
+        private readonly HttpContext _httpContext;
 
-        public CurrentControllerAccessor(HttpContextBase httpContext) {
+        public CurrentControllerAccessor(HttpContext httpContext) {
             _httpContext = httpContext;
         }
 

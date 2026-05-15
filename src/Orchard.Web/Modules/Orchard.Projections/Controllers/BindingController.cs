@@ -1,8 +1,6 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reflection;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.ContentManagement.Records;
 using Orchard.Data;
 using Orchard.DisplayManagement;
@@ -13,6 +11,10 @@ using Orchard.Security;
 using Orchard.UI.Admin;
 using Orchard.UI.Navigation;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Projections.Controllers {
     [ValidateInput(false), Admin]

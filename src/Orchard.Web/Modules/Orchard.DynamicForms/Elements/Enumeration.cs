@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Web.Mvc;
 using Orchard.DynamicForms.Validators.Settings;
 using Orchard.Layouts.Helpers;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.DynamicForms.Elements {
     public class Enumeration : LabeledFormElement {

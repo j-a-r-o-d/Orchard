@@ -1,7 +1,8 @@
 using System;
-using System.Web.Routing;
 using Orchard.Blogs.Models;
 using Orchard.Core.Feeds;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Blogs.Extensions {
     public static class FeedManagerExtensions {

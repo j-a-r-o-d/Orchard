@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using Autofac;
@@ -13,6 +13,8 @@ using Orchard.Events;
 using Orchard.Mvc;
 using Orchard.Tests.Stubs;
 using Orchard.Tests.Utility;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.State {
     [TestFixture]

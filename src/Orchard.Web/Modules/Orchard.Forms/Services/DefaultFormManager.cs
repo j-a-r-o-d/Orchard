@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement.Handlers;
 using Orchard.DisplayManagement;
 using Orchard.Logging;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Forms.Services {
     public class DefaultFormManager : IFormManager {

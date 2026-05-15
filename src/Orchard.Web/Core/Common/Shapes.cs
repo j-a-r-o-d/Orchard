@@ -1,10 +1,11 @@
 using System;
 using System.Web;
-using System.Web.Mvc;
 using Orchard.DisplayManagement;
 using Orchard.DisplayManagement.Descriptors;
 using Orchard.Localization;
 using Orchard.Mvc.Html;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Common {
     public class Shapes : IShapeTableProvider {

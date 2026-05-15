@@ -1,25 +1,16 @@
-﻿using Glimpse.Core.Extensibility;
-using Glimpse.Core.Extensions;
+﻿using System.Collections.Generic;
 using System.Linq;
 
+// Glimpse.Core.Extensibility (TabBase, ITabSetup, IKey) has no .NET 8.0 equivalent.
+// This tab is a no-op stub.
 namespace Orchard.Glimpse.Tabs.Parts {
-    public class PartTab : TabBase, ITabSetup, IKey {
-        public override object GetData(ITabContext context) {
-            var messages = context.GetMessages<PartMessage>().ToList();
-
-            if (!messages.Any()) {
-                return null;
-            }
-
-            return messages;
+    public class PartTab {
+        public object GetData(IEnumerable<PartMessage> messages) {
+            var list = messages?.ToList();
+            return list != null && list.Any() ? (object)list : null;
         }
 
-        public override string Name => "Parts";
-
-        public void Setup(ITabSetupContext context) {
-            context.PersistMessages<PartMessage>();
-        }
-
+        public string Name => "Parts";
         public string Key => "glimpse_orchard_parts";
     }
 }

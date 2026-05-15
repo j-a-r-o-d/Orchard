@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Autofac;
 using Moq;
@@ -21,6 +21,8 @@ using Orchard.Projections.Services;
 using Orchard.Tests;
 using Orchard.Tests.Stubs;
 using Orchard.UI.PageClass;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Projections.Tests.Services {
     [TestFixture]

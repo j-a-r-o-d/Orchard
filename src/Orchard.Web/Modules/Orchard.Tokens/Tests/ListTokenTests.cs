@@ -1,9 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Autofac;
 using NUnit.Framework;
 using Orchard.ContentManagement;
 using Orchard.Tokens.Implementation;
 using Orchard.Tokens.Providers;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tokens.Tests {
     [TestFixture]

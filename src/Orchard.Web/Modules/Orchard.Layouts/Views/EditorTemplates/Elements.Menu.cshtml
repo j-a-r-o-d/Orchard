@@ -1,4 +1,4 @@
-﻿@model Orchard.Layouts.ViewModels.MenuEditorViewModel
+@model Orchard.Layouts.ViewModels.MenuEditorViewModel
 
 @{
     var menuOptions = Model.Menus.Select(x => new SelectListItem {Text = Html.ItemDisplayText(x).ToString(), Value = x.Id.ToString(), Selected = x.Id == Model.CurrentMenuId});

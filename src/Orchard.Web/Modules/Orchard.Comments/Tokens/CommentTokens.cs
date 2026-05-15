@@ -1,10 +1,11 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using Orchard.Comments.Models;
 using Orchard.Comments.Services;
 using Orchard.ContentManagement;
 using Orchard.Localization;
 using Orchard.Tokens;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Comments.Tokens {
 

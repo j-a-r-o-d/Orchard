@@ -1,4 +1,5 @@
-﻿using System.Web;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Services {
 	public class CalendarSelectorResult {
@@ -13,6 +14,6 @@ namespace Orchard.Localization.Services {
 	}
 
 	public interface ICalendarSelector : IDependency {
-		CalendarSelectorResult GetCalendar(HttpContextBase context);
+		CalendarSelectorResult GetCalendar(HttpContext context);
 	}
 }

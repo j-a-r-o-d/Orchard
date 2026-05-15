@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autofac;
@@ -12,6 +12,8 @@ using Orchard.Environment.ShellBuilders;
 using Orchard.Logging;
 using Orchard.Tests.Environment.TestDependencies;
 using Orchard.Utility.Extensions;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.ShellBuilders {
     [TestFixture]

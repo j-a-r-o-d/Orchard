@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Drivers;
 using Orchard.ContentManagement.Handlers;
@@ -8,6 +7,8 @@ using Orchard.Localization;
 using Orchard.Taxonomies.Models;
 using Orchard.Taxonomies.Services;
 using Orchard.Taxonomies.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Taxonomies.Drivers {
     public class TaxonomyNavigationPartDriver : ContentPartDriver<TaxonomyNavigationPart> {

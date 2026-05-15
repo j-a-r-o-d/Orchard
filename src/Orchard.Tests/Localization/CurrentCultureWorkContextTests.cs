@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using Autofac;
 using NHibernate;
 using NUnit.Framework;
@@ -9,6 +9,8 @@ using Orchard.Localization.Services;
 using Orchard.Mvc;
 using Orchard.Tests.ContentManagement;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Localization {
     [TestFixture]

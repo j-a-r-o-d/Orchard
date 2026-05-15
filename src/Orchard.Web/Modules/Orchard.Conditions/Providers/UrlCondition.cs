@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using Orchard.Conditions.Services;
 using Orchard.Environment.Configuration;
 using Orchard.Mvc;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Conditions.Providers {
     public class UrlCondition : IConditionProvider {
@@ -17,7 +19,7 @@ namespace Orchard.Conditions.Providers {
             if (!string.Equals(evaluationContext.FunctionName, "url", StringComparison.OrdinalIgnoreCase))
                 return;
 
-            var context = _httpContextAccessor.Current();
+            HttpContext context = _httpContextAccessor.Current();
             foreach (var argument in evaluationContext.Arguments) {
                 var url = Convert.ToString(argument);
                 if (url.StartsWith("~/")) {

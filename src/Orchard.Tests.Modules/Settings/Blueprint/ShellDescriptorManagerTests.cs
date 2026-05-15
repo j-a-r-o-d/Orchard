@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +15,8 @@ using Orchard.Events;
 using Orchard.Caching;
 using Orchard.Core.Settings.State.Records;
 using Orchard.Locking;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Settings.Blueprint {
     [TestFixture]

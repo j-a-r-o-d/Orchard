@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Orchard.AntiSpam.Models;
 using Orchard.ContentManagement;
 using Orchard.Localization;
 using Orchard.UI.Admin.Notification;
 using Orchard.UI.Notify;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.AntiSpam.Services {
     public class MissingSettingsBanner : INotificationProvider {

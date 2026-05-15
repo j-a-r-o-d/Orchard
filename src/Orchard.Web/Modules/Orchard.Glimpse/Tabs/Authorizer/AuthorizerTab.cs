@@ -1,27 +1,16 @@
-﻿using System.Linq;
-using Glimpse.Core.Extensibility;
-using Glimpse.Core.Extensions;
+﻿using System.Collections.Generic;
+using System.Linq;
 
+// Glimpse.Core.Extensibility (TabBase, ITabSetup, IKey, ILayoutControl, ITabContext) has no
+// .NET 8.0 equivalent. This tab is a no-op stub. For diagnostics tabs consider MiniProfiler.
 namespace Orchard.Glimpse.Tabs.Authorizer {
-    public class AuthorizerTab : TabBase, ITabSetup, IKey, ILayoutControl {
-        public override object GetData(ITabContext context) {
-            var messages = context.GetMessages<AuthorizerMessage>().ToList();
-
-            if (!messages.Any()) {
-                return null;
-            }
-
-            return messages;
+    public class AuthorizerTab {
+        public object GetData(IEnumerable<AuthorizerMessage> messages) {
+            var list = messages?.ToList();
+            return list != null && list.Any() ? (object)list : null;
         }
 
-        public override string Name => "Authorizer";
-
-        public void Setup(ITabSetupContext context) {
-            context.PersistMessages<AuthorizerMessage>();
-        }
-
+        public string Name => "Authorizer";
         public string Key => "glimpse_orchard_authorizer";
-
-        public bool KeysHeadings => false;
     }
 }

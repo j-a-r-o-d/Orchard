@@ -1,6 +1,7 @@
-﻿using System;
-using System.Web;
+using System;
 using Orchard.Caching;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Services {
     public class SiteCultureSelector : ICultureSelector {
@@ -18,7 +19,7 @@ namespace Orchard.Localization.Services {
             _signals = signals;
         }
 
-        public CultureSelectorResult GetCulture(HttpContextBase context) {
+        public CultureSelectorResult GetCulture(HttpContext context) {
             var cacheKey = "Orchard.Localization.Services.SiteCultureSelector.GetCulture";
             return _cacheManager.Get(cacheKey, true, ctx => {
                 // this is the same signal used in Orchard.Framework.DefaultCultureManager

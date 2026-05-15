@@ -1,10 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Web;
-using System.Web.Razor.Generator;
-using System.Web.WebPages.Razor;
 using Orchard.Environment;
 using Orchard.Environment.Extensions.Loaders;
 using Orchard.FileSystems.Dependencies;
@@ -18,7 +16,7 @@ namespace Orchard.Mvc.ViewEngines.Razor {
 
     /// <summary>
     /// The purpose of this class is to notify the Razor View Engine of Module and Theme
-    /// dependencies when compiling Views, so that the Razor Views build provider will add proper 
+    /// dependencies when compiling Views, so that the Razor Views build provider will add proper
     /// assembly references when calling the compiler.
     /// For example, if Module A depends on Module Bar and some other 3rd party DLL "Foo.dll",
     /// we will notify the Razor View Engine of the following dependencies:

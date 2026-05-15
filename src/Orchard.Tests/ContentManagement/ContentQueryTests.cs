@@ -21,6 +21,8 @@ using Orchard.Tests.Stubs;
 using NHibernate.Impl;
 using Orchard.UI.PageClass;
 using System.Collections.Generic;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement {
     [TestFixture]
@@ -31,7 +33,7 @@ namespace Orchard.Tests.ContentManagement {
         private ISession _session;
         private ITransactionManager _transactionManager;
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void InitFixture() {
             var databaseFileName = System.IO.Path.GetTempFileName();
             _sessionFactory = DataUtility.CreateSessionFactory(

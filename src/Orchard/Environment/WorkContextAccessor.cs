@@ -1,12 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.Remoting;
-using System.Runtime.Remoting.Messaging;
-using System.Web;
 using Autofac;
 using Orchard.Logging;
 using Orchard.Mvc;
 using Orchard.Mvc.Extensions;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Environment {
     public class WorkContextAccessor : ILogicalWorkContextAccessor {
@@ -26,7 +25,7 @@ namespace Orchard.Environment {
             _workContextSlot = "WorkContext." + Guid.NewGuid().ToString("n");
         }
 
-        public WorkContext GetContext(HttpContextBase httpContext) {
+        public WorkContext GetContext(HttpContext httpContext) {
             if (!httpContext.IsBackgroundContext())
                 return httpContext.Items[_workContextKey] as WorkContext;
 
@@ -34,7 +33,7 @@ namespace Orchard.Environment {
         }
 
         public WorkContext GetContext() {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             return GetContext(httpContext);
         }
 
@@ -43,7 +42,7 @@ namespace Orchard.Environment {
             return context != null ? context.Unwrap() as WorkContext : null;
         }
 
-        public IWorkContextScope CreateWorkContextScope(HttpContextBase httpContext) {
+        public IWorkContextScope CreateWorkContextScope(HttpContext httpContext) {
             var workLifetime = _lifetimeScope.BeginLifetimeScope("work");
 
             var events = workLifetime.Resolve<IEnumerable<IWorkContextEvents>>();
@@ -56,7 +55,7 @@ namespace Orchard.Environment {
         }
 
         public IWorkContextScope CreateWorkContextScope() {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             return CreateWorkContextScope(httpContext);
         }
 
@@ -64,7 +63,7 @@ namespace Orchard.Environment {
             readonly WorkContext _workContext;
             readonly Action _disposer;
 
-            public HttpContextScopeImplementation(IEnumerable<IWorkContextEvents> events, ILifetimeScope lifetimeScope, HttpContextBase httpContext, object workContextKey) {
+            public HttpContextScopeImplementation(IEnumerable<IWorkContextEvents> events, ILifetimeScope lifetimeScope, HttpContext httpContext, object workContextKey) {
                 _workContext = lifetimeScope.Resolve<WorkContext>();
                 httpContext.Items[workContextKey] = _workContext;
 

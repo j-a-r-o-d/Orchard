@@ -1,9 +1,10 @@
 using System;
 using System.Globalization;
 using System.Linq;
-using System.Web;
 using Orchard.Environment.Extensions;
 using Orchard.Localization.Services;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Selectors {
     [OrchardFeature("Orchard.Localization.CultureSelector")]
@@ -15,7 +16,7 @@ namespace Orchard.Localization.Selectors {
             _cultureManager = cultureManager;
         }
 
-        public CultureSelectorResult GetCulture(HttpContextBase context) {
+        public CultureSelectorResult GetCulture(HttpContext context) {
             if (context == null) return null;
 
             /* Fall back to Browser */

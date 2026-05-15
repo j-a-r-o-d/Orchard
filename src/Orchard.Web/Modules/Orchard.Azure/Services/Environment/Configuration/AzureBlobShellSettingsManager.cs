@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
 using Orchard.Azure.Services.FileSystems;
 using Orchard.Environment.Configuration;
 using Orchard.FileSystems.Media;
 using Orchard.Logging;
-using Microsoft.Azure;
 
 namespace Orchard.Azure.Services.Environment.Configuration
 {
@@ -24,9 +24,9 @@ namespace Orchard.Azure.Services.Environment.Configuration
             _events = events;
             Logger = NullLogger.Instance;
 
-            var connectionString = CloudConfigurationManager.GetSetting(Constants.ShellSettingsStorageConnectionStringSettingName);
+            var connectionString = ConfigurationManager.AppSettings[Constants.ShellSettingsStorageConnectionStringSettingName];
 
-            var containerName = CloudConfigurationManager.GetSetting(Constants.ShellSettingsContainerNameSettingName);
+            var containerName = ConfigurationManager.AppSettings[Constants.ShellSettingsContainerNameSettingName];
             if (String.IsNullOrEmpty(containerName))
                 containerName = Constants.ShellSettingsDefaultContainerName;
 

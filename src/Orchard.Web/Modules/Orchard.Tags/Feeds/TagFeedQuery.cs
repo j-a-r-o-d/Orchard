@@ -1,6 +1,4 @@
-﻿using System;
-using System.Web.Mvc;
-using System.Web.Routing;
+using System;
 using System.Xml.Linq;
 using Orchard.Core.Feeds;
 using Orchard.Core.Feeds.Models;
@@ -8,6 +6,10 @@ using Orchard.Environment.Extensions;
 using Orchard.Localization;
 using Orchard.Mvc.Extensions;
 using Orchard.Tags.Services;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Tags.Feeds {
     [OrchardFeature("Orchard.Tags.Feeds")]

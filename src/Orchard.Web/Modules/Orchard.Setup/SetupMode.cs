@@ -1,5 +1,4 @@
-﻿using System;
-using System.Web.Routing;
+using System;
 using Autofac;
 using Orchard.Caching;
 using Orchard.Commands;
@@ -36,6 +35,8 @@ using Orchard.UI.PageTitle;
 using Orchard.UI.Resources;
 using Orchard.UI.Zones;
 using IFilterProvider = Orchard.Mvc.Filters.IFilterProvider;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Setup {
     public class SetupMode : Module {

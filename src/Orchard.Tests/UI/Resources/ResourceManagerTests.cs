@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using System.Linq;
 using Autofac;
 using NUnit.Framework;
 using Orchard.Mvc;
 using Orchard.Tests.Stubs;
 using Orchard.UI.Resources;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.UI.Resources {
     [TestFixture]

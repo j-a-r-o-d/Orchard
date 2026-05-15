@@ -1,8 +1,9 @@
-﻿using System;
-using System.Web;
+using System;
 using Orchard.Environment.Extensions.Models;
 using Orchard.Security;
 using Orchard.Settings;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard {
     /// <summary>
@@ -46,7 +47,7 @@ namespace Orchard {
         /// The http context corresponding to the work context
         /// </summary>
         public HttpContextBase HttpContext {
-            get { return GetState<HttpContextBase>("HttpContext"); }
+            get { return GetState<HttpContext>("HttpContext"); }
             set { SetState("HttpContext", value); }
         }
 

@@ -1,6 +1,9 @@
-﻿using System.Web.Routing;
 using NUnit.Framework;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Utility.Extensions {
     [TestFixture]

@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using Autofac;
 using Autofac.Core;
 using Autofac.Features.Metadata;
 using Castle.DynamicProxy;
 using NUnit.Framework;
 using Orchard.Environment.AutofacUtil.DynamicProxy2;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.AutofacUtil.DynamicProxy2 {
     [TestFixture]

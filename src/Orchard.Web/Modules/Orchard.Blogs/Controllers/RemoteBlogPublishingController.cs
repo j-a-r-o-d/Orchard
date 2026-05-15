@@ -1,6 +1,4 @@
 using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using System.Xml.Linq;
 using Orchard.Blogs.Models;
 using Orchard.Blogs.Routing;
@@ -8,6 +6,10 @@ using Orchard.Blogs.Services;
 using Orchard.Environment.Extensions;
 using Orchard.Logging;
 using Orchard.Mvc.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Blogs.Controllers {
     [OrchardFeature("Orchard.Blogs.RemotePublishing")]

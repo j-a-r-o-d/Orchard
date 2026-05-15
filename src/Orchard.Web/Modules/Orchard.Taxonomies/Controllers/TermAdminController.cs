@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Taxonomies.Models;
 using Orchard.Localization;
 using Orchard.Mvc.Html;
@@ -15,6 +14,8 @@ using Orchard.UI.Navigation;
 using Orchard.Settings;
 using Orchard.DisplayManagement;
 using Orchard.Taxonomies.Events;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Taxonomies.Controllers {
     [ValidateInput(false), Admin]

@@ -1,9 +1,9 @@
 ﻿using System;
-using Glimpse.Core.Message;
 using Orchard.Glimpse.Models;
 
+// Glimpse.Core.Message.MessageBase has no .NET 8.0 equivalent. Plain DTO.
 namespace Orchard.Glimpse.Tabs.Layers {
-    public class LayerMessage : MessageBase, IDurationMessage {
+    public class LayerMessage : IDurationMessage {
         public string Name { get; set; }
         public string Rule { get; set; }
         public bool Active { get; set; }

@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Web;
-using System.Web.Routing;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Handlers;
 using Orchard.DisplayManagement;
@@ -9,6 +8,8 @@ using Orchard.Environment.Configuration;
 using Orchard.FileSystems.VirtualPath;
 using Orchard.Mvc.Routes;
 using Orchard.UI.Zones;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Layouts.Services {
     // TODO: This class contains duplicated code from the DefaultContentDisplay class.

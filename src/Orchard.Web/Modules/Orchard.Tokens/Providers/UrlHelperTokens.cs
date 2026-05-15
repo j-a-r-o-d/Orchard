@@ -1,8 +1,10 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Localization;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Tokens.Providers {
     public class UrlHelperTokens : ITokenProvider {

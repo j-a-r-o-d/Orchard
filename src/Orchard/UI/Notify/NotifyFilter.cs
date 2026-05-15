@@ -1,11 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Web.Mvc;
 using Orchard.DisplayManagement;
 using Orchard.Localization;
 using Orchard.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.UI.Notify {
     public class NotifyFilter : FilterProvider, IActionFilter, IResultFilter {

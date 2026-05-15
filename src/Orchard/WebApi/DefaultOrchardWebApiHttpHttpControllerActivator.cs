@@ -1,14 +1,35 @@
 using System;
 using System.Net.Http;
-using System.Web.Http;
-using System.Web.Http.Controllers;
-using System.Web.Http.Dispatcher;
 using Autofac;
 using Autofac.Core;
 using Autofac.Features.Metadata;
 using Orchard.WebApi.Extensions;
 
 namespace Orchard.WebApi {
+    public interface IHttpController {
+    }
+
+    public class HttpConfiguration {
+    }
+
+    public class HttpControllerDescriptor {
+        public HttpControllerDescriptor(HttpConfiguration configuration, string controllerName, Type controllerType) {
+            ControllerName = controllerName;
+        }
+        public string ControllerName { get; set; }
+    }
+
+    public class HttpControllerContext {
+        public HttpControllerContext(HttpConfiguration configuration, object routeData, HttpRequestMessage request) {
+        }
+        public HttpControllerDescriptor ControllerDescriptor { get; set; }
+        public IHttpController Controller { get; set; }
+    }
+
+    public interface IHttpControllerActivator {
+        IHttpController Create(HttpRequestMessage request, HttpControllerDescriptor controllerDescriptor, Type controllerType);
+    }
+
     public class DefaultOrchardWebApiHttpControllerActivator : IHttpControllerActivator {
         private readonly HttpConfiguration _configuration;
 
@@ -42,7 +63,7 @@ namespace Orchard.WebApi {
             var routeData = request.GetRouteData();
 
             HttpControllerContext controllerContext = new HttpControllerContext(_configuration, routeData, request);
-            
+
             // Determine the area name for the request, and fall back to stock orchard controllers
             var areaName = routeData.GetAreaName();
 
@@ -51,7 +72,7 @@ namespace Orchard.WebApi {
 
             // Now that the request container is known - try to resolve the controller information
             Meta<Lazy<IHttpController>> info;
-            var workContext = controllerContext.GetWorkContext();
+            var workContext = request.Properties.ContainsKey("MS_WorkContext") ? request.Properties["MS_WorkContext"] as WorkContext : null;
             if (TryResolve(workContext, serviceKey, out info)) {
                 controllerContext.ControllerDescriptor =
                     new HttpControllerDescriptor(_configuration, controllerDescriptor.ControllerName, controllerType);

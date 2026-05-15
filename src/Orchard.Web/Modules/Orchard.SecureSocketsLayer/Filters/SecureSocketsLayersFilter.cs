@@ -1,8 +1,9 @@
-﻿using System.Collections.Specialized;
-using System.Web.Mvc;
+using System.Collections.Specialized;
 using Orchard.Localization;
 using Orchard.Mvc.Filters;
 using Orchard.SecureSocketsLayer.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.SecureSocketsLayer.Filters {
     public class SecureSocketsLayersFilter : FilterProvider, IActionFilter {

@@ -1,8 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Web.Mvc;
-using System.Web.Routing;
 using System.Xml.Linq;
 using Orchard.ContentManagement;
 using Orchard.Core.XmlRpc;
@@ -11,6 +9,10 @@ using Orchard.Localization;
 using Orchard.MediaLibrary.Models;
 using Orchard.Mvc.Extensions;
 using Orchard.Security;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.MediaLibrary.Services {
     public class XmlRpcHandler : IXmlRpcHandler {

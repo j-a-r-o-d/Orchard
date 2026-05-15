@@ -33,7 +33,7 @@ namespace Orchard.Wcf {
                 throw new ArgumentNullException("registration");
             }
 
-            return _workContext.Resolve<ILifetimeScope>().ResolveComponent(registration, Enumerable.Empty<Parameter>());
+            return _workContext.Resolve<ILifetimeScope>().ResolveComponent(new Autofac.Core.Resolving.Pipeline.ResolveRequest(new Autofac.Core.TypedService(registration.Activator.LimitType), registration, Enumerable.Empty<Parameter>()));
         }
     }
 }

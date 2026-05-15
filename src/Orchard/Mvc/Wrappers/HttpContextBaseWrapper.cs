@@ -2,15 +2,17 @@ using System;
 using System.Collections;
 using System.Globalization;
 using System.Security.Principal;
-using System.Web;
 using System.Web.Caching;
-using System.Web.Profile;
+// System.Web.Profile removed - not available in .NET 8
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Mvc.Wrappers {
     public abstract class HttpContextBaseWrapper : HttpContextBase {
-        protected readonly HttpContextBase _httpContextBase;
+        protected readonly HttpContext _httpContextBase;
 
-        protected HttpContextBaseWrapper(HttpContextBase httpContextBase) {
+        protected HttpContextBaseWrapper(HttpContext httpContextBase) {
             _httpContextBase = httpContextBase;
         }
 
@@ -146,11 +148,7 @@ namespace Orchard.Mvc.Wrappers {
             }
         }
 
-        public override ProfileBase Profile {
-            get {
-                return _httpContextBase.Profile;
-            }
-        }
+
 
         public override HttpRequestBase Request {
             get {

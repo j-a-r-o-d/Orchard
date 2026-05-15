@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Environment;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.ViewEngines.ThemeAwareness {
     public class ThemeAwareViewEngineShim : IViewEngine, IShim {
@@ -11,21 +12,21 @@ namespace Orchard.Mvc.ViewEngines.ThemeAwareness {
 
         public IOrchardHostContainer HostContainer { get; set; }
 
-        public ViewEngineResult FindPartialView(ControllerContext controllerContext, string partialViewName, bool useCache) {
+        public ViewEngineResult FindPartialView(ActionContext controllerContext, string partialViewName, bool isMainPage) {
             return Forward(
                 controllerContext,
                 dve => dve.FindPartialView(controllerContext, partialViewName, useCache, false /*useDeepPaths*/),
                 EmptyViewEngineResult);
         }
 
-        public ViewEngineResult FindView(ControllerContext controllerContext, string viewName, string masterName, bool useCache) {
+        public ViewEngineResult FindView(ActionContext controllerContext, string viewName, bool isMainPage) {
             return Forward(
                 controllerContext,
                 dve => dve.FindView(controllerContext, viewName, masterName, useCache, false /*useDeepPaths*/),
                 EmptyViewEngineResult);
         }
 
-        public void ReleaseView(ControllerContext controllerContext, IView view) {
+        public void ReleaseView(ActionContext controllerContext, IView view) {
             throw new NotImplementedException();
         }
 

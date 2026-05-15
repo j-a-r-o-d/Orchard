@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.MetaData;
 using Orchard.ContentManagement.MetaData.Models;
@@ -24,6 +23,8 @@ using Orchard.UI.Notify;
 using ContentOptions = Orchard.Lists.ViewModels.ContentOptions;
 using ContentsBulkAction = Orchard.Lists.ViewModels.ContentsBulkAction;
 using ListContentsViewModel = Orchard.Lists.ViewModels.ListContentsViewModel;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Lists.Controllers {
     public class AdminController : Controller {

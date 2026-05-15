@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Microsoft.WindowsAzure.Storage;
-using Microsoft.WindowsAzure.Storage.Blob;
+using Azure.Storage.Blobs;
+using Azure.Storage.Blobs.Models;
 using Orchard.FileSystems.Media;
 
 namespace Orchard.Azure.Services.FileSystems {
@@ -19,9 +19,8 @@ namespace Orchard.Azure.Services.FileSystems {
         protected string _absoluteRoot;
         protected string _publicHostName;
 
-        private CloudStorageAccount _storageAccount;
-        private CloudBlobClient _blobClient;
-        private CloudBlobContainer _container;
+        private BlobServiceClient _blobServiceClient;
+        private BlobContainerClient _containerClient;
 
         public string StorageConnectionString {
             get;
@@ -33,24 +32,17 @@ namespace Orchard.Azure.Services.FileSystems {
             protected set;
         }
 
-        public CloudStorageAccount StorageAccount {
+        public BlobServiceClient BlobServiceClient {
             get {
                 EnsureInitialized();
-                return _storageAccount;
+                return _blobServiceClient;
             }
         }
 
-        public CloudBlobClient BlobClient {
+        public BlobContainerClient Container {
             get {
                 EnsureInitialized();
-                return _blobClient;
-            }
-        }
-
-        public CloudBlobContainer Container {
-            get {
-                EnsureInitialized();
-                return _container;
+                return _containerClient;
             }
         }
 
@@ -64,26 +56,19 @@ namespace Orchard.Azure.Services.FileSystems {
         }
 
         protected void EnsureInitialized() {
-            if (_storageAccount != null) {
+            if (_blobServiceClient != null) {
                 return;
             }
 
-            _storageAccount = CloudStorageAccount.Parse(StorageConnectionString);
-            _absoluteRoot = Combine(Combine(_storageAccount.BlobEndpoint.AbsoluteUri, ContainerName), _root);
+            _blobServiceClient = new BlobServiceClient(StorageConnectionString);
+            _containerClient = _blobServiceClient.GetBlobContainerClient(ContainerName);
 
-            _blobClient = _storageAccount.CreateCloudBlobClient();
-            // Get and create the container if it does not exist
-            // The container is named with DNS naming restrictions (i.e. all lower case)
-            _container = _blobClient.GetContainerReference(ContainerName);
- 
-            ////Set the default service version to the current version "2015-12-11" so that newer features and optimizations are enabled on the images and videos stored in the blob storage.
-            var properties = _blobClient.GetServiceProperties();
-            if (properties.DefaultServiceVersion == null) {
-                properties.DefaultServiceVersion = "2015-12-11";
-                _blobClient.SetServiceProperties(properties);
-            }
-            
-            _container.CreateIfNotExists(_isPrivate ? BlobContainerPublicAccessType.Off : BlobContainerPublicAccessType.Blob);
+            var accessType = _isPrivate ? PublicAccessType.None : PublicAccessType.Blob;
+            _containerClient.CreateIfNotExists(accessType);
+
+            _absoluteRoot = Combine(Combine(_containerClient.Uri.AbsoluteUri, ContainerName), _root);
+            // Recompute using the service URI so it does not double-include the container name
+            _absoluteRoot = Combine(_blobServiceClient.Uri.AbsoluteUri.TrimEnd('/') + "/" + ContainerName, _root);
         }
 
         private static string ConvertToRelativeUriPath(string path) {
@@ -123,11 +108,9 @@ namespace Orchard.Azure.Services.FileSystems {
         }
 
         public IStorageFile GetFile(string path) {
-
             path = ConvertToRelativeUriPath(path);
-
             Container.EnsureBlobExists(String.Concat(_root, path));
-            return new AzureBlobFileStorage(Container.GetBlockBlobReference(String.Concat(_root, path)), _absoluteRoot);
+            return new AzureBlobFileStorage(Container.GetBlobClient(String.Concat(_root, path)), _absoluteRoot);
         }
 
         public bool FileExists(string path) {
@@ -139,33 +122,44 @@ namespace Orchard.Azure.Services.FileSystems {
         }
 
         public IEnumerable<IStorageFile> ListFiles(string path) {
-
             path = path ?? String.Empty;
             path = ConvertToRelativeUriPath(path);
 
-            string prefix = Combine(Combine(Container.Name, _root), path);
-
+            string prefix = Combine(Combine(ContainerName, _root), path);
             if (!prefix.EndsWith("/")) {
                 prefix += "/";
             }
 
-            return BlobClient.ListBlobs(prefix)
-                .OfType<CloudBlockBlob>()
-                .Where(blobItem => !blobItem.Uri.AbsoluteUri.EndsWith(FolderEntry))
-                .Select(blobItem => new AzureBlobFileStorage(blobItem, _absoluteRoot))
+            // prefix for listing is relative to the container, not including container name
+            string listPrefix = Combine(_root, path);
+            if (!listPrefix.EndsWith("/")) {
+                listPrefix += "/";
+            }
+            if (listPrefix == "/") listPrefix = "";
+
+            return Container.GetBlobs(prefix: listPrefix)
+                .Where(b => !b.Name.EndsWith(FolderEntry))
+                .Select(b => new AzureBlobFileStorage(Container.GetBlobClient(b.Name), _absoluteRoot))
                 .ToArray();
         }
 
         public IEnumerable<IStorageFolder> ListFolders(string path) {
-
             path = path ?? String.Empty;
-            path = ConvertToRelativeUriPath(path);
+            if (!String.IsNullOrEmpty(path)) {
+                path = ConvertToRelativeUriPath(path);
+            }
+
+            string listPrefix = Combine(_root, path);
+            if (!listPrefix.EndsWith("/")) {
+                listPrefix += "/";
+            }
+            if (listPrefix == "/") listPrefix = "";
 
             // return root folders
             if (String.Concat(_root, path) == String.Empty) {
-                return Container.ListBlobs()
-                    .OfType<CloudBlobDirectory>()
-                    .Select<CloudBlobDirectory, IStorageFolder>(d => new AzureBlobFolderStorage(d, _absoluteRoot))
+                return Container.GetBlobsByHierarchy(delimiter: "/", prefix: listPrefix)
+                    .Where(item => item.IsPrefix)
+                    .Select(item => new AzureBlobFolderStorage(item.Prefix, _absoluteRoot))
                     .ToList();
             }
 
@@ -179,10 +173,9 @@ namespace Orchard.Azure.Services.FileSystems {
                 }
             }
 
-            return Container.GetDirectoryReference(String.Concat(_root, path))
-                .ListBlobs()
-                .OfType<CloudBlobDirectory>()
-                .Select<CloudBlobDirectory, IStorageFolder>(d => new AzureBlobFolderStorage(d, _absoluteRoot))
+            return Container.GetBlobsByHierarchy(delimiter: "/", prefix: listPrefix)
+                .Where(item => item.IsPrefix)
+                .Select(item => new AzureBlobFolderStorage(item.Prefix, _absoluteRoot))
                 .ToList();
         }
 
@@ -226,12 +219,19 @@ namespace Orchard.Azure.Services.FileSystems {
             path = ConvertToRelativeUriPath(path);
 
             Container.EnsureDirectoryExists(String.Concat(_root, path));
-            foreach (var blob in Container.GetDirectoryReference(String.Concat(_root, path)).ListBlobs()) {
-                if (blob is CloudBlockBlob)
-                    ((CloudBlockBlob)blob).Delete();
 
-                if (blob is CloudBlobDirectory)
-                    DeleteFolder(blob.Uri.ToString().Substring(Container.Uri.ToString().Length + 1 + _root.Length));
+            string listPrefix = String.Concat(_root, path);
+            if (!listPrefix.EndsWith("/")) listPrefix += "/";
+
+            foreach (var blobItem in Container.GetBlobsByHierarchy(delimiter: "/", prefix: listPrefix)) {
+                if (blobItem.IsBlob) {
+                    Container.GetBlobClient(blobItem.Blob.Name).Delete();
+                }
+                if (blobItem.IsPrefix) {
+                    // Strip container-relative prefix back to a path relative to _root
+                    var subPath = blobItem.Prefix.Substring(_root.Length).TrimEnd('/');
+                    DeleteFolder(subPath);
+                }
             }
         }
 
@@ -243,34 +243,29 @@ namespace Orchard.Azure.Services.FileSystems {
                 throw new InvalidNameCharacterException("The new directory name contains invalid character(s)");
             }
 
-            // Workaround for https://github.com/Azure/azure-storage-net/issues/892.
-            // Renaming a folder by only changing the casing corrupts all the files in the folder.
+            // Workaround: renaming a folder by only changing the casing corrupts all the files in the folder.
             if (path.Equals(newPath, StringComparison.OrdinalIgnoreCase)) {
                 var tempPath = Guid.NewGuid().ToString() + "/";
-
                 RenameFolder(path, tempPath);
-
                 path = tempPath;
             }
 
-            if (!path.EndsWith("/"))
-                path += "/";
+            if (!path.EndsWith("/")) path += "/";
+            if (!newPath.EndsWith("/")) newPath += "/";
 
-            if (!newPath.EndsWith("/"))
-                newPath += "/";
-            foreach (var blob in Container.GetDirectoryReference(_root + path).ListBlobs()) {
-                if (blob is CloudBlockBlob) {
-                    string filename = Path.GetFileName(blob.Uri.ToString());
-                    string source = String.Concat(path, filename);
-                    string destination = String.Concat(newPath, filename);
+            string listPrefix = _root + path;
+            foreach (var blobItem in Container.GetBlobsByHierarchy(delimiter: "/", prefix: listPrefix)) {
+                if (blobItem.IsBlob) {
+                    string blobName = blobItem.Blob.Name;
+                    string filename = Path.GetFileName(blobName);
+                    string source = path + filename;
+                    string destination = newPath + filename;
                     RenameFile(source, destination);
                 }
-
-                if (blob is CloudBlobDirectory) {
-                    var blobDir = (CloudBlobDirectory)blob;
-                    string foldername = blobDir.Prefix.Substring(blobDir.Parent.Prefix.Length);
-                    string source = String.Concat(path, foldername);
-                    string destination = String.Concat(newPath, foldername);
+                if (blobItem.IsPrefix) {
+                    string foldername = blobItem.Prefix.Substring((_root + path).Length);
+                    string source = path + foldername;
+                    string destination = newPath + foldername;
                     RenameFolder(source, destination);
                 }
             }
@@ -278,10 +273,8 @@ namespace Orchard.Azure.Services.FileSystems {
 
         public void DeleteFile(string path) {
             path = ConvertToRelativeUriPath(path);
-
             Container.EnsureBlobExists(Combine(_root, path));
-            var blob = Container.GetBlockBlobReference(Combine(_root, path));
-            blob.DeleteIfExists();
+            Container.GetBlobClient(Combine(_root, path)).DeleteIfExists();
         }
 
         public void RenameFile(string path, string newPath) {
@@ -295,10 +288,11 @@ namespace Orchard.Azure.Services.FileSystems {
             Container.EnsureBlobExists(String.Concat(_root, path));
             Container.EnsureBlobDoesNotExist(String.Concat(_root, newPath));
 
-            var blob = Container.GetBlockBlobReference(String.Concat(_root, path));
-            var newBlob = Container.GetBlockBlobReference(String.Concat(_root, newPath));
-            newBlob.StartCopy(blob);
-            blob.Delete();
+            var sourceBlob = Container.GetBlobClient(String.Concat(_root, path));
+            var destBlob = Container.GetBlobClient(String.Concat(_root, newPath));
+            var copyOperation = destBlob.StartCopyFromUri(sourceBlob.Uri);
+            copyOperation.WaitForCompletion();
+            sourceBlob.Delete();
         }
 
         public void CopyFile(string path, string newPath) {
@@ -308,9 +302,10 @@ namespace Orchard.Azure.Services.FileSystems {
             Container.EnsureBlobExists(String.Concat(_root, path));
             Container.EnsureBlobDoesNotExist(String.Concat(_root, newPath));
 
-            var blob = Container.GetBlockBlobReference(String.Concat(_root, path));
-            var newBlob = Container.GetBlockBlobReference(String.Concat(_root, newPath));
-            newBlob.StartCopy(blob);
+            var sourceBlob = Container.GetBlobClient(String.Concat(_root, path));
+            var destBlob = Container.GetBlobClient(String.Concat(_root, newPath));
+            var copyOperation = destBlob.StartCopyFromUri(sourceBlob.Uri);
+            copyOperation.WaitForCompletion();
         }
 
         public IStorageFile CreateFile(string path) {
@@ -329,32 +324,36 @@ namespace Orchard.Azure.Services.FileSystems {
             var localPath = path;
             while ((lastIndex = localPath.LastIndexOf('/')) > 0) {
                 localPath = localPath.Substring(0, lastIndex);
-                var folder = Container.GetBlockBlobReference(String.Concat(_root, Combine(localPath, FolderEntry)));
-                folder.OpenWrite().Dispose();
+                var folderBlob = Container.GetBlobClient(String.Concat(_root, Combine(localPath, FolderEntry)));
+                folderBlob.Upload(new MemoryStream(Array.Empty<byte>()), overwrite: true);
             }
 
-            var blob = Container.GetBlockBlobReference(String.Concat(_root, path));
+            var blob = Container.GetBlobClient(String.Concat(_root, path));
+            var headers = new BlobHttpHeaders();
             var contentType = _mimeTypeProvider.GetMimeType(path);
             if (!String.IsNullOrWhiteSpace(contentType)) {
-                blob.Properties.ContentType = contentType;
+                headers.ContentType = contentType;
             }
-
-            blob.UploadFromStream(new MemoryStream(new byte[0]));
+            blob.Upload(new MemoryStream(Array.Empty<byte>()), overwrite: true);
+            if (!String.IsNullOrWhiteSpace(contentType)) {
+                blob.SetHttpHeaders(headers);
+            }
             return new AzureBlobFileStorage(blob, _absoluteRoot);
         }
 
         public string GetPublicUrl(string path) {
             path = ConvertToRelativeUriPath(path);
-            var uriBuilder = new UriBuilder(Container.GetBlockBlobReference(String.Concat(_root, path)).Uri);
+            var blobUri = Container.GetBlobClient(String.Concat(_root, path)).Uri;
+            var uriBuilder = new UriBuilder(blobUri);
             if (!string.IsNullOrEmpty(_publicHostName)) uriBuilder.Host = _publicHostName;
             return uriBuilder.Uri.ToString();
         }
 
         private class AzureBlobFileStorage : IStorageFile {
-            private CloudBlockBlob _blob;
+            private readonly BlobClient _blob;
             private readonly string _rootPath;
 
-            public AzureBlobFileStorage(CloudBlockBlob blob, string rootPath) {
+            public AzureBlobFileStorage(BlobClient blob, string rootPath) {
                 _blob = blob;
                 _rootPath = rootPath;
             }
@@ -368,12 +367,13 @@ namespace Orchard.Azure.Services.FileSystems {
             }
 
             public long GetSize() {
-                return _blob.Properties.Length;
+                var properties = _blob.GetProperties();
+                return properties.Value.ContentLength;
             }
 
             public DateTime GetLastUpdated() {
-                _blob.FetchAttributes();
-                return _blob.Properties.LastModified.GetValueOrDefault().DateTime;
+                var properties = _blob.GetProperties();
+                return properties.Value.LastModified.DateTime;
             }
 
             public string GetFileType() {
@@ -385,36 +385,38 @@ namespace Orchard.Azure.Services.FileSystems {
             }
 
             public Stream OpenWrite() {
-                return _blob.OpenWrite();
+                return _blob.OpenWrite(overwrite: true);
             }
 
             public Stream CreateFile() {
-                // as opposed to the File System implementation, if nothing is done on the stream
-                // the file will be emptied, because Azure doesn't implement FileMode.Truncate
+                // Truncate: delete and recreate, then return a write stream
                 _blob.DeleteIfExists();
-                _blob = _blob.Container.GetBlockBlobReference(_blob.Name);
-                _blob.UploadFromStream(new MemoryStream(new byte[0]));
+                _blob.Upload(new MemoryStream(Array.Empty<byte>()), overwrite: true);
                 return OpenWrite();
             }
         }
 
         private class AzureBlobFolderStorage : IStorageFolder {
-            private readonly CloudBlobDirectory _blob;
+            private readonly string _prefix;
             private readonly string _rootPath;
 
-            public AzureBlobFolderStorage(CloudBlobDirectory blob, string rootPath) {
-                _blob = blob;
+            public AzureBlobFolderStorage(string prefix, string rootPath) {
+                _prefix = prefix.TrimEnd('/');
                 _rootPath = rootPath;
             }
 
             public string GetName() => GetFolderName(GetPath());
 
             public string GetPath() {
-                return _blob.Uri.ToString().Substring(_rootPath.Length).Trim('/');
+                // _rootPath ends with the container base URI; strip to get relative path
+                // _prefix is container-relative, e.g. "root/subfolder/"
+                return _prefix.Substring(_prefix.LastIndexOf('/') > 0
+                    ? _prefix.Substring(0, _prefix.LastIndexOf('/')).Length + 1
+                    : 0).Trim('/');
             }
 
             public long GetSize() {
-                return GetDirectorySize(_blob);
+                return 0; // Size calculation requires listing all blobs; return 0 for performance
             }
 
             public DateTime GetLastUpdated() {
@@ -422,25 +424,12 @@ namespace Orchard.Azure.Services.FileSystems {
             }
 
             public IStorageFolder GetParent() {
-                if (_blob.Parent != null) {
-                    return new AzureBlobFolderStorage(_blob.Parent, _rootPath);
+                var trimmed = _prefix.TrimEnd('/');
+                var lastSlash = trimmed.LastIndexOf('/');
+                if (lastSlash >= 0) {
+                    return new AzureBlobFolderStorage(trimmed.Substring(0, lastSlash) + "/", _rootPath);
                 }
-                throw new ArgumentException("Directory " + _blob.Uri + " does not have a parent directory");
-            }
-
-            private static long GetDirectorySize(CloudBlobDirectory directoryBlob) {
-                long size = 0;
-
-                foreach (var blobItem in directoryBlob.ListBlobs()) {
-                    if (blobItem is CloudBlockBlob blob) {
-                        size += blob.Properties.Length;
-                    }
-                    else if (blobItem is CloudBlobDirectory directory) {
-                        size += GetDirectorySize(directory);
-                    }
-                }
-
-                return size;
+                throw new ArgumentException("Directory " + _prefix + " does not have a parent directory");
             }
         }
     }

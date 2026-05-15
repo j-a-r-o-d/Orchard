@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Web.Mvc;
 using Orchard.Conditions.Services;
 using Orchard.ContentManagement;
 using Orchard.DisplayManagement;
@@ -10,6 +9,8 @@ using Orchard.Localization;
 using Orchard.Projections.Models;
 using Orchard.Tokens;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Projections.Services {
     public class PropertyShapes : IDependency {

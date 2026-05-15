@@ -1,5 +1,7 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Orchard.Core.Common.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Core.Tests.Common {
     [TestFixture]

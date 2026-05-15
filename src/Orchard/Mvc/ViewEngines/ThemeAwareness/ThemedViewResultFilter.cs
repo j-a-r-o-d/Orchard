@@ -1,7 +1,8 @@
-using System.Web.Mvc;
 using Orchard.Logging;
 using Orchard.Mvc.Filters;
 using Orchard.Themes;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.ViewEngines.ThemeAwareness {
 

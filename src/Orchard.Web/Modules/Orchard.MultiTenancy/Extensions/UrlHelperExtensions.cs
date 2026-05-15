@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Environment.Configuration;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MultiTenancy.Extensions {
     public static class UrlHelperExtensions {

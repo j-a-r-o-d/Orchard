@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using Autofac;
@@ -16,6 +16,8 @@ using Orchard.Tests;
 using Orchard.Tests.ContentManagement;
 using Orchard.Tests.Stubs;
 using Orchard.Tests.Utility;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Core.Tests.Settings.Metadata {
     [TestFixture]

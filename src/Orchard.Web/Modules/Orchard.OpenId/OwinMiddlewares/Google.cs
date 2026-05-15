@@ -1,13 +1,14 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using Microsoft.Owin;
-using Microsoft.Owin.Security.Google;
 using Orchard.ContentManagement;
 using Orchard.Environment.Configuration;
 using Orchard.Environment.Extensions;
 using Orchard.OpenId.Models;
 using Orchard.Owin;
-using Owin;
+using Microsoft.AspNetCore.Owin;
+
+using Microsoft.AspNetCore.Authentication.Google;
+
 
 namespace Orchard.OpenId.OwinMiddlewares {
     [OrchardFeature("Orchard.OpenId.Google")]

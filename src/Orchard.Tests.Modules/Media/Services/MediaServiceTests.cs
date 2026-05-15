@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -10,6 +10,8 @@ using Orchard.Media.Models;
 using Orchard.Media.Services;
 using Orchard.Tests.Stubs;
 using Orchard.Tests.UI.Navigation;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Media.Services {
     [TestFixture]

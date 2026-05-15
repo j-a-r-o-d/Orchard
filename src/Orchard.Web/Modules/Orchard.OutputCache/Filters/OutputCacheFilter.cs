@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
@@ -8,8 +8,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using System.Web.UI;
 using Orchard.Caching;
 using Orchard.ContentManagement;
@@ -24,6 +22,10 @@ using Orchard.OutputCache.Services;
 using Orchard.Services;
 using Orchard.UI.Admin;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.OutputCache.Filters {
     public class OutputCacheFilter : FilterProvider, IActionFilter, IResultFilter, IDisposable {

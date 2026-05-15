@@ -1,4 +1,4 @@
-﻿@model Orchard.Azure.MediaServices.ViewModels.Tasks.CreateThumbnailViewModel
+@model Orchard.Azure.MediaServices.ViewModels.Tasks.CreateThumbnailViewModel
 @{
     var imageTypes = new[] {"MemoryBMP", "Bmp", "Emf", "Wmf", "Gif", "Jpeg", "Png", "Tiff", "Exif", "Icon"};
     var imageTypeOptions = imageTypes.Select(x => new SelectListItem {Text = x, Value = x, Selected = Model.Type == x});

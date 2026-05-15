@@ -1,4 +1,3 @@
-﻿using System.Web.Mvc;
 using System.Xml.Linq;
 using Autofac;
 using NUnit.Framework;
@@ -6,6 +5,10 @@ using Orchard.Core.XmlRpc;
 using Orchard.Core.XmlRpc.Controllers;
 using Orchard.Core.XmlRpc.Models;
 using Orchard.Core.XmlRpc.Services;
+using Microsoft.AspNetCore.Mvc;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.XmlRpc.Controllers {
     [TestFixture]

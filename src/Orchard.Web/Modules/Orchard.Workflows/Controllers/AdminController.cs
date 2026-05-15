@@ -4,8 +4,6 @@ using System.Linq;
 using System.Security.Authentication;
 using System.Security.Cryptography.X509Certificates;
 using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Newtonsoft.Json.Linq;
 using Orchard.ContentManagement;
 using Orchard.Data;
@@ -24,6 +22,10 @@ using Orchard.Workflows.Models;
 using Orchard.Workflows.Services;
 using Orchard.Workflows.ViewModels;
 using Orchard.Workflows.Helpers;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Workflows.Controllers {
     [ValidateInput(false)]

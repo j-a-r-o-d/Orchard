@@ -1,11 +1,12 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using Orchard.Data;
 using Orchard.DisplayManagement;
 using Orchard.Forms.Services;
 using Orchard.Localization;
 using Orchard.Rules.Models;
 using System.Linq;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Rules.Providers {
     public class ScheduleForms : IFormProvider {

@@ -45,10 +45,10 @@ namespace Orchard.Redis.MessageBus {
                 channelHandlers.Add(handler);
 
                 var sub = _redisConnectionProvider.GetConnection(_connectionString).GetSubscriber();
-                sub.Subscribe(channel, (c, m) => {
+                sub.Subscribe(RedisChannel.Literal(channel), (c, m) => {
                     
                     // the message contains the publisher before the first '/'
-                    var messageTokens = m.ToString().Split('/');
+                    var messageTokens = ((string)m).Split('/');
                     var publisher = messageTokens.FirstOrDefault();
                     var message = messageTokens.Skip(1).FirstOrDefault();
 
@@ -62,7 +62,7 @@ namespace Orchard.Redis.MessageBus {
                     }
 
                     Logger.Debug("Processing {0}", message);
-                    handler(c, message);
+                    handler((string)c, message);
                 });
 
             }
@@ -76,7 +76,7 @@ namespace Orchard.Redis.MessageBus {
                 return;
             }
 
-            Database.Publish(channel, GetHostName() + "/" + message);
+            _connectionMultiplexer.GetSubscriber().Publish(RedisChannel.Literal(channel), GetHostName() + "/" + message);
         }
 
         private string GetHostName() {

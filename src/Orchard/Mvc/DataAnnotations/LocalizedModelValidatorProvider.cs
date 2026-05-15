@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
 using Orchard.Localization;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.DataAnnotations {
     public class LocalizedModelValidatorProvider : DataAnnotationsModelValidatorProvider {

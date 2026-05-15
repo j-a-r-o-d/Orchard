@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using System.Linq;
 using NUnit.Framework;
 using Orchard.Logging;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests {
     [TestFixture]

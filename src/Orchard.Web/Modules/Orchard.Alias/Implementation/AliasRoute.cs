@@ -1,12 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Alias.Implementation.Holder;
 using Orchard.Alias.Implementation.Map;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Alias.Implementation {
     public class AliasRoute : RouteBase, IRouteWithArea {
@@ -19,7 +22,7 @@ namespace Orchard.Alias.Implementation {
             _routeHandler = routeHandler;
         }
 
-        public override RouteData GetRouteData(HttpContextBase httpContext) {
+        public override RouteData GetRouteData(HttpContext httpContext) {
             // don't compute unnecessary virtual path if the map is empty
             if (!_aliasMap.Any()) {
                 return null;

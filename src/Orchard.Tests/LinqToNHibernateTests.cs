@@ -1,8 +1,10 @@
-﻿using System.Linq;
+using System.Linq;
 using NHibernate;
 using NHibernate.Linq;
 using NUnit.Framework;
 using Orchard.Tests.Records;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests {
     [TestFixture]

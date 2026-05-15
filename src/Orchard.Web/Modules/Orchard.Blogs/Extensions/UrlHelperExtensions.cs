@@ -1,9 +1,10 @@
 using System.Web;
-using System.Web.Mvc;
 using Orchard.Blogs.Models;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Aspects;
 using Orchard.Mvc.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Blogs.Extensions {
     /// <summary>

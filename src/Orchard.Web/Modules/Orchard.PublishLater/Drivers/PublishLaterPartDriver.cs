@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Xml;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Drivers;
@@ -12,6 +12,8 @@ using Orchard.PublishLater.Services;
 using Orchard.PublishLater.ViewModels;
 using Orchard.Services;
 using Orchard.Tasks.Scheduling;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.PublishLater.Drivers {
     public class PublishLaterPartDriver : ContentPartDriver<PublishLaterPart> {
@@ -86,7 +88,7 @@ namespace Orchard.PublishLater.Drivers {
             var model = BuildViewModelFromPart(part);
 
             updater.TryUpdateModel(model, Prefix, null, null);
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             if (httpContext.Request.Form["submit.Save"] == "submit.PublishLater") {
                 if (!String.IsNullOrWhiteSpace(model.Editor.Date) && !String.IsNullOrWhiteSpace(model.Editor.Time)) {
                     try {

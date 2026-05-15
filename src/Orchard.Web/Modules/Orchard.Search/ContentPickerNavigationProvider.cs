@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using System.Linq;
 using Orchard.ContentManagement.MetaData;
 using Orchard.Environment.Extensions;
 using Orchard.Localization;
 using Orchard.Search.Settings;
 using Orchard.UI.Navigation;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Search {
     [OrchardFeature("Orchard.Search.ContentPicker")]
@@ -30,7 +32,7 @@ namespace Orchard.Search {
         public void GetNavigation(NavigationBuilder builder) {
 
             var workContext = _workContextAccessor.GetContext();
-            var httpContext = workContext.HttpContext;
+            HttpContext httpContext = workContext.HttpContext;
 
             if (httpContext == null) {
                 return;

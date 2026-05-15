@@ -11,8 +11,8 @@ using Lucene.Net.Util;
 using Orchard.Indexing;
 using Orchard.Logging;
 using Lucene.Net.Documents;
-using Lucene.Net.QueryParsers;
-using Lucene.Net.Analysis.Tokenattributes;
+using Lucene.Net.QueryParsers.Classic;
+using Lucene.Net.Analysis.TokenAttributes;
 
 namespace Lucene.Services {
     public class LuceneSearchBuilder : ISearchBuilder {
@@ -29,7 +29,7 @@ namespace Lucene.Services {
         private int _count;
         private int _skip;
         private string _sort;
-        private int _comparer;
+        private SortFieldType _comparer;
         private bool _sortDescending;
         private bool _asFilter;
 
@@ -79,7 +79,7 @@ namespace Lucene.Services {
             }
 
             if (escape) {
-                query = QueryParser.Escape(query);
+                query = QueryParserBase.Escape(query);
             }
 
             foreach (var defaultField in defaultFields) {
@@ -104,13 +104,13 @@ namespace Lucene.Services {
 
         public ISearchBuilder WithField(string field, int value) {
             CreatePendingClause();
-            _query = NumericRangeQuery.NewIntRange(field, value, value, true, true);
+            _query = NumericRangeQuery.NewInt32Range(field, value, value, true, true);
             return this;
         }
 
         public ISearchBuilder WithinRange(string field, int? min, int? max, bool includeMin = true, bool includeMax = true) {
             CreatePendingClause();
-            _query = NumericRangeQuery.NewIntRange(field, min, max, includeMin, includeMax);
+            _query = NumericRangeQuery.NewInt32Range(field, min, max, includeMin, includeMax);
             return this;
         }
 
@@ -132,19 +132,19 @@ namespace Lucene.Services {
 
         public ISearchBuilder WithField(string field, DateTime value) {
             CreatePendingClause();
-            _query = new TermQuery(new Term(field, DateTools.DateToString(value, DateTools.Resolution.MILLISECOND)));
+            _query = new TermQuery(new Term(field, DateTools.DateToString(value, DateResolution.MILLISECOND)));
             return this;
         }
 
         public ISearchBuilder WithinRange(string field, DateTime? min, DateTime? max, bool includeMin = true, bool includeMax = true) {
             CreatePendingClause();
-            _query = new TermRangeQuery(field, min.HasValue ? DateTools.DateToString(min.Value, DateTools.Resolution.MILLISECOND) : null, max.HasValue ? DateTools.DateToString(max.Value, DateTools.Resolution.MILLISECOND) : null, includeMin, includeMax);
+            _query = TermRangeQuery.NewStringRange(field, min.HasValue ? DateTools.DateToString(min.Value, DateResolution.MILLISECOND) : null, max.HasValue ? DateTools.DateToString(max.Value, DateResolution.MILLISECOND) : null, includeMin, includeMax);
             return this;
         }
 
         public ISearchBuilder WithinRange(string field, string min, string max, bool includeMin = true, bool includeMax = true) {
             CreatePendingClause();
-            _query = new TermRangeQuery(field, min != null ? QueryParser.Escape(min) : null, max != null ? QueryParser.Escape(max) : null, includeMin, includeMax);
+            _query = TermRangeQuery.NewStringRange(field, min != null ? QueryParserBase.Escape(min) : null, max != null ? QueryParserBase.Escape(max) : null, includeMin, includeMax);
             return this;
         }
 
@@ -152,7 +152,7 @@ namespace Lucene.Services {
             CreatePendingClause();
 
             if (!String.IsNullOrWhiteSpace(value)) {
-                _query = new TermQuery(new Term(field, QueryParser.Escape(value)));
+                _query = new TermQuery(new Term(field, QueryParserBase.Escape(value)));
             }
 
             return this;
@@ -213,10 +213,10 @@ namespace Lucene.Services {
 
                 var termRangeQuery = _query as TermRangeQuery;
                 if (termRangeQuery != null) {
-                    var lowerTerm = AnalyzeText(_analyzer, termRangeQuery.Field, termRangeQuery.LowerTerm).FirstOrDefault();
-                    var upperTerm = AnalyzeText(_analyzer, termRangeQuery.Field, termRangeQuery.UpperTerm).FirstOrDefault();
+                    var lowerTerm = AnalyzeText(_analyzer, termRangeQuery.Field, termRangeQuery.LowerTerm != null ? termRangeQuery.LowerTerm.Utf8ToString() : null).FirstOrDefault();
+                    var upperTerm = AnalyzeText(_analyzer, termRangeQuery.Field, termRangeQuery.UpperTerm != null ? termRangeQuery.UpperTerm.Utf8ToString() : null).FirstOrDefault();
 
-                    _query = new TermRangeQuery(termRangeQuery.Field, lowerTerm, upperTerm, termRangeQuery.IncludesLower, termRangeQuery.IncludesUpper);
+                    _query = TermRangeQuery.NewStringRange(termRangeQuery.Field, lowerTerm, upperTerm, termRangeQuery.IncludesLower, termRangeQuery.IncludesUpper);
                 }
             }
 
@@ -247,13 +247,15 @@ namespace Lucene.Services {
 
             var result = new List<string>();
             using (var sr = new System.IO.StringReader(text)) {
-                using (TokenStream stream = analyzer.TokenStream(field, sr)) {
+                using (TokenStream stream = analyzer.GetTokenStream(field, sr)) {
+                    stream.Reset();
                     while (stream.IncrementToken()) {
-                        var termAttribute = stream.GetAttribute<ITermAttribute>();
+                        var termAttribute = stream.GetAttribute<ICharTermAttribute>();
                         if(termAttribute != null) {
-                            result.Add(termAttribute.Term);
+                            result.Add(termAttribute.ToString());
                         }
                     }
+                    stream.End();
                 }
             }
 
@@ -268,7 +270,7 @@ namespace Lucene.Services {
 
         public ISearchBuilder SortByInteger(string name) {
             _sort = name;
-            _comparer = SortField.INT;
+            _comparer = SortFieldType.INT32;
             return this;
         }
 
@@ -278,19 +280,19 @@ namespace Lucene.Services {
 
         public ISearchBuilder SortByString(string name) {
             _sort = name;
-            _comparer = SortField.STRING;
+            _comparer = SortFieldType.STRING;
             return this;
         }
 
         public ISearchBuilder SortByDouble(string name) {
             _sort = name;
-            _comparer = SortField.DOUBLE;
+            _comparer = SortFieldType.DOUBLE;
             return this;
         }
 
         public ISearchBuilder SortByDateTime(string name) {
             _sort = name;
-            _comparer = SortField.LONG;
+            _comparer = SortFieldType.INT64;
             return this;
         }
 
@@ -327,7 +329,7 @@ namespace Lucene.Services {
 
             if (_clauses.Count == 0) {
                 if (_filters.Count > 0) {
-                    // only filters applieds => transform to a boolean query
+                    // only filters applied => transform to a boolean query
                     foreach (var clause in _filters) {
                         booleanQuery.Add(clause);
                     }
@@ -336,7 +338,7 @@ namespace Lucene.Services {
                 }
                 else {
                     // search all documents, without filter or clause
-                    resultQuery = new MatchAllDocsQuery(null);
+                    resultQuery = new MatchAllDocsQuery();
                 }
             }
             else {
@@ -344,12 +346,12 @@ namespace Lucene.Services {
                     booleanQuery.Add(clause);
 
                 if (_filters.Count > 0) {
-                    var filter = new BooleanQuery();
-                    foreach (var clause in _filters)
-                        filter.Add(clause);
-                    var queryFilter = new QueryWrapperFilter(filter);
-
-                    resultQuery = new FilteredQuery(booleanQuery, queryFilter);
+                    // In Lucene.Net 4.x, FilteredQuery is replaced by incorporating
+                    // filter clauses directly into the boolean query
+                    foreach (var clause in _filters) {
+                        booleanQuery.Add(clause);
+                    }
+                    resultQuery = booleanQuery;
                 }
             }
 
@@ -363,7 +365,8 @@ namespace Lucene.Services {
             IndexSearcher searcher;
 
             try {
-                searcher = new IndexSearcher(_directory, true);
+                var reader = DirectoryReader.Open(_directory);
+                searcher = new IndexSearcher(reader);
             }
             catch {
                 // index might not exist if it has been rebuilt
@@ -371,30 +374,25 @@ namespace Lucene.Services {
                 return Enumerable.Empty<ISearchHit>();
             }
 
-            using (searcher) {
-                var sort = String.IsNullOrEmpty(_sort)
-                               ? Sort.RELEVANCE
-                               : new Sort(new SortField(_sort, _comparer, _sortDescending));
-                var collector = TopFieldCollector.Create(
-                    sort,
-                    _count + _skip,
-                    false,
-                    true,
-                    false,
-                    true);
+            var sort = String.IsNullOrEmpty(_sort)
+                           ? Sort.RELEVANCE
+                           : new Sort(new SortField(_sort, _comparer, _sortDescending));
+            var collector = TopFieldCollector.Create(
+                sort,
+                _count + _skip,
+                true);
 
-                Logger.Debug("Searching: {0}", query.ToString());
-                searcher.Search(query, collector);
+            Logger.Debug("Searching: {0}", query.ToString());
+            searcher.Search(query, collector);
 
-                var results = collector.TopDocs().ScoreDocs
-                                       .Skip(_skip)
-                                       .Select(scoreDoc => new LuceneSearchHit(searcher.Doc(scoreDoc.Doc), scoreDoc.Score))
-                                       .ToList();
+            var results = collector.GetTopDocs().ScoreDocs
+                                   .Skip(_skip)
+                                   .Select(scoreDoc => new LuceneSearchHit(searcher.Doc(scoreDoc.Doc), scoreDoc.Score))
+                                   .ToList();
 
-                Logger.Debug("Search results: {0}", results.Count);
+            Logger.Debug("Search results: {0}", results.Count);
 
-                return results;
-            }
+            return results;
         }
 
         public int Count() {
@@ -402,7 +400,8 @@ namespace Lucene.Services {
             IndexSearcher searcher;
 
             try {
-                searcher = new IndexSearcher(_directory, true);
+                var reader = DirectoryReader.Open(_directory);
+                searcher = new IndexSearcher(reader);
             }
             catch {
                 // index might not exist if it has been rebuilt
@@ -410,12 +409,10 @@ namespace Lucene.Services {
                 return 0;
             }
 
-            using (searcher) {
-                var hits = searcher.Search(query, Int16.MaxValue);
-                Logger.Information("Search results: {0}", hits.ScoreDocs.Length);
-                var length = hits.ScoreDocs.Length;
-                return Math.Min(length - _skip, _count);
-            }
+            var hits = searcher.Search(query, Int16.MaxValue);
+            Logger.Information("Search results: {0}", hits.ScoreDocs.Length);
+            var length = hits.ScoreDocs.Length;
+            return Math.Min(length - _skip, _count);
         }
 
         public ISearchBits GetBits() {
@@ -423,7 +420,8 @@ namespace Lucene.Services {
             IndexSearcher searcher;
 
             try {
-                searcher = new IndexSearcher(_directory, true);
+                var reader = DirectoryReader.Open(_directory);
+                searcher = new IndexSearcher(reader);
             }
             catch {
                 // index might not exist if it has been rebuilt
@@ -431,22 +429,22 @@ namespace Lucene.Services {
                 return null;
             }
 
-            using (searcher) {
-                var filter = new QueryWrapperFilter(query);
-                var bits = filter.GetDocIdSet(searcher.IndexReader);
-                var disi = new OpenBitSetDISI(bits.Iterator(), searcher.MaxDoc);
-                return new SearchBits(disi);
-            }
+            // In Lucene.Net 4.x use a collector to gather matching doc IDs into a FixedBitSet
+            var maxDoc = searcher.IndexReader.MaxDoc;
+            var bitSet = new FixedBitSet(maxDoc);
+            var collector = new BitSetCollector(bitSet);
+            searcher.Search(query, collector);
+            return new SearchBits(bitSet);
         }
 
         public ISearchHit Get(int documentId) {
             var query = new TermQuery(new Term("id", documentId.ToString(CultureInfo.InvariantCulture)));
 
-            using (var searcher = new IndexSearcher(_directory, true)) {
-                var hits = searcher.Search(query, 1);
-                Logger.Information("Search results: {0}", hits.ScoreDocs.Length);
-                return hits.ScoreDocs.Length > 0 ? new LuceneSearchHit(searcher.Doc(hits.ScoreDocs[0].Doc), hits.ScoreDocs[0].Score) : null;
-            }
+            var reader = DirectoryReader.Open(_directory);
+            var searcher = new IndexSearcher(reader);
+            var hits = searcher.Search(query, 1);
+            Logger.Information("Search results: {0}", hits.ScoreDocs.Length);
+            return hits.ScoreDocs.Length > 0 ? new LuceneSearchHit(searcher.Doc(hits.ScoreDocs[0].Doc), hits.ScoreDocs[0].Score) : null;
         }
     }
 }

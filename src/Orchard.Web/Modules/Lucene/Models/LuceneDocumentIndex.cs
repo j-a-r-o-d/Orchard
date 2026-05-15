@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Lucene.Net.Documents;
+using Lucene.Net.Index;
 using Orchard;
 using Orchard.Indexing;
 using Orchard.Localization;
@@ -10,7 +11,7 @@ namespace Lucene.Models {
 
     public class LuceneDocumentIndex : IDocumentIndex {
 
-        public List<AbstractField> Fields { get; private set; }
+        public List<IIndexableField> Fields { get; private set; }
 
         private string _name;
         private string  _stringValue;
@@ -24,7 +25,7 @@ namespace Lucene.Models {
         public int ContentItemId { get; private set; }
 
         public LuceneDocumentIndex(int documentId, Localizer t) {
-            Fields = new List<AbstractField>();
+            Fields = new List<IIndexableField>();
             SetContentItemId(documentId);
             IsDirty = false;
             
@@ -46,7 +47,7 @@ namespace Lucene.Models {
         }
 
         public IDocumentIndex Add(string name, DateTime value) {
-            return Add(name, DateTools.DateToString(value, DateTools.Resolution.MILLISECOND));
+            return Add(name, DateTools.DateToString(value, DateResolution.MILLISECOND));
         }
 
         public IDocumentIndex Add(string name, int value) {
@@ -92,7 +93,7 @@ namespace Lucene.Models {
 
         public IDocumentIndex SetContentItemId(int contentItemId) {
             ContentItemId = contentItemId;
-            Fields.Add(new Field("id", contentItemId.ToString(), Field.Store.YES, Field.Index.NOT_ANALYZED));
+            Fields.Add(new StringField("id", contentItemId.ToString(), Field.Store.YES));
             return this;
         }
 
@@ -102,19 +103,23 @@ namespace Lucene.Models {
                     if(_removeTags) {
                         _stringValue = _stringValue.RemoveTags(true);
                     }
-                    Fields.Add(new Field(_name, _stringValue ?? String.Empty, 
-                        _store ? Field.Store.YES : Field.Store.NO, 
-                        _analyze ? Field.Index.ANALYZED : Field.Index.NOT_ANALYZED));
+                    if (_analyze) {
+                        Fields.Add(new Field(_name, _stringValue ?? String.Empty,
+                            _store ? Field.Store.YES : Field.Store.NO,
+                            Field.Index.ANALYZED));
+                    }
+                    else {
+                        Fields.Add(new StringField(_name, _stringValue ?? String.Empty,
+                            _store ? Field.Store.YES : Field.Store.NO));
+                    }
                     break;
                 case TypeCode.Int32:
-                    Fields.Add(new NumericField(_name, 
-                        _store ? Field.Store.YES : Field.Store.NO,
-                        true).SetIntValue(_intValue));
+                    Fields.Add(new Int32Field(_name, _intValue,
+                        _store ? Field.Store.YES : Field.Store.NO));
                     break;
                 case TypeCode.Single:
-                    Fields.Add(new NumericField(_name,
-                        _store ? Field.Store.YES : Field.Store.NO,
-                        true).SetDoubleValue(_doubleValue));
+                    Fields.Add(new DoubleField(_name, _doubleValue,
+                        _store ? Field.Store.YES : Field.Store.NO));
                     break;
                 case TypeCode.Empty:
                     break;

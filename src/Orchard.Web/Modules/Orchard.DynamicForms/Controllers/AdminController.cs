@@ -1,8 +1,9 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+using System.Linq;
 using Orchard.DynamicForms.Services;
 using Orchard.DynamicForms.ViewModels;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.DynamicForms.Controllers {
     public class AdminController : Controller {

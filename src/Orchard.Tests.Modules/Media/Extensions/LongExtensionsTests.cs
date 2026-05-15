@@ -1,6 +1,8 @@
-﻿using System.Globalization;
+using System.Globalization;
 using NUnit.Framework;
 using Orchard.Media.Extensions;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Media.Extensions {
     [TestFixture]

@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using Orchard.DisplayManagement.Implementation;
 using Orchard.Environment.Extensions;
 using Orchard.Mvc;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.DesignerTools.Services {
     [OrchardFeature("UrlAlternates")]
@@ -16,7 +17,7 @@ namespace Orchard.DesignerTools.Services {
             _httpContextAccessor = httpContextAccessor;
 
             _urlAlternates = new Lazy<List<string>>(() => {
-                var httpContext = _httpContextAccessor.Current();
+                HttpContext httpContext = _httpContextAccessor.Current();
 
                 if (httpContext == null) {
                     return null;

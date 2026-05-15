@@ -1,5 +1,6 @@
-﻿using System.Reflection;
-using System.Web.Mvc;
+using System.Reflection;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc {
     public class FormValueRequiredAttribute : ActionMethodSelectorAttribute {

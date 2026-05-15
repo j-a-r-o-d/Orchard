@@ -1,11 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Web;
 using Orchard.Caching;
 using Orchard.Data;
 using Orchard.Localization.Records;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Services {
 	public class DefaultCalendarManager : ICalendarManager {
@@ -36,7 +37,7 @@ namespace Orchard.Localization.Services {
 			};
 		}
 
-		public string GetCurrentCalendar(HttpContextBase requestContext) {
+		public string GetCurrentCalendar(HttpContext requestContext) {
 			var requestCalendar = _calendarSelectors
 				.Select(x => x.GetCalendar(requestContext))
 				.Where(x => x != null)

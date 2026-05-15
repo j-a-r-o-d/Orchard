@@ -1,12 +1,17 @@
 ﻿using System;
 using System.IO;
-using System.Web.Mvc;
-using ImageResizer;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats;
+using SixLabors.ImageSharp.Formats.Jpeg;
+using SixLabors.ImageSharp.Formats.Png;
+using SixLabors.ImageSharp.Formats.Gif;
 using Orchard.DisplayManagement;
 using Orchard.Forms.Services;
 using Orchard.Localization;
 using Orchard.MediaProcessing.Descriptors.Filter;
 using Orchard.MediaProcessing.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaProcessing.Providers.Filters {
     public class FormatFilter : IImageFilterProvider {
@@ -29,17 +34,30 @@ namespace Orchard.MediaProcessing.Providers.Filters {
             string format = context.State.Format;
             int quality = context.State.Quality;
 
-            var settings = new ResizeSettings {
-                Quality = quality,
-                Format = format
-            };
-
             var result = new MemoryStream();
             if (context.Media.CanSeek) {
                 context.Media.Seek(0, SeekOrigin.Begin);
             }
-            
-            ImageBuilder.Current.Build(context.Media, result, settings);
+
+            using (var image = Image.Load(context.Media)) {
+                IImageEncoder encoder;
+                switch (format?.ToLowerInvariant()) {
+                    case "jpg":
+                    case "jpeg":
+                        encoder = new JpegEncoder { Quality = quality > 0 ? quality : 90 };
+                        break;
+                    case "png":
+                        encoder = new PngEncoder();
+                        break;
+                    case "gif":
+                        encoder = new GifEncoder();
+                        break;
+                    default:
+                        encoder = new JpegEncoder { Quality = quality > 0 ? quality : 90 };
+                        break;
+                }
+                image.Save(result, encoder);
+            }
 
             context.FilePath = Path.ChangeExtension(context.FilePath, format);
             context.Media = result;

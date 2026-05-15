@@ -1,19 +1,16 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading;
-using System.Web;
+using Microsoft.AspNetCore.Http;
+
+using System.Threading.Tasks;
+
 
 namespace Orchard.WarmupStarter {
-    public class WarmupHttpModule : IHttpModule {
-        private HttpApplication _context;
+    public class WarmupHttpModule {
+        private RequestDelegate _next = null;
         private static object _synLock = new object();
         private static IList<Action> _awaiting = new List<Action>();
-
-        public void Init(HttpApplication context) {
-            _context = context;
-            context.AddOnBeginRequestAsync(BeginBeginRequest, EndBeginRequest, null);
-        }
-
         public void Dispose() {
         }
 
@@ -24,7 +21,7 @@ namespace Orchard.WarmupStarter {
         }
 
         /// <summary>
-        /// Warmup code is about to start: Any new incoming request is queued 
+        /// Warmup code is about to start: Any new incoming request is queued
         /// until "SignalWarmupDone" is called.
         /// </summary>
         public static void SignalWarmupStart() {
@@ -36,7 +33,7 @@ namespace Orchard.WarmupStarter {
         }
 
         /// <summary>
-        /// Warmup code just completed: All pending requests in the "_await" queue are processed, 
+        /// Warmup code just completed: All pending requests in the "_await" queue are processed,
         /// and any new incoming request is now processed immediately.
         /// </summary>
         public static void SignalWarmupDone() {
@@ -72,23 +69,7 @@ namespace Orchard.WarmupStarter {
             }
         }
 
-        private IAsyncResult BeginBeginRequest(object sender, EventArgs e, AsyncCallback cb, object extradata) {
-            // host is available, process every requests, or file is processed
-            if (!InWarmup() || WarmupUtility.DoBeginRequest(_context)) {
-                var asyncResult = new DoneAsyncResult(extradata);
-                cb(asyncResult);
-                return asyncResult;
-            }
-            else {
-                // this is the "on hold" execution path
-                var asyncResult = new WarmupAsyncResult(cb, extradata);
-                Await(asyncResult.Completed);
-                return asyncResult;
-            }
-        }
 
-        private static void EndBeginRequest(IAsyncResult ar) {
-        }
 
         /// <summary>
         /// AsyncResult for "on hold" request (resumes when "Completed()" is called)
@@ -155,5 +136,6 @@ namespace Orchard.WarmupStarter {
                 get { return _asyncState; }
             }
         }
+        public WarmupHttpModule(RequestDelegate next) { _next = next; }
     }
 }

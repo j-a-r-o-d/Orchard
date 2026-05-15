@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
-using System.Web.Routing;
+using System.Collections.Generic;
 using Orchard.Mvc.Routes;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Core.Feeds.Rss {
     public class Routes : IRouteProvider {

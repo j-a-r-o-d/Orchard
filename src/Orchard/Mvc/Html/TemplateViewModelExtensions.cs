@@ -1,13 +1,16 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
-using System.Web.Mvc.Html;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Orchard.ContentManagement.ViewModels;
 using Orchard.UI;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.Html {
     public static class TemplateViewModelExtensions {
-        public static void RenderTemplates(this HtmlHelper html, IEnumerable<TemplateViewModel> templates) {
+        public static void RenderTemplates(this IHtmlHelper html, IEnumerable<TemplateViewModel> templates) {
             if (templates == null)
                 return;
 
@@ -16,7 +19,7 @@ namespace Orchard.Mvc.Html {
             }
         }
 
-        public static void RenderTemplates(this HtmlHelper html, TemplateViewModel template) {
+        public static void RenderTemplates(this IHtmlHelper html, TemplateViewModel template) {
             if (template.WasUsed)
                 return;
 
@@ -26,7 +29,7 @@ namespace Orchard.Mvc.Html {
             var htmlFieldPrefix = templateInfo.HtmlFieldPrefix;
             try {
                 templateInfo.HtmlFieldPrefix = templateInfo.GetFullHtmlFieldName(template.Prefix);
-                html.RenderPartial(template.TemplateName, template.Model);
+                html.RenderPartialAsync(template.TemplateName, template.Model).GetAwaiter().GetResult();
             }
             finally {
                 templateInfo.HtmlFieldPrefix = htmlFieldPrefix;

@@ -15,6 +15,8 @@ using Orchard.Services;
 using Orchard.Tests.ContentManagement;
 using Orchard.Tests.Data;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules {
     public abstract class DatabaseEnabledTestsBase {
@@ -28,11 +30,11 @@ namespace Orchard.Tests.Modules {
         protected StubClock _clock;
 
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void InitFixture() {
         }
 
-        [TestFixtureTearDown]
+        [OneTimeTearDown]
         public void TearDownFixture() {
             File.Delete(_databaseFilePath);
         }

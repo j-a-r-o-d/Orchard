@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Routing;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Drivers;
 using Orchard.Taxonomies.Models;
@@ -14,6 +13,10 @@ using Orchard.Settings;
 using Orchard.Taxonomies.Settings;
 using Orchard.UI.Navigation;
 using System.Text;
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Taxonomies.Drivers {
     public class TermPartDriver : ContentPartDriver<TermPart> {
@@ -50,7 +53,7 @@ namespace Orchard.Taxonomies.Drivers {
                 }),
                 ContentShape("Parts_TermPart", () => {
                     var pagerParameters = new PagerParameters();
-                    var httpContext = _httpContextAccessor.Current();
+                    HttpContext httpContext = _httpContextAccessor.Current();
                     if (httpContext != null) {
                         // Check if "page" parameter is a valid number.
                         int page = 0;

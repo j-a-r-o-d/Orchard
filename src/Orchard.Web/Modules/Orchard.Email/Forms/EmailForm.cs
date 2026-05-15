@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.DisplayManagement;
 using Orchard.Environment.Extensions;
 using Orchard.Environment.Features;
 using Orchard.Forms.Services;
 using Orchard.Localization;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Email.Forms {
 

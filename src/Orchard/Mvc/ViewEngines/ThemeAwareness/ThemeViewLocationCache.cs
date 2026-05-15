@@ -1,8 +1,10 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using System.Web.Caching;
-using System.Web;
 using System.Web.Hosting;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Mvc.ViewEngines.ThemeAwareness {
     public class ThemeViewLocationCache : IViewLocationCache {
@@ -16,7 +18,7 @@ namespace Orchard.Mvc.ViewEngines.ThemeAwareness {
             return key + ":" + _requestTheme;
         }
 
-        public string GetViewLocation(HttpContextBase httpContext, string key) {
+        public string GetViewLocation(HttpContext httpContext, string key) {
             if (httpContext == null) {
                 throw new ArgumentNullException("httpContext");
             }
@@ -24,7 +26,7 @@ namespace Orchard.Mvc.ViewEngines.ThemeAwareness {
             return (string)httpContext.Cache[AlterKey(key)];
         }
 
-        public void InsertViewLocation(HttpContextBase httpContext, string key, string virtualPath) {
+        public void InsertViewLocation(HttpContext httpContext, string key, string virtualPath) {
             if (httpContext == null) {
                 throw new ArgumentNullException("httpContext");
             }

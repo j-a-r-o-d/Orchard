@@ -1,7 +1,5 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web;
-using System.Web.Mvc;
 using Autofac;
 using Autofac.Integration.Web;
 using NUnit.Framework;
@@ -11,6 +9,12 @@ using Orchard.DisplayManagement.Shapes;
 using Orchard.Environment.Extensions.Models;
 using Orchard.Mvc;
 using Orchard.Tests.Stubs;
+using Microsoft.AspNetCore.Mvc;
+
+using NUnit.Framework.Legacy;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Tests.DisplayManagement {
     [TestFixture]
@@ -68,11 +72,11 @@ namespace Orchard.Tests.DisplayManagement {
                 _workContext = workContext;
             }
 
-            public WorkContext GetContext(HttpContextBase httpContext) {
+            public WorkContext GetContext(HttpContext httpContext) {
                 return _workContext;
             }
 
-            public IWorkContextScope CreateWorkContextScope(HttpContextBase httpContext) {
+            public IWorkContextScope CreateWorkContextScope(HttpContext httpContext) {
                 throw new NotImplementedException();
             }
 

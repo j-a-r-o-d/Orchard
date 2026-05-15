@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -7,6 +7,8 @@ using NUnit.Framework;
 using Orchard.FileSystems.AppData;
 using Orchard.FileSystems.LockFile;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.FileSystems.LockFile {
     [TestFixture]

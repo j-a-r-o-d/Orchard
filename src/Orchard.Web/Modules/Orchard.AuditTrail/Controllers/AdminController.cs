@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+using System.Linq;
 using Orchard.AuditTrail.Models;
 using Orchard.AuditTrail.Services;
 using Orchard.AuditTrail.Services.Models;
@@ -9,6 +8,8 @@ using Orchard.ContentManagement;
 using Orchard.Localization;
 using Orchard.Security;
 using Orchard.UI.Navigation;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.AuditTrail.Controllers {
     public class AdminController : Controller, IUpdateModel {

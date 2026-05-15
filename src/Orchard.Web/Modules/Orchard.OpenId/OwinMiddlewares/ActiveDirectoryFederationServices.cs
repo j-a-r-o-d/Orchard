@@ -1,12 +1,13 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.Owin.Security.OpenIdConnect;
 using Orchard.ContentManagement;
 using Orchard.Environment.Extensions;
 using Orchard.OpenId.Models;
 using Orchard.Owin;
 using Owin;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+
 
 namespace Orchard.OpenId.OwinMiddlewares {
     [OrchardFeature("Orchard.OpenId.ActiveDirectoryFederationServices")]

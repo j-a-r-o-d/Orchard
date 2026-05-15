@@ -1,4 +1,3 @@
-using System.Web;
 using Orchard.Environment.Configuration;
 using Orchard.Environment.Extensions;
 using Orchard.Localization.Providers;
@@ -6,6 +5,8 @@ using Orchard.Localization.Services;
 using Orchard.Mvc;
 using Orchard.Services;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Selectors {
     [OrchardFeature("Orchard.Localization.CultureSelector")]
@@ -28,7 +29,7 @@ namespace Orchard.Localization.Selectors {
         }
 
         public void SetCulture(string culture) {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
 
             if (httpContext == null) return;
 
@@ -48,7 +49,7 @@ namespace Orchard.Localization.Selectors {
             httpContext.Response.Cookies.Add(cookie);
         }
 
-        public CultureSelectorResult GetCulture(HttpContextBase context) {
+        public CultureSelectorResult GetCulture(HttpContext context) {
             if (context == null) return null;
 
             var cookieName = AdminFilter.IsApplied(context) ? AdminCookieName : FrontEndCookieName;
@@ -61,7 +62,7 @@ namespace Orchard.Localization.Selectors {
             return null;
         }
 
-        private string GetCookiePath(HttpContextBase httpContext) {
+        private string GetCookiePath(HttpContext httpContext) {
             var cookiePath = httpContext.Request.ApplicationPath;
             if (cookiePath != null && cookiePath.Length > 1) {
                 cookiePath += '/';

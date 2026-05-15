@@ -1,8 +1,10 @@
-﻿using Orchard.ContentManagement.Handlers;
+using Orchard.ContentManagement.Handlers;
 using Orchard.Mvc;
 using Orchard.Users.Events;
 using Orchard.Users.Models;
 using Orchard.Users.Services;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Users.Handlers {
     public class ApproveUserHandler : ContentHandler {
@@ -16,7 +18,7 @@ namespace Orchard.Users.Handlers {
             _httpContextAccessor = httpContextAccessor;
 
             OnPublished<UserPart>((context, part) => {
-                var httpContext = _httpContextAccessor.Current();
+                HttpContext httpContext = _httpContextAccessor.Current();
                 // verify user click correct button and 
                 // registration status is correct to approve/disable
                 if (httpContext.Request.Form["submit.Save"] == "submit.ApproveUser" &&

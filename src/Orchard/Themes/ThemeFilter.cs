@@ -1,24 +1,29 @@
 using System.Linq;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Mvc.Filters;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc.Abstractions;
+using Microsoft.AspNetCore.Http;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Themes {
     public class ThemeFilter : FilterProvider, IActionFilter, IResultFilter {
         public void OnActionExecuting(ActionExecutingContext filterContext) {
             var attribute = GetThemedAttribute(filterContext.ActionDescriptor);
-            if (AdminFilter.IsApplied(filterContext.RequestContext)) {
+            if (AdminFilter.IsApplied(filterContext.HttpContext)) {
                 // admin are themed by default
                 if (attribute == null || attribute.Enabled) {
-                    Apply(filterContext.RequestContext);
+                    Apply(filterContext.HttpContext);
                 }
             }
             else {
                 // non-admin are explicitly themed
                 // Don't layout the result if it's not an Admin controller and it's disabled
                 if (attribute != null && attribute.Enabled) {
-                    Apply(filterContext.RequestContext);
+                    Apply(filterContext.HttpContext);
                 }
             }
         }
@@ -30,22 +35,21 @@ namespace Orchard.Themes {
 
         public void OnResultExecuted(ResultExecutedContext filterContext) {}
 
-        public static void Apply(RequestContext context) {
+        public static void Apply(HttpContext context) {
             // the value isn't important
-            context.HttpContext.Items[typeof(ThemeFilter)] = null;
+            context.Items[typeof(ThemeFilter)] = null;
         }
 
-        public static void Disable(RequestContext context) {
-            context.HttpContext.Items.Remove(typeof(ThemeFilter));
+        public static void Disable(HttpContext context) {
+            context.Items.Remove(typeof(ThemeFilter));
         }
 
-        public static bool IsApplied(RequestContext context) {
-            return context.HttpContext.Items.Contains(typeof (ThemeFilter));
+        public static bool IsApplied(HttpContext context) {
+            return context.Items.Contains(typeof (ThemeFilter));
         }
 
         private static ThemedAttribute GetThemedAttribute(ActionDescriptor descriptor) {
-            return descriptor.GetCustomAttributes(typeof (ThemedAttribute), true)
-                .Concat(descriptor.ControllerDescriptor.GetCustomAttributes(typeof (ThemedAttribute), true))
+            return descriptor.EndpointMetadata
                 .OfType<ThemedAttribute>()
                 .FirstOrDefault();
         }

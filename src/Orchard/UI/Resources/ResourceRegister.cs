@@ -1,23 +1,12 @@
 using System;
-using System.Web.Mvc;
-using System.Web.UI;
-using System.Web.WebPages;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+
 
 namespace Orchard.UI.Resources {
     public class ResourceRegister {
         private readonly string _viewVirtualPath;
 
         public ResourceRegister(IViewDataContainer container, IResourceManager resourceManager, string resourceType) {
-            var templateControl = container as TemplateControl;
-            if (templateControl != null) {
-                _viewVirtualPath = templateControl.AppRelativeVirtualPath;
-            }
-            else {
-                var webPage = container as WebPageBase;
-                if (webPage != null) {
-                    _viewVirtualPath = webPage.VirtualPath;
-                }
-            }
             ResourceManager = resourceManager;
             ResourceType = resourceType;
         }

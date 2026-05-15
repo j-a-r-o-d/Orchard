@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autofac;
@@ -9,6 +9,8 @@ using Orchard.DisplayManagement.Descriptors;
 using Orchard.DisplayManagement.Implementation;
 using Orchard.Tests.DisplayManagement;
 using Orchard.UI.Zones;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.UI {
     [TestFixture]

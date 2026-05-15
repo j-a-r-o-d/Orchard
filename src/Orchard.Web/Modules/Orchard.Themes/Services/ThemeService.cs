@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Routing;
 using Orchard.Caching;
 using Orchard.Environment.Extensions;
 using Orchard.Environment.Extensions.Models;
@@ -10,6 +9,8 @@ using Orchard.FileSystems.VirtualPath;
 using Orchard.Localization;
 using Orchard.Logging;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Themes.Services {
     public class ThemeService : IThemeService {

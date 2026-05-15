@@ -1,5 +1,6 @@
-﻿using System.Web.Mvc;
 using Orchard.Events;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Forms.Services {
     public interface IFormEventHandler : IEventHandler {

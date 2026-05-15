@@ -1,7 +1,9 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.FieldStorage.InfosetStorage;
 using Orchard.ContentManagement.Records;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement {
     public class InfosetHelperTests {

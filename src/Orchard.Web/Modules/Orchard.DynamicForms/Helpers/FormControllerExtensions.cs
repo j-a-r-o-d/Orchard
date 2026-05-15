@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Specialized;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.DynamicForms.Elements;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.DynamicForms.Helpers {
     internal static class FormControllerExtensions {

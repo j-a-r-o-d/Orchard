@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using Autofac;
 using Moq;
 using NuGet;
@@ -15,6 +15,8 @@ using Orchard.Tests.Stubs;
 using Orchard.UI.Notify;
 using IPackageBuilder = Orchard.Packaging.Services.IPackageBuilder;
 using PackageBuilder = Orchard.Packaging.Services.PackageBuilder;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Packaging.Services {
     [TestFixture]

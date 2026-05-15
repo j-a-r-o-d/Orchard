@@ -1,7 +1,9 @@
 using System.Collections.Generic;
-using System.Web;
-using System.Web.Mvc;
 using Orchard.Core.XmlRpc.Models;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Core.XmlRpc {
     public class XmlRpcContext {

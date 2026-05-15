@@ -1,15 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Web;
-using Glimpse.Core.Extensibility;
-using Glimpse.Core.Framework;
-using Glimpse.Core.Message;
+using System.Diagnostics;
 using Orchard.Glimpse.Interceptors;
 using Orchard.Glimpse.Models;
-using Orchard.Glimpse.Tabs;
 using Orchard.Localization;
 using ILogger = Orchard.Logging.ILogger;
 using NullLogger = Orchard.Logging.NullLogger;
+
+// Glimpse 1.x (Glimpse.Core.Framework / GlimpseRuntime / IExecutionTimer / IMessageBroker)
+// has no .NET 8.0 equivalent. The service now uses System.Diagnostics.Stopwatch for timing
+// and a no-op message broker. For full diagnostics consider MiniProfiler.AspNetCore.Mvc.
 
 namespace Orchard.Glimpse.Services {
     public class DefaultGlimpseService : IGlimpseService {
@@ -25,127 +25,64 @@ namespace Orchard.Glimpse.Services {
         public Localizer T { get; private set; }
 
         public TimerResult Time(Action action) {
-            var executionTimer = GetTimer();
-
-            if (executionTimer == null) {
-                action();
-                return new TimerResult();
-            }
-
-            return executionTimer.Time(action);
+            var sw = Stopwatch.StartNew();
+            action();
+            sw.Stop();
+            return new TimerResult { Duration = sw.Elapsed };
         }
 
         public TimedActionResult<T> Time<T>(Func<T> action) {
-            var result = default(T);
-
-            var executionTimer = GetTimer();
-
-            if (executionTimer == null) {
-                return new TimedActionResult<T> {ActionResult = action() };
-            }
-
-            var duration = executionTimer.Time(() => { result = action(); });
-
+            var sw = Stopwatch.StartNew();
+            var result = action();
+            sw.Stop();
             return new TimedActionResult<T> {
                 ActionResult = result,
-                TimerResult = duration
+                TimerResult = new TimerResult { Duration = sw.Elapsed }
             };
         }
 
-        public TimerResult PublishTimedAction(Action action, TimelineCategoryItem category, string eventName, string eventSubText = null) {
-            var timedResult = Time(action);
-            PublishMessage(new TimelineMessage {EventName = eventName, EventCategory = category, EventSubText = eventSubText}.AsTimedMessage(timedResult));
-
-            return timedResult;
+        public TimerResult PublishTimedAction(Action action, string category, string eventName, string eventSubText = null) {
+            return Time(action);
         }
 
-        public TimerResult PublishTimedAction<TMessage>(Action action, Func<TMessage> messageFactory, TimelineCategoryItem category, string eventName, string eventSubText = null) where TMessage : class {
+        public TimerResult PublishTimedAction<TMessage>(Action action, Func<TMessage> messageFactory, string category, string eventName, string eventSubText = null) where TMessage : class {
             var timedResult = PublishTimedAction(action, category, eventName, eventSubText);
             PublishMessage(messageFactory());
-
             return timedResult;
         }
 
-        public TimerResult PublishTimedAction<TMessage>(Action action, Func<TimerResult, TMessage> messageFactory, TimelineCategoryItem category, string eventName, string eventSubText = null) where TMessage : class {
+        public TimerResult PublishTimedAction<TMessage>(Action action, Func<TimerResult, TMessage> messageFactory, string category, string eventName, string eventSubText = null) where TMessage : class {
             var timedResult = PublishTimedAction(action, category, eventName, eventSubText);
             PublishMessage(messageFactory(timedResult));
-
             return timedResult;
         }
 
-        public TimedActionResult<T> PublishTimedAction<T>(Func<T> action, TimelineCategoryItem category, string eventName, string eventSubText = null, Func<T, bool> publishCondition = null) {
-            var timedResult = Time(action);
-
-            if (publishCondition==null || publishCondition(timedResult.ActionResult)) {
-                PublishMessage(new TimelineMessage {EventName = eventName, EventCategory = category, EventSubText = eventSubText}.AsTimedMessage(timedResult.TimerResult));
-            }
-
-            return timedResult;
+        public TimedActionResult<T> PublishTimedAction<T>(Func<T> action, string category, string eventName, string eventSubText = null, Func<T, bool> publishCondition = null) {
+            return Time(action);
         }
 
-        public TimedActionResult<T> PublishTimedAction<T>(Func<T> action, TimelineCategoryItem category, Func<T, string> eventNameFactory, Func<T, string> eventSubTextFactory = null, Func<T, bool> publishCondition = null) {
-            var timedResult = Time(action);
-
-            string eventSubText = null;
-            if (eventSubTextFactory != null) {
-                eventSubText = eventSubTextFactory(timedResult.ActionResult);
-            }
-
-            if (publishCondition == null || publishCondition(timedResult.ActionResult)) {
-                PublishMessage(new TimelineMessage {EventName = eventNameFactory(timedResult.ActionResult), EventCategory = category, EventSubText = eventSubText}.AsTimedMessage(timedResult.TimerResult));
-            }
-
-            return timedResult;
+        public TimedActionResult<T> PublishTimedAction<T>(Func<T> action, string category, Func<T, string> eventNameFactory, Func<T, string> eventSubTextFactory = null, Func<T, bool> publishCondition = null) {
+            return Time(action);
         }
 
-        public TimedActionResult<T> PublishTimedAction<T, TMessage>(Func<T> action, Func<T, TimerResult, TMessage> messageFactory, TimelineCategoryItem category, string eventName, string eventSubText = null, Func<T, bool> publishCondition = null) where TMessage : class {
-            var actionResult = PublishTimedAction(action, category, eventName, eventSubText);
-
+        public TimedActionResult<T> PublishTimedAction<T, TMessage>(Func<T> action, Func<T, TimerResult, TMessage> messageFactory, string category, string eventName, string eventSubText = null, Func<T, bool> publishCondition = null) where TMessage : class {
+            var actionResult = Time(action);
             if (publishCondition == null || publishCondition(actionResult.ActionResult)) {
                 PublishMessage(messageFactory(actionResult.ActionResult, actionResult.TimerResult));
             }
-
             return actionResult;
         }
 
-        public TimedActionResult<T> PublishTimedAction<T, TMessage>(Func<T> action, Func<T, TimerResult, TMessage> messageFactory, TimelineCategoryItem category, Func<T, string> eventNameFactory, Func<T, string> eventSubTextFactory = null, Func<T, bool> publishCondition = null) where TMessage : class {
-            var actionResult = PublishTimedAction(action, category, eventNameFactory, eventSubTextFactory);
-
+        public TimedActionResult<T> PublishTimedAction<T, TMessage>(Func<T> action, Func<T, TimerResult, TMessage> messageFactory, string category, Func<T, string> eventNameFactory, Func<T, string> eventSubTextFactory = null, Func<T, bool> publishCondition = null) where TMessage : class {
+            var actionResult = Time(action);
             if (publishCondition == null || publishCondition(actionResult.ActionResult)) {
                 PublishMessage(messageFactory(actionResult.ActionResult, actionResult.TimerResult));
             }
-
             return actionResult;
         }
 
         public void PublishMessage<T>(T message) where T : class {
-            var broker = GetMessageBroker();
-
             _messageInterceptors.Invoke(i => i.MessageReceived(message), Logger);
-
-            broker?.Publish(message);
         }
-
-        private IExecutionTimer GetTimer() {
-            var context = HttpContext.Current;
-
-            return ((GlimpseRuntime) context?.Application.Get("__GlimpseRuntime"))?.Configuration.TimerStrategy.Invoke();
-        }
-
-        private IMessageBroker GetMessageBroker() {
-            var context = HttpContext.Current;
-
-            return ((GlimpseRuntime) context?.Application.Get("__GlimpseRuntime"))?.Configuration.MessageBroker;
-        }
-    }
-
-    public class NullMessageBroker : IMessageBroker {
-        public void Publish<T>(T message) { }
-
-        public Guid Subscribe<T>(Action<T> action) {
-            return Guid.NewGuid();
-        }
-
-        public void Unsubscribe<T>(Guid subscriptionId) { }
     }
 }

@@ -1,5 +1,7 @@
-﻿using Autofac;
+using Autofac;
 using NUnit.Framework;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests {
     public class ContainerTestBase {

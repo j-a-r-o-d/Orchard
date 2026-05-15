@@ -1,15 +1,16 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Core.Settings.ViewModels;
 using Orchard.Localization;
 using Orchard.ContentManagement;
 using Orchard.Localization.Services;
 using Orchard.Settings;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Settings.Controllers {
-    [ValidateInput(false)]
+[IgnoreAntiforgeryToken]
     public class AdminController : Controller, IUpdateModel {
         private readonly ISiteService _siteService;
         private readonly ICultureManager _cultureManager;

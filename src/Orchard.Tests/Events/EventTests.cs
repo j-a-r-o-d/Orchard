@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using Autofac;
@@ -6,6 +6,8 @@ using NUnit.Framework;
 using Orchard.Events;
 using System;
 using Orchard.Exceptions;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Events {
     [TestFixture]

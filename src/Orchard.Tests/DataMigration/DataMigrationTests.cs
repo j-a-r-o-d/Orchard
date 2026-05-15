@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -21,6 +21,8 @@ using Orchard.Tests.ContentManagement;
 using Orchard.Data.Providers;
 using Orchard.Tests.DataMigration.Utilities;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.DataMigration {
     [TestFixture]

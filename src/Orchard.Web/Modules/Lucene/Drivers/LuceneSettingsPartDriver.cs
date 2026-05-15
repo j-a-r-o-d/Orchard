@@ -1,4 +1,4 @@
-﻿using Lucene.Models;
+using Lucene.Models;
 using Lucene.Services;
 using Lucene.ViewModels;
 using Orchard.ContentManagement;
@@ -8,7 +8,8 @@ using Orchard.Localization;
 using Orchard.UI.Notify;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Lucene.Drivers {
     public class LuceneSettingsPartDriver : ContentPartDriver<LuceneSettingsPart> {

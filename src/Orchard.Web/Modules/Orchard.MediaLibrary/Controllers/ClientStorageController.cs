@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Handlers;
 using Orchard.FileSystems.Media;
@@ -13,6 +12,8 @@ using Orchard.MediaLibrary.Services;
 using Orchard.MediaLibrary.ViewModels;
 using Orchard.Themes;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaLibrary.Controllers {
     [Admin, Themed(false)]

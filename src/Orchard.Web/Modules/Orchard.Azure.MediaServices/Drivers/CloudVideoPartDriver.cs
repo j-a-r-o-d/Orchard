@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -15,6 +15,8 @@ using Orchard.Core.Contents.Settings;
 using Orchard.Localization;
 using Orchard.Mvc;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Azure.MediaServices.Drivers {
     public class CloudVideoPartDriver : ContentPartDriver<CloudVideoPart> {
@@ -60,7 +62,7 @@ namespace Orchard.Azure.MediaServices.Drivers {
             var results = new List<DriverResult>();
             results.Add(ContentShape("Parts_CloudVideo_Edit", () => {
                 var settings = _services.WorkContext.CurrentSite.As<CloudMediaSettingsPart>();
-                var httpContext = _httpContextAccessor.Current();
+                HttpContext httpContext = _httpContextAccessor.Current();
                 
                 var occupiedSubtitleLanguagesQuery =
                     from asset in part.Assets
@@ -165,7 +167,7 @@ namespace Orchard.Azure.MediaServices.Drivers {
         }
 
         private void ProcessUploadedFiles(CloudVideoPart part, CloudVideoPartViewModel viewModel) {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             var files = httpContext.Request.Files;
             var postedThumbnailFile = files["ThumbnailFile.Proxied"];
             var postedSubtitleFile = files["SubtitleFile.Proxied"];

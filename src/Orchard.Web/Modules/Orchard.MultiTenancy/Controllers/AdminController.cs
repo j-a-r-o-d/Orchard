@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Web.Mvc;
 using Orchard.Environment.Configuration;
 using Orchard.Localization;
 using Orchard.Logging;
@@ -9,6 +8,8 @@ using Orchard.MultiTenancy.Services;
 using Orchard.MultiTenancy.ViewModels;
 using Orchard.Security;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MultiTenancy.Controllers {
     [ValidateInput(false)]

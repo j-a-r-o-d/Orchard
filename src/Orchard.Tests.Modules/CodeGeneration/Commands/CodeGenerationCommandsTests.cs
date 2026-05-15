@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using Autofac;
 using Autofac.Features.Metadata;
@@ -18,6 +18,8 @@ using Orchard.FileSystems.AppData;
 using Orchard.Tests.Environment;
 using Orchard.Tests.FileSystems.AppData;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.CodeGeneration.Commands {
     [TestFixture]

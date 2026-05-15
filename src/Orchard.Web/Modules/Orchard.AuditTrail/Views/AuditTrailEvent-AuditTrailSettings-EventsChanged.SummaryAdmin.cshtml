@@ -1,4 +1,4 @@
-﻿@using Orchard.AuditTrail.ViewModels
+@using Orchard.AuditTrail.ViewModels
 @{
     var diff = (IList<AuditTrailEventDescriptorSettingViewModel>)Model.Diff;
     var descriptions = String.Join("<br/>", diff.Select(x => {

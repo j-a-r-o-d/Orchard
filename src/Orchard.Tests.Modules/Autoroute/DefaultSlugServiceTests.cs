@@ -1,6 +1,8 @@
-﻿using Moq;
+using Moq;
 using NUnit.Framework;
 using Orchard.Autoroute.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Autoroute {
     [TestFixture]

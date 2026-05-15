@@ -1,8 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Routing;
 using Orchard.Environment.Extensions;
 using Orchard.Environment.Extensions.Models;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Themes {
     public class ThemeManager : IThemeManager {

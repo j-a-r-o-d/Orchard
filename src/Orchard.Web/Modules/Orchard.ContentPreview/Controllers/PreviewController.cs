@@ -1,4 +1,3 @@
-﻿using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Records;
 using Orchard.Core.Common.Models;
@@ -8,6 +7,8 @@ using Orchard.Security;
 using Orchard.Services;
 using Orchard.Themes;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.ContentPreview.Controllers {
     [Themed]

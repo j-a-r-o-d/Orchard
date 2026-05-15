@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using Orchard.Users.Models;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Users.ViewModels {
 

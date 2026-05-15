@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.Loader;
 using Autofac;
-using Autofac.Configuration;
 using Autofac.Core;
 using Autofac.Core.Lifetime;
 using Autofac.Core.Resolving;
+using Autofac.Core.Resolving.Pipeline;
 
 namespace Orchard.Environment.AutofacUtil {
     public class LifetimeScopeContainer : IContainer {
@@ -14,8 +15,8 @@ namespace Orchard.Environment.AutofacUtil {
             _lifetimeScope = lifetimeScope;
         }
 
-        public object ResolveComponent(IComponentRegistration registration, IEnumerable<Parameter> parameters) {
-            return _lifetimeScope.ResolveComponent(registration, parameters);
+        public object ResolveComponent(ResolveRequest request) {
+            return _lifetimeScope.ResolveComponent(request);
         }
 
         public IComponentRegistry ComponentRegistry {
@@ -23,6 +24,10 @@ namespace Orchard.Environment.AutofacUtil {
         }
 
         public void Dispose() {
+        }
+
+        System.Threading.Tasks.ValueTask IAsyncDisposable.DisposeAsync() {
+            return System.Threading.Tasks.ValueTask.CompletedTask;
         }
 
         public ILifetimeScope BeginLifetimeScope() {
@@ -39,6 +44,10 @@ namespace Orchard.Environment.AutofacUtil {
 
         public ILifetimeScope BeginLifetimeScope(object tag, Action<ContainerBuilder> configurationAction) {
             return _lifetimeScope.BeginLifetimeScope(tag, configurationAction);
+        }
+
+        public ILifetimeScope BeginLoadContextLifetimeScope(object tag, AssemblyLoadContext loadContext, Action<ContainerBuilder> configurationAction) {
+            return _lifetimeScope.BeginLoadContextLifetimeScope(tag, loadContext, configurationAction);
         }
 
         public IDisposer Disposer {

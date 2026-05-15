@@ -1,4 +1,6 @@
-﻿using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+
 
 namespace Orchard.Data.Bags {
     public class SettingsValueProvider : IValueProvider {
@@ -7,7 +9,7 @@ namespace Orchard.Data.Bags {
         public SettingsValueProvider(dynamic state) {
             _state = state;
         }
-        
+
         public bool ContainsPrefix(string prefix) {
             return true;
         }

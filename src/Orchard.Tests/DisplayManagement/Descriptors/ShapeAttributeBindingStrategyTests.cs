@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Routing;
 using Autofac;
 using Moq;
 using NUnit.Framework;
@@ -12,6 +11,10 @@ using Orchard.DisplayManagement.Implementation;
 using Orchard.Environment;
 using Orchard.Environment.Extensions.Models;
 using Orchard.Tests.Utility;
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.DisplayManagement.Descriptors {
     [TestFixture]

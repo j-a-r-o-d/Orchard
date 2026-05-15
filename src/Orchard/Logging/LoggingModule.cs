@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Autofac;
 using Autofac.Core;
+using Autofac.Core.Registration;
 using Module = Autofac.Module;
 
 namespace Orchard.Logging {
@@ -25,7 +26,7 @@ namespace Orchard.Logging {
             moduleBuilder.Register(CreateLogger).As<ILogger>().InstancePerDependency();
         }
 
-        protected override void AttachToComponentRegistration(IComponentRegistry componentRegistry, IComponentRegistration registration) {
+        protected override void AttachToComponentRegistration(IComponentRegistryBuilder componentRegistry, IComponentRegistration registration) {
             var implementationType = registration.Activator.LimitType;
 
             // build an array of actions on this type to assign loggers to member properties
@@ -43,7 +44,7 @@ namespace Orchard.Logging {
         }
 
         private IEnumerable<Action<IComponentContext, object>> BuildLoggerInjectors(Type componentType) {
-            // Look for settable properties of type "ILogger" 
+            // Look for settable properties of type "ILogger"
             var loggerProperties = componentType
                 .GetProperties(BindingFlags.SetProperty | BindingFlags.Public | BindingFlags.Instance)
                 .Select(p => new {

@@ -1,8 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Aspects;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Widgets.Models {
     public class WidgetPart : ContentPart<WidgetPartRecord>, ITitleAspect {

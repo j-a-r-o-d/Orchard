@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Autofac;
 using Autofac.Core;
+using Autofac.Core.Registration;
 using Module = Autofac.Module;
 
 namespace Orchard.Localization {
@@ -19,7 +20,7 @@ namespace Orchard.Localization {
             builder.RegisterType<Text>().As<IText>().InstancePerDependency();
         }
 
-        protected override void AttachToComponentRegistration(IComponentRegistry componentRegistry, IComponentRegistration registration) {
+        protected override void AttachToComponentRegistration(IComponentRegistryBuilder componentRegistry, IComponentRegistration registration) {
 
             var userProperty = FindUserProperty(registration.Activator.LimitType);
             if (userProperty != null) {

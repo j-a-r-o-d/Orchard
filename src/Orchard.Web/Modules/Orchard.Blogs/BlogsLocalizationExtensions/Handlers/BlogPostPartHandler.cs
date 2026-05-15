@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Routing;
 
 using Orchard.Autoroute.Models;
 using Orchard.Autoroute.Services;
@@ -15,6 +14,8 @@ using Orchard.Localization;
 using Orchard.Localization.Models;
 using Orchard.Localization.Services;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Blogs.BlogsLocalizationExtensions.Handlers {
     [OrchardFeature("Orchard.Blogs.LocalizationExtensions")]

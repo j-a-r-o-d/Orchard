@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using NUnit.Framework;
 using Orchard.Localization;
 using Orchard.Utility.Extensions;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Utility.Extensions {
     [TestFixture]

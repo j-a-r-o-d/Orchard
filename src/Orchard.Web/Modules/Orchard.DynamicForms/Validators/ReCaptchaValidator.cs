@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Text;
-using System.Web;
 using Orchard.AntiSpam.Models;
 using Orchard.ContentManagement;
 using Orchard.DynamicForms.Elements;
@@ -12,6 +11,8 @@ using Orchard.DynamicForms.Helpers;
 using Orchard.DynamicForms.Services;
 using Orchard.DynamicForms.Services.Models;
 using Orchard.Logging;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.DynamicForms.Validators {
     public class ReCaptchaValidator : ElementValidator<ReCaptcha> {
@@ -30,7 +31,7 @@ namespace Orchard.DynamicForms.Validators {
                 return;
             }
 
-            var httpContext = workContext.HttpContext;
+            HttpContext httpContext = workContext.HttpContext;
             var response = context.Values["g-recaptcha-response"];
 
             if (context.ModelState.IsValid) {

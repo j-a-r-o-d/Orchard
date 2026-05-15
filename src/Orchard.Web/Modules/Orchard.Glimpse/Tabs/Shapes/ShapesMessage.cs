@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Glimpse.Core.Message;
 using Orchard.DisplayManagement.Shapes;
 using Orchard.Glimpse.Models;
 
+// Glimpse.Core.Message.MessageBase has no .NET 8.0 equivalent. Plain DTO.
 namespace Orchard.Glimpse.Tabs.Shapes {
-    public class ShapeMessage : MessageBase, IDurationMessage {
+    public class ShapeMessage : IDurationMessage {
         private readonly ShapeMetadata _metaData;
 
         public ShapeMessage(ShapeMetadata metaData) {

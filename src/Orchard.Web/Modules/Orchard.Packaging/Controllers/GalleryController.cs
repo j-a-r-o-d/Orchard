@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Web.Mvc;
-using System.Web.Routing;
 using System.Xml.Linq;
 using Orchard.Environment.Configuration;
 using Orchard.Environment.Extensions;
@@ -23,6 +21,10 @@ using Orchard.UI.Notify;
 using Orchard.Utility.Extensions;
 using ILogger = Orchard.Logging.ILogger;
 using NullLogger = Orchard.Logging.NullLogger;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Packaging.Controllers {
     [OrchardFeature("Gallery")]

@@ -1,5 +1,7 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Orchard.Media.Helpers;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Media.Extensions {
     [TestFixture]

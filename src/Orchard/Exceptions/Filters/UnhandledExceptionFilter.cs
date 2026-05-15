@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Web.Http.Description;
-using System.Web.Mvc;
 using Orchard.Logging;
 using Orchard.Mvc;
 using Orchard.Mvc.Filters;
 using IFilterProvider = Orchard.Mvc.Filters.IFilterProvider;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Exceptions.Filters {
     public class UnhandledExceptionFilter : FilterProvider, IActionFilter, IResultFilter {

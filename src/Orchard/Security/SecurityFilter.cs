@@ -1,8 +1,9 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+using System.Linq;
 using Orchard.Logging;
 using Orchard.Mvc.Filters;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Security {
     public class SecurityFilter : FilterProvider, IExceptionFilter, IAuthorizationFilter {
@@ -24,7 +25,7 @@ namespace Orchard.Security {
             }
 
             if (!AdminFilter.IsApplied(filterContext.RequestContext) && !accessFrontEnd && !_authorizer.Authorize(StandardPermissions.AccessFrontEnd)) {
-                filterContext.Result = new HttpUnauthorizedResult();
+            filterContext.Result = new UnauthorizedResult();
             }
         }
 
@@ -39,7 +40,7 @@ namespace Orchard.Security {
                 //a logger exception can't be allowed to interrupt this process
             }
 
-            filterContext.Result = new HttpUnauthorizedResult();
+            filterContext.Result = new UnauthorizedResult();
             filterContext.ExceptionHandled = true;
         }
     }

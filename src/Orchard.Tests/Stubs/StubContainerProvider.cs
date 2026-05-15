@@ -1,7 +1,12 @@
-using Autofac;
-using Autofac.Integration.Web;
+﻿using Autofac;
 
 namespace Orchard.Tests.Stubs {
+    public interface IContainerProvider {
+        void EndRequestLifetime();
+        ILifetimeScope ApplicationContainer { get; }
+        ILifetimeScope RequestLifetime { get; }
+    }
+
     public class StubContainerProvider : IContainerProvider {
         public StubContainerProvider(IContainer applicationContainer, ILifetimeScope requestContainer) {
             ApplicationContainer = applicationContainer;

@@ -37,10 +37,10 @@ namespace Orchard.Redis.Caching {
 
         public object Get<T>(string key) {
             var json = Database.StringGet(GetLocalizedKey(key));
-            if(String.IsNullOrEmpty(json)) {
+            if (json.IsNullOrEmpty) {
                 return null;
             }
-            return JsonConvert.DeserializeObject<T>(json);
+            return JsonConvert.DeserializeObject<T>((string)json);
         }
 
         public void Put<T>(string key, T value) {

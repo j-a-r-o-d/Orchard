@@ -1,6 +1,7 @@
-﻿using System.IO;
-using System.Web.Mvc;
+using System.IO;
 using System.Web.WebPages;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Templates.Compilation.Razor {
     public interface IRazorTemplateBase {

@@ -1,4 +1,4 @@
-﻿@using Orchard.ContentManagement
+@using Orchard.ContentManagement
 @foreach (var contentItemShape in Model.ContentItems) {
     var contentItem = (ContentItem)contentItemShape.ContentItem;
     var displayTextHtmlString = Html.ItemDisplayText(contentItem);

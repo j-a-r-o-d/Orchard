@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using FluentNHibernate;
@@ -7,7 +7,6 @@ using FluentNHibernate.Automapping.Alterations;
 using FluentNHibernate.Cfg;
 using FluentNHibernate.Cfg.Db;
 using FluentNHibernate.Conventions.Helpers;
-using FluentNHibernate.Diagnostics;
 using NHibernate;
 using NHibernate.Cfg;
 using NHibernate.Engine;
@@ -51,8 +50,6 @@ namespace Orchard.Data.Providers {
                                     .SetProperty(NHibernate.Cfg.Environment.FormatSql, Boolean.FalseString)
                                     .SetProperty(NHibernate.Cfg.Environment.GenerateStatistics, Boolean.FalseString)
                                     .SetProperty(NHibernate.Cfg.Environment.Hbm2ddlKeyWords, Hbm2DDLKeyWords.None.ToString())
-                                    .SetProperty(NHibernate.Cfg.Environment.PropertyBytecodeProvider, "lcg")
-                                    .SetProperty(NHibernate.Cfg.Environment.PropertyUseReflectionOptimizer, Boolean.TrueString)
                                     .SetProperty(NHibernate.Cfg.Environment.QueryStartupChecking, Boolean.FalseString)
                                     .SetProperty(NHibernate.Cfg.Environment.ShowSql, Boolean.FalseString)
                                     .SetProperty(NHibernate.Cfg.Environment.UseProxyValidator, Boolean.FalseString)
@@ -61,9 +58,9 @@ namespace Orchard.Data.Providers {
                                     .SetProperty(NHibernate.Cfg.Environment.BatchSize, "256")
                                     ;
 
-                               cfg.EventListeners.LoadEventListeners = new ILoadEventListener[] { new OrchardLoadEventListener() };
-                               cfg.EventListeners.PostLoadEventListeners = new IPostLoadEventListener[0];
-                               cfg.EventListeners.PreLoadEventListeners = new IPreLoadEventListener[0];
+                               cfg.SetListeners(NHibernate.Event.ListenerType.Load, new ILoadEventListener[] { new OrchardLoadEventListener() });
+                               cfg.SetListeners(NHibernate.Event.ListenerType.PostLoad, new IPostLoadEventListener[0]);
+                               cfg.SetListeners(NHibernate.Event.ListenerType.PreLoad, new IPreLoadEventListener[0]);
 
                                // don't enable PrepareSql by default as it breaks on SqlCe
                                // this can be done per driver by overriding AlterConfiguration
@@ -113,7 +110,7 @@ namespace Orchard.Data.Providers {
 
             public IEnumerable<Type> GetTypes() { return _recordDescriptors.Select(descriptor => descriptor.Type); }
 
-            public void LogSource(IDiagnosticLogger logger) {
+            public void LogSource(Action<string> logger) {
                 throw new NotImplementedException();
             }
 

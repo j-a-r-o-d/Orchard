@@ -1,8 +1,10 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using NUnit.Framework;
 using Orchard.Scripting.Ast;
 using Orchard.Scripting.Compiler;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Scripting {
     [TestFixture]

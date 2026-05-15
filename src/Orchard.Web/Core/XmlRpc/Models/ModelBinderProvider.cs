@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
+using System.Collections.Generic;
 using System.Xml;
 using System.Xml.Linq;
 using Orchard.Core.XmlRpc.Services;
 using Orchard.Mvc.ModelBinders;
 using IModelBinderProvider = Orchard.Mvc.ModelBinders.IModelBinderProvider;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.XmlRpc.Models {
     public class ModelBinderProvider : IModelBinderProvider, IModelBinder {

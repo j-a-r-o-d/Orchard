@@ -1,23 +1,23 @@
 ﻿using System;
 using System.Configuration;
-using System.Linq;
-using System.Web;
-using Glimpse.Core.Extensibility;
+using Orchard.Environment.Extensions;
 
+// Glimpse.Core.Extensibility.IRuntimePolicy / RuntimePolicy has no .NET 8.0 equivalent.
+// WhitelistedIpAddressesSecurityPolicy is a no-op stub for compilation compatibility.
 namespace Orchard.Glimpse.GlimpseExtensions {
-    public class WhitelistedIpAddressesSecurityPolicy : IRuntimePolicy {
-        public RuntimePolicy Execute(IRuntimePolicyContext policyContext) {
-            var request = HttpContext.Current.Request;
+    public class WhitelistedIpAddressesSecurityPolicy {
+        // Previously implemented Glimpse IRuntimePolicy to restrict access by IP.
+        // Glimpse 1.x has no .NET 8.0 equivalent. For IP-based access restriction
+        // implement ASP.NET Core middleware or use IpSafeList middleware.
+        public bool IsAllowed(string remoteIpAddress) {
             var whitelistedIpAddressesValue = ConfigurationManager.AppSettings["Orchard.Glimpse:WhitelistedIpAddresses"] ?? string.Empty;
-            var whitelistedIpAddresses = whitelistedIpAddressesValue.Split(new[] {";"}, StringSplitOptions.RemoveEmptyEntries);
+            var whitelistedIpAddresses = whitelistedIpAddressesValue.Split(new[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
 
-            if (request.IsLocal || !whitelistedIpAddresses.Any()) {
-                return RuntimePolicy.On;
+            if (!whitelistedIpAddresses.Length.Equals(0)) {
+                return Array.Exists(whitelistedIpAddresses, ip => ip == remoteIpAddress);
             }
 
-            return whitelistedIpAddresses.Contains(request.UserHostAddress) ? RuntimePolicy.On : RuntimePolicy.Off;
+            return true;
         }
-
-        public RuntimeEvent ExecuteOn => RuntimeEvent.EndRequest | RuntimeEvent.ExecuteResource;
     }
 }

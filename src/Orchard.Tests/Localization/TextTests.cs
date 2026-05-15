@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Web;
 using Autofac;
 using Moq;
@@ -6,6 +6,8 @@ using NUnit.Framework;
 using Orchard.Localization;
 using Orchard.Localization.Services;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Localization {
     [TestFixture]

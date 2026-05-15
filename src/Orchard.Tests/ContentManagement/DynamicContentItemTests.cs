@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using NUnit.Framework;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.MetaData.Models;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement {
     [TestFixture]

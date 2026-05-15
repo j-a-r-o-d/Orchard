@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Blogs.Extensions;
 using Orchard.Blogs.Models;
 using Orchard.Blogs.Routing;
@@ -12,6 +11,8 @@ using Orchard.Mvc;
 using Orchard.Settings;
 using Orchard.Themes;
 using Orchard.UI.Navigation;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Blogs.Controllers {
     [Themed]

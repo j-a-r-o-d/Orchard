@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Security;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.ImageEditor.Models;
 using Orchard.MediaLibrary;
@@ -12,6 +11,8 @@ using Orchard.MediaLibrary.Services;
 using Orchard.Mvc;
 using Orchard.Themes;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.ImageEditor.Controllers {
     [Admin]

@@ -1,9 +1,12 @@
-﻿using System;
-using System.Web;
+using System;
 using Autofac;
 using NUnit.Framework;
 using Orchard.Tests.Stubs;
 using Orchard.Time;
+using NUnit.Framework.Legacy;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Tests.Time {
     [TestFixture]
@@ -56,7 +59,7 @@ namespace Orchard.Tests.Time {
         public TimeZoneInfo TimeZone { get; set; }
         public int Priority { get; set; }
 
-        public TimeZoneSelectorResult GetTimeZone(HttpContextBase context) {
+        public TimeZoneSelectorResult GetTimeZone(HttpContext context) {
             return new TimeZoneSelectorResult {
                 Priority = Priority, 
                 TimeZone= TimeZone

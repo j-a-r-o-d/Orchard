@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
-using System.Web.Routing;
+using System.Collections.Generic;
 using Orchard.Environment.Extensions.Models;
 using Orchard.Events;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Modules.Events {
     public interface IExtensionDisplayEventHandler : IEventHandler {

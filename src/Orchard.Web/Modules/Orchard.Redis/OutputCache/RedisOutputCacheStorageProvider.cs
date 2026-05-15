@@ -100,7 +100,7 @@ namespace Orchard.Redis.OutputCache {
                 return null;
             }
 
-            using (var compressedStream = new MemoryStream(value)) {
+            using (var compressedStream = new MemoryStream((byte[])value)) {
                 if (compressedStream.Length == 0) {
                     return null;
                 }

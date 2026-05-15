@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
@@ -21,6 +21,8 @@ using Orchard.Core.Title.Handlers;
 using Orchard.Core.Title.Models;
 using Orchard.Tests.ContentManagement.Handlers;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement {
     [TestFixture]

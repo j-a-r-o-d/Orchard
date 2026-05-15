@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.OutputCache.Services;
 using Orchard.OutputCache.ViewModels;
 using Orchard;
@@ -10,6 +9,8 @@ using Orchard.Security;
 using Orchard.Settings;
 using Orchard.UI.Admin;
 using Orchard.UI.Navigation;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.OutputCache.Controllers {
     [Admin]

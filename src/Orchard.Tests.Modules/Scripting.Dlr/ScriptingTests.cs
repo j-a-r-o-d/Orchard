@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -6,6 +6,8 @@ using Autofac;
 using NUnit.Framework;
 using Orchard.Scripting.Dlr.Services;
 using Path = Bleroy.FluentPath.Path;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Scripting.Dlr {
     [TestFixture]

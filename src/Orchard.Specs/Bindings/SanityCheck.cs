@@ -1,5 +1,7 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using TechTalk.SpecFlow;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Specs.Bindings {
     [Binding]

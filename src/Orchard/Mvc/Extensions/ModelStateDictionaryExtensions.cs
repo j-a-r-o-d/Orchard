@@ -1,5 +1,6 @@
-﻿using System.Web.Mvc;
 using Orchard.Localization;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.Extensions {
     public static class ModelStateDictionaryExtensions {

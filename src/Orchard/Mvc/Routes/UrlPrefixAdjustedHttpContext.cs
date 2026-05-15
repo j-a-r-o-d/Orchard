@@ -1,12 +1,13 @@
-using System.Web;
 using System.Web.SessionState;
 using Orchard.Mvc.Wrappers;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Mvc.Routes {
     public class UrlPrefixAdjustedHttpContext : HttpContextBaseWrapper {
         private readonly UrlPrefix _prefix;
 
-        public UrlPrefixAdjustedHttpContext(HttpContextBase httpContextBase, UrlPrefix prefix)
+        public UrlPrefixAdjustedHttpContext(HttpContext httpContextBase, UrlPrefix prefix)
             : base(httpContextBase) {
             _prefix = prefix;
         }

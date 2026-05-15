@@ -1,8 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.ContentManagement;
 using Orchard.Environment.Configuration;
 using Orchard.Logging;
@@ -12,6 +10,10 @@ using Orchard.UI;
 using Orchard.UI.Navigation;
 using Orchard.Utility;
 using Orchard.Exceptions;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Core.Navigation.Services {
     public class NavigationManager : INavigationManager {

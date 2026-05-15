@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -11,8 +11,9 @@ using Orchard.ContentManagement.MetaData.Models;
 using Orchard.Tokens;
 using Orchard.Localization.Services;
 using Orchard.Mvc;
-using System.Web;
 using Orchard.ContentManagement.Aspects;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Autoroute.Services {
     public class AutorouteService : Component, IAutorouteService {
@@ -65,7 +66,7 @@ namespace Orchard.Autoroute.Services {
             if (settings.UseCulturePattern) {
                 // TODO: Refactor the below so that we don't need to know about Request.Form["Localization.SelectedCulture"].
                 // If we are creating from a form post we use the form value for culture.
-                var context = _httpContextAccessor.Current();
+                HttpContext context = _httpContextAccessor.Current();
                 var selectedCulture = context.Request.Form["Localization.SelectedCulture"];
                 if (!String.IsNullOrEmpty(selectedCulture)) {
                     itemCulture = selectedCulture;

@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
-using System.Web;
 using System.Xml.Linq;
 using Orchard.ContentManagement;
 using Orchard.Core.Settings.Models;
@@ -24,6 +23,8 @@ using Orchard.Recipes.Services;
 using Orchard.Security;
 using Orchard.Settings;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Setup.Services {
     [OrchardFeature("Orchard.Setup.Services")]
@@ -229,7 +230,8 @@ namespace Orchard.Setup.Services {
             });
 
             // Null check: temporary fix for running setup in command line.
-            if (HttpContext.Current != null) {
+            if (/* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current != null) {
                 authenticationService.SignIn(user, true);
             }
 

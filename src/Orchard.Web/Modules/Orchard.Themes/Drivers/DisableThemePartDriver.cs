@@ -1,13 +1,14 @@
-using System.Web;
 using Orchard.ContentManagement.Drivers;
 using Orchard.Themes.Models;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Themes.Drivers {
     public class DisableThemePartDriver : ContentPartDriver<DisableThemePart> {
-        private readonly HttpContextBase _httpContext;
+        private readonly HttpContext _httpContext;
 
-        public DisableThemePartDriver(HttpContextBase httpContext) {
+        public DisableThemePartDriver(HttpContext httpContext) {
             _httpContext = httpContext;
         }
 

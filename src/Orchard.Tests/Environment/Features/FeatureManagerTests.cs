@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,6 +19,8 @@ using Orchard.Events;
 using Orchard.Locking;
 using Orchard.Tests.Environment.Extensions;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.Features {
     [TestFixture]

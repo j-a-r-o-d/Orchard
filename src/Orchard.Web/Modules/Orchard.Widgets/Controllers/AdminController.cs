@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Web.Mvc;
 using System.Linq;
 using Orchard.ContentManagement;
 using Orchard.DisplayManagement;
@@ -19,6 +18,8 @@ using Orchard.Widgets.Services;
 using Orchard.ContentManagement.Aspects;
 using Orchard.Core.Contents.Settings;
 using Orchard.Localization.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Widgets.Controllers {
 

@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using System.Xml.Linq;
 using Orchard.ContentManagement;
 using Orchard.Core.Feeds;
@@ -10,6 +9,8 @@ using Orchard.Mvc.Extensions;
 using Orchard.Projections.Models;
 using Orchard.Projections.Services;
 using Orchard.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Projections.StandardQueries
 {

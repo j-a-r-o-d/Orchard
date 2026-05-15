@@ -1,12 +1,15 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Routing;
 using Castle.Core.Internal;
 using Moq;
 using NUnit.Framework;
 using Orchard.DisplayManagement;
 using Orchard.Localization;
 using Orchard.UI.Navigation;
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.UI.Navigation {
     [TestFixture]

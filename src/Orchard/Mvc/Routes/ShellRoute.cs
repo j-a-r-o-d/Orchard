@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using System.Web.SessionState;
 using Orchard.Environment;
 using Orchard.Environment.Configuration;
 using Orchard.Mvc.Extensions;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.AspNetCore.Http;
 
 namespace Orchard.Mvc.Routes {
 
@@ -19,7 +19,8 @@ namespace Orchard.Mvc.Routes {
         private readonly Func<IDictionary<string, object>, Task> _pipeline;
         private readonly UrlPrefix _urlPrefix;
 
-        public ShellRoute(RouteBase route, ShellSettings shellSettings, IWorkContextAccessor workContextAccessor, IRunningShellTable runningShellTable, Func<IDictionary<string, object>, Task> pipeline) {
+        public ShellRoute(RouteBase route, ShellSettings shellSettings, IWorkContextAccessor workContextAccessor, IRunningShellTable runningShellTable, Func<IDictionary<string, object>, Task> pipeline, IInlineConstraintResolver constraintResolver)
+            : base(null, null, constraintResolver, null, null, null) {
             _route = route;
             _shellSettings = shellSettings;
             _runningShellTable = runningShellTable;
@@ -37,7 +38,7 @@ namespace Orchard.Mvc.Routes {
         public string Area { get; private set; }
         public bool IsHttpRoute { get; set; }
 
-        public override RouteData GetRouteData(HttpContextBase httpContext) {
+        public override RouteData GetRouteData(HttpContext httpContext) {
             // locate appropriate shell settings for request
             var settings = _runningShellTable.Match(httpContext);
 
@@ -45,7 +46,7 @@ namespace Orchard.Mvc.Routes {
             if (settings == null || settings.Name != _shellSettings.Name)
                 return null;
 
-            var effectiveHttpContext = httpContext;
+            HttpContext effectiveHttpContext = httpContext;
             if (_urlPrefix != null)
                 effectiveHttpContext = new UrlPrefixAdjustedHttpContext(httpContext, _urlPrefix);
 
@@ -113,7 +114,7 @@ namespace Orchard.Mvc.Routes {
                 _pipeline = pipeline;
             }
 
-            public IHttpHandler GetHttpHandler(RequestContext requestContext) {
+        public IHttpHandler GetHttpHandler(Microsoft.AspNetCore.Http.HttpContext httpContext) {
                 var httpHandler = _routeHandler.GetHttpHandler(requestContext);
 
                 requestContext.HttpContext.SetSessionStateBehavior(_sessionStateBehavior);
@@ -126,7 +127,8 @@ namespace Orchard.Mvc.Routes {
             }
         }
 
-        class HttpHandler : IHttpHandler, IRequiresSessionState, IHasRequestContext {
+        class HttpHandler {
+            private RequestDelegate _next = null;
             private readonly IWorkContextAccessor _workContextAccessor;
             private readonly IHttpHandler _httpHandler;
 
@@ -135,12 +137,14 @@ namespace Orchard.Mvc.Routes {
                 _httpHandler = httpHandler;
             }
 
+            public HttpHandler(RequestDelegate next) { _next = next; }
+
             public bool IsReusable {
                 get { return false; }
             }
 
-            public void ProcessRequest(HttpContext context) {
-                using (_workContextAccessor.CreateWorkContextScope(new HttpContextWrapper(context))) {
+            public async Task Invoke(HttpContext context) {
+using (_workContextAccessor.CreateWorkContextScope(new HttpContextWrapper(context))) {
                     _httpHandler.ProcessRequest(context);
                 }
             }
@@ -153,7 +157,8 @@ namespace Orchard.Mvc.Routes {
             }
         }
 
-        class HttpAsyncHandler : HttpTaskAsyncHandler, IRequiresSessionState, IHasRequestContext {
+        class HttpAsyncHandler {
+            private RequestDelegate _next = null;
             private readonly IWorkContextAccessor _workContextAccessor;
             private readonly IHttpAsyncHandler _httpAsyncHandler;
             private readonly Func<IDictionary<string, object>, Task> _pipeline;
@@ -164,12 +169,14 @@ namespace Orchard.Mvc.Routes {
                 _pipeline = env;
             }
 
-            public override void ProcessRequest(HttpContext context) {
+            public HttpAsyncHandler(RequestDelegate next) { _next = next; }
+
+            public async Task Invoke(HttpContext context) {
                 throw new NotImplementedException();
             }
 
-            public override async Task ProcessRequestAsync(HttpContext context) {
-                using (_workContextAccessor.CreateWorkContextScope(new HttpContextWrapper(context))) {
+            public async Task ProcessRequestAsync(HttpContext context) {
+using (_workContextAccessor.CreateWorkContextScope(new HttpContextWrapper(context))) {
 
                     var environment = context.Items["owin.Environment"] as IDictionary<string, object>;
 

@@ -1,6 +1,7 @@
 using System;
-using System.Web.Mvc;
 using Orchard.Core.Feeds.Models;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Feeds {
     public interface IFeedBuilder {

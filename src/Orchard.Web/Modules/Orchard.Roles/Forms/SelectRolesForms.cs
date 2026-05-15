@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.DisplayManagement;
 using Orchard.Forms.Services;
 using Orchard.Localization;
 using Orchard.Roles.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Roles.Forms {
     public class SelectRolesForms : IFormProvider {

@@ -25,6 +25,8 @@ using Orchard.DisplayManagement;
 using System.Collections.Generic;
 using Orchard.Tests.Stubs;
 using Orchard.UI.PageClass;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement {
     [TestFixture]
@@ -40,7 +42,7 @@ namespace Orchard.Tests.ContentManagement {
         private ISession _session;
         private Mock<IContentDefinitionManager> _contentDefinitionManager;
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void InitFixture() {
             var databaseFileName = System.IO.Path.GetTempFileName();
             _sessionFactory = DataUtility.CreateSessionFactory(

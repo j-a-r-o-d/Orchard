@@ -1,4 +1,4 @@
-﻿using Orchard.Caching;
+using Orchard.Caching;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.MetaData;
 using Orchard.DisplayManagement.Implementation;
@@ -7,11 +7,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
 using Orchard.DisplayManagement;
 using Orchard.DisplayManagement.Descriptors;
-using System.Web.Routing;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Templates.Services {
     public class TemplateShapeBindingResolver : IShapeBindingResolver {

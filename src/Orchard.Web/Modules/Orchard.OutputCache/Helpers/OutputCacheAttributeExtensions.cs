@@ -1,6 +1,7 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+using System.Linq;
 using System.Web.UI;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.OutputCache.Helpers {
     public static class OutputCacheAttributeExtensions {

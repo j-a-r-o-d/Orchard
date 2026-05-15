@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Autofac;
 using log4net.Appender;
@@ -10,6 +10,8 @@ using Orchard.Tests.Environment;
 using ILogger = Orchard.Logging.ILogger;
 using ILoggerFactory = Orchard.Logging.ILoggerFactory;
 using NullLogger = Orchard.Logging.NullLogger;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Logging {
     [TestFixture]

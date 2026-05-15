@@ -1,8 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.MetaData;
 using Orchard.ContentManagement.MetaData.Models;
@@ -17,6 +15,10 @@ using Orchard.Mvc;
 using Orchard.Settings;
 using Orchard.Themes;
 using Orchard.UI.Navigation;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.ContentPicker.Controllers {
     public class AdminController : Controller {

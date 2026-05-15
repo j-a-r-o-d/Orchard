@@ -1,6 +1,7 @@
 ﻿using Lucene.Models;
 using Lucene.Net.Analysis;
 using Lucene.Net.Analysis.Standard;
+using Lucene.Net.Util;
 using Orchard;
 using Orchard.ContentManagement;
 using System.Collections.Generic;

@@ -1,11 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Remoting.Messaging;
 using System.Threading.Tasks;
 using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Autofac;
 using Moq;
 using NUnit.Framework;
@@ -17,6 +14,12 @@ using Orchard.Mvc;
 using Orchard.Mvc.Routes;
 using Orchard.Tests.Stubs;
 using Orchard.Tests.Utility;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Mvc.Routes {
     [TestFixture]

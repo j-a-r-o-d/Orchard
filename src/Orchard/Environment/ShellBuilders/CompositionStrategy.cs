@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Http.Controllers;
-using System.Web.Mvc;
+
 using Autofac.Core;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Records;
@@ -14,6 +13,8 @@ using Orchard.Environment.Extensions.Models;
 using Orchard.Environment.ShellBuilders.Models;
 using Orchard.Localization;
 using Orchard.Logging;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Environment.ShellBuilders {
     public class CompositionStrategy : ICompositionStrategy {
@@ -179,7 +180,7 @@ namespace Orchard.Environment.ShellBuilders {
         }
 
         private static bool IsHttpController(Type type) {
-            return typeof(IHttpController).IsAssignableFrom(type);
+            return typeof(Microsoft.AspNetCore.Mvc.ControllerBase).IsAssignableFrom(type);
         }
 
         private static ControllerBlueprint BuildController(Type type, Feature feature) {

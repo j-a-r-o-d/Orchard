@@ -35,7 +35,7 @@ namespace Orchard.Events {
             var rb = RegistrationBuilder
                 .ForDelegate((ctx, parameters) => {
                     var interceptors = new IInterceptor[] { new EventsInterceptor(ctx.Resolve<IEventBus>()) };
-                    var args = new object[] { interceptors, null };
+                    var args = new object[] { interceptors };
                     return Activator.CreateInstance(interfaceProxyType, args);
                 })
                 .As(service);

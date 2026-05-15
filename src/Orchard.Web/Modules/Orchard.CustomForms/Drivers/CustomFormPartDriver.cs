@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+using System.Linq;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Aspects;
 using Orchard.ContentManagement.Drivers;
@@ -12,6 +11,8 @@ using Orchard.Core.Contents.Settings;
 using Orchard.Security;
 using Orchard.Localization;
 using Orchard.CustomForms.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.CustomForms.Drivers {
     public class CustomFormPartDriver : ContentPartDriver<CustomFormPart> {

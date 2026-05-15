@@ -1,9 +1,10 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
+using System.Collections.Generic;
 using Orchard.ContentManagement;
 using Orchard.Logging;
 using Orchard.Workflows.Activities;
 using Orchard.Workflows.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Workflows.Controllers {
     public class SignalController : Controller {

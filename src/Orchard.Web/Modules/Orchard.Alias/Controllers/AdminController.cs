@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Alias.Implementation.Holder;
 using Orchard.Alias.ViewModels;
 using Orchard.Environment.Extensions;
@@ -12,6 +11,8 @@ using Orchard.Mvc.Extensions;
 using Orchard.Security;
 using Orchard.UI.Navigation;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Alias.Controllers {
     [OrchardFeature("Orchard.Alias.UI")]

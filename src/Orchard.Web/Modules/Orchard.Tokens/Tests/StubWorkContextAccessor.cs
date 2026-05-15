@@ -1,11 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web;
 using Autofac;
 using Orchard.ContentManagement;
 using Orchard.Security;
 using Orchard.Settings;
 using System.Globalization;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Tokens.Tests {
     public class StubWorkContextAccessor : IWorkContextAccessor {
@@ -157,11 +158,11 @@ namespace Orchard.Tokens.Tests {
             }
         }
 
-        public WorkContext GetContext(HttpContextBase httpContext) {
+        public WorkContext GetContext(HttpContext httpContext) {
             return _workContext;
         }
 
-        public IWorkContextScope CreateWorkContextScope(HttpContextBase httpContext) {
+        public IWorkContextScope CreateWorkContextScope(HttpContext httpContext) {
             throw new NotSupportedException();
         }
 

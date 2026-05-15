@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Mvc.ViewEngines {
     public class LayoutViewContext {
@@ -15,7 +17,7 @@ namespace Orchard.Mvc.ViewEngines {
             return From(context.HttpContext);
         }
 
-        public static LayoutViewContext From(HttpContextBase context) {
+        public static LayoutViewContext From(HttpContext context) {
             if (!context.Items.Contains(_key)) {
                 context.Items.Add(_key, new LayoutViewContext());
             }

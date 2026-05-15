@@ -9,6 +9,8 @@ using Orchard.Services;
 using Orchard.Localization;
 using Orchard.Comments.Services;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Comments.Drivers {
     public class CommentPartDriver : ContentPartDriver<CommentPart> {
@@ -63,7 +65,7 @@ namespace Orchard.Comments.Drivers {
 
 
             // applying moderate/approve actions
-            var httpContext = workContext.HttpContext;
+            HttpContext httpContext = workContext.HttpContext;
             var name = httpContext.Request.Form["submit.Save"];
             if (!string.IsNullOrEmpty(name) && String.Equals(name, "moderate", StringComparison.OrdinalIgnoreCase)) {
                 if (_orchardServices.Authorizer.Authorize(Permissions.ManageComments, T("Couldn't moderate comment"))) {

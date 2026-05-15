@@ -1,7 +1,9 @@
-﻿using System.Linq;
+using System.Linq;
 using Autofac;
 using NUnit.Framework;
 using Orchard.Recipes.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Recipes.RecipeHandlers {
     [TestFixture]

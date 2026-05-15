@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement.MetaData;
 using Orchard.DisplayManagement;
 using Orchard.Forms.Services;
 using Orchard.Localization;
 using Orchard.Projections.Descriptors.Filter;
 using IFilterProvider = Orchard.Projections.Services.IFilterProvider;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Projections.Providers.Filters {
     public class ContentTypesFilter : IFilterProvider {

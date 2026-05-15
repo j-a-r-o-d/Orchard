@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Aspects;
 using Orchard.ContentManagement.MetaData.Models;
@@ -11,6 +10,8 @@ using Orchard.Core.Common.Models;
 using Orchard.Localization;
 using Orchard.ContentManagement.FieldStorage;
 using Orchard.Mvc.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Tokens.Providers {
     public class ContentTokens : ITokenProvider {

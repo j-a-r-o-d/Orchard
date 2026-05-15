@@ -1,5 +1,7 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Orchard.Mvc.Routes;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Mvc.Routes {
     [TestFixture]

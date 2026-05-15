@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -8,8 +8,6 @@ using System.Web;
 using System.Web.Helpers;
 using System.Web.WebPages;
 using Microsoft.IdentityModel.Clients.ActiveDirectory;
-using Microsoft.Owin.Security.DataProtection;
-using Microsoft.Owin.Security.OpenIdConnect;
 using Orchard.ContentManagement;
 using Orchard.Environment.Extensions;
 using Orchard.Logging;
@@ -19,6 +17,10 @@ using Orchard.OpenId.Services.AzureActiveDirectory;
 using Orchard.Owin;
 using Owin;
 using LogLevel = Orchard.Logging.LogLevel;
+using Microsoft.AspNetCore.DataProtection;
+
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+
 
 namespace Orchard.OpenId.OwinMiddlewares {
     [OrchardFeature("Orchard.OpenId.AzureActiveDirectory")]

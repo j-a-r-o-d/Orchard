@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.IO;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.Core.Shapes;
 using Orchard.DisplayManagement;
@@ -9,6 +8,8 @@ using Orchard.DisplayManagement.Shapes;
 using Orchard.Environment;
 using Orchard.Layouts.Framework.Elements;
 using Orchard.Tokens;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Layouts.Shapes {
     public class ElementShapes : IShapeTableProvider {

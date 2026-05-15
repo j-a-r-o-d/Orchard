@@ -1,11 +1,8 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Mvc.Html;
-using System.Web.Routing;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Orchard.Caching;
 using Orchard.DisplayManagement.Implementation;
 using Orchard.Environment;
@@ -16,6 +13,18 @@ using Orchard.FileSystems.VirtualPath;
 using Orchard.Logging;
 using Orchard.Mvc.ViewEngines.ThemeAwareness;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
+
+using Microsoft.AspNetCore.Html;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewEngines;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
 namespace Orchard.DisplayManagement.Descriptors.ShapeTemplateStrategy {
     public class ShapeTemplateBindingStrategy : IShapeTableProvider {
@@ -38,7 +47,7 @@ namespace Orchard.DisplayManagement.Descriptors.ShapeTemplateStrategy {
             IVirtualPathMonitor virtualPathMonitor,
             IVirtualPathProvider virtualPathProvider,
             IEnumerable<IShapeTemplateViewEngine> shapeTemplateViewEngines,
-            IParallelCacheContext parallelCacheContext, 
+            IParallelCacheContext parallelCacheContext,
             Work<ILayoutAwareViewEngine> viewEngine,
             IWorkContextAccessor workContextAccessor) {
 
@@ -120,8 +129,8 @@ namespace Orchard.DisplayManagement.Descriptors.ShapeTemplateStrategy {
                 // templates are always associated with the namesake feature of module or theme
                 var hit = iter;
                 var featureDescriptors = iter.extensionDescriptor.Features.Where(fd => fd.Id == hit.extensionDescriptor.Id);
-                foreach (var featureDescriptor in featureDescriptors) {                    
-                    Logger.Debug("Binding {0} as shape [{1}] for feature {2}", 
+                foreach (var featureDescriptor in featureDescriptors) {
+                    Logger.Debug("Binding {0} as shape [{1}] for feature {2}",
                         hit.shapeContext.harvestShapeInfo.TemplateVirtualPath,
                         iter.shapeContext.harvestShapeHit.ShapeType,
                         featureDescriptor.Id);
@@ -179,7 +188,7 @@ namespace Orchard.DisplayManagement.Descriptors.ShapeTemplateStrategy {
 
         private ControllerContext CreateControllerContext() {
             var controller = new StubController();
-            var httpContext = _workContextAccessor.GetContext().Resolve<HttpContextBase>();
+            HttpContext httpContext = _workContextAccessor.GetContext().Resolve<HttpContext>();
             var requestContext = _workContextAccessor.GetContext().Resolve<RequestContext>();
             var routeData = requestContext.RouteData;
 

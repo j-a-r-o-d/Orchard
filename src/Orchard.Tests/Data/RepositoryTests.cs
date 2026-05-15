@@ -8,13 +8,15 @@ using NUnit.Framework;
 using Orchard.Data;
 using Orchard.Tests.ContentManagement;
 using Orchard.Tests.Records;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Data {
     [TestFixture]
     public class RepositoryTests {
         #region Setup/Teardown
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void InitFixture() {
         }
 
@@ -31,7 +33,7 @@ namespace Orchard.Tests.Data {
             _session.Close();
         }
 
-        [TestFixtureTearDown]
+        [OneTimeTearDown]
         public void TermFixture() {
             File.Delete(_databaseFilePath);
         }
@@ -65,10 +67,9 @@ namespace Orchard.Tests.Data {
         }
 
         [Test]
-        [ExpectedException(typeof(InvalidOperationException))]
         public void GetThatReturnsTwoOrMoreShouldThrowException() {
             CreateThreeFoos();
-            _fooRepos.Get(f => f.Name == "one" || f.Name == "three");
+            Assert.Throws<InvalidOperationException>(() => _fooRepos.Get(f => f.Name == "one" || f.Name == "three"));
         }
 
         [Test]

@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using System.Web.Mvc;
 using System.Xml.Linq;
 using Orchard.Comments.Models;
 using Orchard.Comments.Settings;
@@ -18,6 +17,8 @@ using Orchard.Messaging.Services;
 using Orchard.Mvc.Extensions;
 using Orchard.Security;
 using Orchard.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Comments.Services {
     public class CommentService : ICommentService {

@@ -1,9 +1,11 @@
-﻿using System.Collections.Generic;
-using System.Web;
-using System.Web.Routing;
+using System.Collections.Generic;
 using Orchard.OutputCache.ViewModels;
 using Orchard;
 using Orchard.OutputCache.Models;
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.OutputCache.Services {
     public interface ICacheService : IDependency {
@@ -23,7 +25,7 @@ namespace Orchard.OutputCache.Services {
         /// <summary>
         /// Returns the key representing a specific route in the DB.
         /// </summary>
-        string GetRouteDescriptorKey(HttpContextBase httpContext, RouteBase route);
+        string GetRouteDescriptorKey(HttpContext httpContext, RouteBase route);
 
         /// <summary>
         /// Saves a set of <see cref="CacheRouteConfig"/> to the database.

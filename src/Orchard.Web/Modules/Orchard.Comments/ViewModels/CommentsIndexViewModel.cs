@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
+using System.Collections.Generic;
 using Orchard.Comments.Models;
 using Orchard.ContentManagement;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Comments.ViewModels {
     public class CommentsIndexViewModel {

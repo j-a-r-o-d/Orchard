@@ -1,5 +1,6 @@
-﻿using System.Web.Mvc;
 using Orchard.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Layouts.Filters {
     public class ControllerAccessorFilter : FilterProvider, IActionFilter {

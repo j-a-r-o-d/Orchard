@@ -1,19 +1,25 @@
-﻿using System;
+using System;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
 using System.IO;
-using System.Web;
 using System.Web.Caching;
 using System.Web.Hosting;
-using System.Web.Instrumentation;
-using System.Web.Mvc;
-using System.Web.Routing;
+
 using Autofac;
 using Orchard.Mvc.Extensions;
 using Orchard.Mvc.Routes;
 using Orchard.Settings;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Mvc {
     public class MvcModule : Module {
@@ -27,7 +33,7 @@ namespace Orchard.Mvc {
             moduleBuilder.Register(UrlHelperFactory).As<UrlHelper>().InstancePerDependency();
         }
 
-        static HttpContextBase HttpContextBaseFactory(IComponentContext context) {
+        static HttpContext HttpContextBaseFactory(IComponentContext context) {
 
             var httpContext = context.Resolve<IHttpContextAccessor>().Current();
             if (httpContext != null)
@@ -52,7 +58,7 @@ namespace Orchard.Mvc {
 
         static RequestContext RequestContextFactory(IComponentContext context) {
 
-            var httpContext = HttpContextBaseFactory(context);
+            HttpContext httpContext = HttpContextBaseFactory(context);
 
             if (!httpContext.IsBackgroundContext()) {
 
@@ -93,8 +99,10 @@ namespace Orchard.Mvc {
 
             public void Dispose() {
                 _httpContext = null;
-                if (HttpContext.Current != null)
-                    HttpContext.Current = null;
+                if (/* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current != null)
+                    /* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current = null;
             }
 
             public override HttpRequestBase Request {
@@ -114,8 +122,10 @@ namespace Orchard.Mvc {
                         _httpContext = httpContext;
                     }
 
-                    if (HttpContext.Current != _httpContext)
-                        HttpContext.Current = _httpContext;
+                    if (/* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current != _httpContext)
+                        /* Added by CTA: TODO: Replace HttpContext.Current with dependency injection pattern using IHttpContextAccessor. */
+HttpContext.Current = _httpContext;
 
                     if (_request == null) {
                         _request = new HttpRequestPlaceholder(this, _baseUrl);
@@ -151,9 +161,7 @@ namespace Orchard.Mvc {
                 get { return _items; }
             }
 
-            public override PageInstrumentationService PageInstrumentation {
-                get { return new PageInstrumentationService(); }
-            }
+
 
             public override Cache Cache {
                 get { return HttpRuntime.Cache; }
@@ -189,16 +197,16 @@ namespace Orchard.Mvc {
         }
 
         /// <summary>
-        /// standin context for background tasks. 
+        /// standin context for background tasks.
         /// </summary>
         public class HttpRequestPlaceholder : HttpRequestBase {
-            private HttpContextBase _httpContext;
+            private HttpContext _httpContext;
             private RequestContext _requestContext;
             private readonly Lazy<string> _baseUrl;
             private readonly NameValueCollection _queryString = new NameValueCollection();
             private Uri _uri;
 
-            public HttpRequestPlaceholder(HttpContextBase httpContext, Lazy<string> baseUrl) {
+            public HttpRequestPlaceholder(HttpContext httpContext, Lazy<string> baseUrl) {
                 _httpContext = httpContext;
                 _baseUrl = baseUrl;
             }
@@ -354,7 +362,7 @@ namespace Orchard.Mvc {
             public override int ScriptTimeout { get; set; }
 
             public override string MapPath(string path) {
-                return HostingEnvironment.MapPath(path);
+                return System.IO.Path.GetFullPath(path);
             }
         }
     }

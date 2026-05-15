@@ -1,4 +1,4 @@
-﻿@model Orchard.Azure.MediaServices.ViewModels.Settings.EncodingSettingsViewModel
+@model Orchard.Azure.MediaServices.ViewModels.Settings.EncodingSettingsViewModel
 @using (Script.Head()) {
     <script type="text/javascript">
         var initWamsEncodingPresets = [ @(Model.WamsEncodingPresets != null && Model.WamsEncodingPresets.Any() ? Html.Raw(String.Join(", ", from s in Model.WamsEncodingPresets select String.Format("{{name: '{0}', customXml: '{1}'}}", s.Name, HttpUtility.JavaScriptStringEncode(s.CustomXml)))) : Html.Raw(""))];

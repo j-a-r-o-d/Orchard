@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Autofac;
@@ -7,6 +7,8 @@ using Orchard.Scripting;
 using Orchard.Scripting.Compiler;
 using Orchard.Scripting.Dlr.Services;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Scripting.Dlr {
     [TestFixture]

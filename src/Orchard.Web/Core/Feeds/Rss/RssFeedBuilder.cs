@@ -1,7 +1,8 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using System.Xml.Linq;
 using Orchard.Core.Feeds.Models;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Feeds.Rss {
     public class RssFeedBuilder : IFeedBuilderProvider, IFeedBuilder {

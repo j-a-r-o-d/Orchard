@@ -1,11 +1,13 @@
-﻿using System.IO;
-using System.Web;
+using System.IO;
 using Orchard.Localization;
 using Orchard.Logging;
 using Orchard.Mvc;
 using Orchard.Mvc.Extensions;
 using Orchard.Services;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Extensions;
+
 
 namespace Orchard.Environment {
     public class DefaultHostEnvironment : HostEnvironment {
@@ -13,9 +15,9 @@ namespace Orchard.Environment {
         private const string RefreshHtmlPath = "~/refresh.html";
         private const string HostRestartPath = "~/bin/HostRestart";
         private readonly IClock _clock;
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly Microsoft.AspNetCore.Http.IHttpContextAccessor _httpContextAccessor;
 
-        public DefaultHostEnvironment(IClock clock, IHttpContextAccessor httpContextAccessor) {
+        public DefaultHostEnvironment(IClock clock, Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor) {
             _clock = clock;
             _httpContextAccessor = httpContextAccessor;
             T = NullLocalizer.Instance;
@@ -41,18 +43,17 @@ namespace Orchard.Environment {
             // If setting up extensions/modules requires an AppDomain restart, it's very unlikely the
             // current request can be processed correctly.  So, we redirect to the same URL, so that the
             // new request will come to the newly started AppDomain.
-            var httpContext = _httpContextAccessor.Current();
-            if (!httpContext.IsBackgroundContext()) {
-                // Don't redirect posts...
-                if (httpContext.Request.RequestType == "GET") {
-                    httpContext.Response.Redirect(HttpContext.Current.Request.RawUrl, true /*endResponse*/);
-                }
-                else {
-                    httpContext.Response.ContentType = "text/html";
-                    httpContext.Response.WriteFile(RefreshHtmlPath);
-                    httpContext.Response.End();
-                }
+        HttpContext httpContext = _httpContextAccessor.HttpContext;
+        if (httpContext != null && !httpContext.IsBackgroundContext()) {
+            // Don't redirect posts...
+            if (httpContext.Request.Method == "GET") {
+                httpContext.Response.Redirect(httpContext.Request.GetEncodedUrl(), false /*endResponse*/);
             }
+            else {
+                httpContext.Response.ContentType = "text/html";
+                httpContext.Response.SendFileAsync(MapPath(RefreshHtmlPath)).GetAwaiter().GetResult();
+            }
+        }
         }
 
         private bool TryWriteWebConfig() {

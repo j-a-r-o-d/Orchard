@@ -1,5 +1,6 @@
-﻿using System.Collections.Specialized;
-using System.Web.Mvc;
+using System.Collections.Specialized;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.DynamicForms.Services {
     public class ReadElementValuesContext {

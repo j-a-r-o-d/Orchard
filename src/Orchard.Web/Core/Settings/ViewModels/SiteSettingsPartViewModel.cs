@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using Orchard.Core.Settings.Models;
 using Orchard.Settings;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Settings.ViewModels {
     public class SiteSettingsPartViewModel  {

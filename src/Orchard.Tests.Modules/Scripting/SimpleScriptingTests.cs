@@ -1,7 +1,9 @@
-﻿using System.Linq;
+using System.Linq;
 using NUnit.Framework;
 using Orchard.Scripting;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Scripting {
     [TestFixture]

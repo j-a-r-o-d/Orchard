@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -42,6 +42,8 @@ using Orchard.Themes.Handlers;
 using Orchard.Themes.Models;
 using Orchard.Themes.Services;
 using Orchard.UI.Notify;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Themes.Services {
 #if REFACTORING

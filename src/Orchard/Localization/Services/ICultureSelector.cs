@@ -1,4 +1,5 @@
-﻿using System.Web;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Services {
     public class CultureSelectorResult {
@@ -7,6 +8,6 @@ namespace Orchard.Localization.Services {
     }
 
     public interface ICultureSelector : IDependency {
-        CultureSelectorResult GetCulture(HttpContextBase context);
+        CultureSelectorResult GetCulture(HttpContext context);
     }
 }

@@ -1,8 +1,9 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using Orchard.Caching;
 using Orchard.DisplayManagement;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Layouts.Controllers {
     [Admin]

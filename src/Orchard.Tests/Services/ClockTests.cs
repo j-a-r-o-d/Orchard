@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using System.Threading;
 using NUnit.Framework;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Services {
 

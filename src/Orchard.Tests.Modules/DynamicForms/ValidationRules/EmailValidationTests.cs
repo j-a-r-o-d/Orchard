@@ -1,7 +1,10 @@
-﻿using System.Web.Mvc;
 using NUnit.Framework;
 using Orchard.DynamicForms.Services.Models;
 using Orchard.DynamicForms.ValidationRules;
+using Microsoft.AspNetCore.Mvc;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.DynamicForms.ValidationRules {
     [TestFixture]

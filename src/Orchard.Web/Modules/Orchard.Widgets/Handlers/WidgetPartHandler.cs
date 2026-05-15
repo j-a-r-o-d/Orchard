@@ -1,9 +1,10 @@
-﻿using System.Web.Routing;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Handlers;
 using Orchard.Core.Title.Models;
 using Orchard.Data;
 using Orchard.Widgets.Models;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Widgets.Handlers {
     public class WidgetPartHandler : ContentHandler {

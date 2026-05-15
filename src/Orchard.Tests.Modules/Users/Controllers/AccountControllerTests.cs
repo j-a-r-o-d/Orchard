@@ -1,9 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Autofac;
 using Moq;
 using NUnit.Framework;
@@ -40,6 +37,14 @@ using Orchard.Users.Events;
 using Orchard.Users.Handlers;
 using Orchard.Users.Models;
 using Orchard.Users.Services;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Tests.Modules.Users.Controllers {
     [TestFixture]
@@ -132,7 +137,7 @@ namespace Orchard.Tests.Modules.Users.Controllers {
 
             _controller = _container.Resolve<AccountController>();
 
-            var mockHttpContext = new Mock<HttpContextBase>();
+            var mockHttpContext = new Mock<HttpContext>();
             mockHttpContext.SetupGet(x => x.Request.Url).Returns(new Uri("http://www.orchardproject.net"));
             mockHttpContext.SetupGet(x => x.Request).Returns(new HttpRequestStub());
 

@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.DisplayManagement;
 using Orchard.Localization;
@@ -10,6 +9,8 @@ using Orchard.Tags.Services;
 using Orchard.Tags.ViewModels;
 using Orchard.Themes;
 using Orchard.UI.Navigation;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Tags.Controllers {
     [ValidateInput(false), Themed]

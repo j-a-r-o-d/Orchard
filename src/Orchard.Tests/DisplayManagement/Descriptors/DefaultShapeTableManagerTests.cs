@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autofac;
@@ -13,6 +13,8 @@ using Orchard.Environment.Extensions;
 using Orchard.Environment.Extensions.Models;
 using Orchard.Tests.Stubs;
 using Orchard.UI.PageClass;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.DisplayManagement.Descriptors {
     [TestFixture]

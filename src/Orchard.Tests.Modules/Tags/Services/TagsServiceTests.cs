@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -19,6 +19,8 @@ using Orchard.Tags.Services;
 using Orchard.Tests.Stubs;
 using Orchard.Tests.Utility;
 using Orchard.UI.Notify;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Tags.Services {
     [TestFixture]

@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using NHibernate;
 using NHibernate.Dialect;
+using NHibernate.Engine;
 using NHibernate.SqlTypes;
 using Orchard.Data.Migration.Schema;
 using Orchard.Environment.Configuration;
@@ -379,7 +380,8 @@ namespace Orchard.Data.Migration.Interpreters {
                         command.CommandText = sqlStatement;
                         var transaction = session.GetCurrentTransaction();
                         if (transaction != null) {
-                            transaction.Enlist(command);
+                            var sessionImpl = (NHibernate.Engine.ISessionImplementor)session;
+                            command.Transaction = sessionImpl.ConnectionManager.CurrentTransaction;
                             command.ExecuteNonQuery();
                         }
                     }

@@ -1,13 +1,14 @@
-﻿using System.Collections.Generic;
-using System.Web;
+using System.Collections.Generic;
 using Orchard.Localization.Records;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Services {
     public interface ICultureManager : IDependency {
         IEnumerable<string> ListCultures();
         void AddCulture(string cultureName);
         void DeleteCulture(string cultureName);
-        string GetCurrentCulture(HttpContextBase requestContext);
+        string GetCurrentCulture(HttpContext requestContext);
         CultureRecord GetCultureById(int id);
         CultureRecord GetCultureByName(string cultureName);
         string GetSiteCulture();

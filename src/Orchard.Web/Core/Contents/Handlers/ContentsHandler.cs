@@ -1,5 +1,6 @@
-﻿using System.Web.Routing;
 using Orchard.ContentManagement.Handlers;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Core.Contents.Handlers {
     public class ContentsHandler : ContentHandlerBase {

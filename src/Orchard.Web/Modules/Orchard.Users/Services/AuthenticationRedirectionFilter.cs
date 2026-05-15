@@ -1,7 +1,9 @@
-﻿using System.Web.Mvc;
 using System.Web.Mvc.Filters;
-using System.Web.Routing;
 using Orchard.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Users.Services {
 

@@ -1,6 +1,7 @@
-using System.Web.Mvc;
 using Orchard.DisplayManagement;
 using Orchard.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.UI.Resources {
     public class ResourceFilter : FilterProvider, IResultFilter {

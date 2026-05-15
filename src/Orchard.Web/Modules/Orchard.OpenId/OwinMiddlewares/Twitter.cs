@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.Twitter;
 using Orchard.ContentManagement;
 using Orchard.Environment.Extensions;

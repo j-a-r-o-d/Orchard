@@ -1,9 +1,10 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+using System.Linq;
 using Orchard.Core.Reports.ViewModels;
 using Orchard.Localization;
 using Orchard.Reports.Services;
 using Orchard.Security;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Reports.Controllers {
     public class AdminController : Controller {

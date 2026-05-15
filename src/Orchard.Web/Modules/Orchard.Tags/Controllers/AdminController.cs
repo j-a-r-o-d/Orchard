@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Localization;
 using Orchard.ContentManagement;
 using Orchard.Mvc;
@@ -11,6 +10,8 @@ using Orchard.Tags.Models;
 using Orchard.Tags.ViewModels;
 using Orchard.Tags.Services;
 using Orchard.UI.Navigation;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Tags.Controllers {
     [ValidateInput(false)]

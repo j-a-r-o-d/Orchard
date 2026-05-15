@@ -1,7 +1,9 @@
-﻿using System.IO;
+using System.IO;
 using Autofac;
 using NUnit.Framework;
 using Orchard.Commands;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Commands {
     [TestFixture]

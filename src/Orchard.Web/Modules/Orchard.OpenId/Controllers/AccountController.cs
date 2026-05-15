@@ -1,11 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Web;
-using System.Web.Mvc;
-using Microsoft.Owin.Security;
-using Microsoft.Owin.Security.Cookies;
-using Microsoft.Owin.Security.OpenIdConnect;
 using Orchard.Environment.Configuration;
 using Orchard.Environment.Extensions;
 using Orchard.Localization;
@@ -15,6 +11,12 @@ using Orchard.OpenId.Services;
 using Orchard.Security;
 using Orchard.Themes;
 using Orchard.Users.Events;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Authentication.Cookies;
+
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+
 
 namespace Orchard.OpenId.Controllers
 {

@@ -1,17 +1,19 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Reflection;
-using System.Web.Http;
-using System.Web.Mvc;
-using System.Web.Routing;
+
 using System.Web.SessionState;
 using Castle.Core.Internal;
 using Orchard.Environment;
 using Orchard.Environment.Configuration;
 ﻿using Orchard.Environment.Extensions;
 using Orchard.Environment.Extensions.Models;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Mvc.Routes {
     public class RoutePublisher : IRoutePublisher {
@@ -68,7 +70,7 @@ namespace Orchard.Mvc.Routes {
 
             // new routes are added
                 foreach (var routeDescriptor in routesArray) {
-                    // Loading session state information. 
+                    // Loading session state information.
                     var defaultSessionState = SessionStateBehavior.Default;
 
                     ExtensionDescriptor extensionDescriptor = null;
@@ -124,7 +126,7 @@ namespace Orchard.Mvc.Routes {
                                 break;
                             }
                         }
-                        
+
                         _routeCollection.Insert(index, matchedHubRoute);
 
                         // HACK: For inserting names in internal dictionary when inserting route to RouteCollection.

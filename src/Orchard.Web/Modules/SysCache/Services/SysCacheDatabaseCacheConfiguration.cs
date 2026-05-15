@@ -13,7 +13,7 @@ namespace SysCache.Services {
         }
 
         public void Configure(CacheConfigurationProperties cache) {
-            cache.Provider<NHibernate.Caches.SysCache2.SysCacheProvider>();
+            cache.Provider<NHibernate.Caches.CoreMemoryCache.CoreMemoryCacheProvider>();
             cache.UseQueryCache = true;
             cache.RegionsPrefix = _shellSettings.Name;
         }

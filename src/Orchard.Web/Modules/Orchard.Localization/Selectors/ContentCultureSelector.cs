@@ -1,12 +1,14 @@
 using System;
-using System.Web;
-using System.Web.Mvc;
 using Orchard.Alias;
 using Orchard.ContentManagement;
 using Orchard.Environment.Configuration;
 using Orchard.Environment.Extensions;
 using Orchard.Localization.Services;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Selectors {
     [OrchardFeature("Orchard.Localization.CultureSelector")]
@@ -27,7 +29,7 @@ namespace Orchard.Localization.Selectors {
             _shellSettings = shellSettings;
         }
 
-        public CultureSelectorResult GetCulture(HttpContextBase context) {
+        public CultureSelectorResult GetCulture(HttpContext context) {
             if (context == null || AdminFilter.IsApplied(context)) return null;
 
             // Attempt to determine culture by previous route if by POST

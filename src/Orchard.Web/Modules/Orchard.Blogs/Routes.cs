@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
-using System.Web.Routing;
+using System.Collections.Generic;
 using Orchard.Blogs.Routing;
 using Orchard.Mvc.Routes;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Blogs {
     public class Routes : IRouteProvider {

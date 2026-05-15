@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Drivers;
@@ -12,6 +12,8 @@ using Orchard.Security;
 using Orchard.UI.Notify;
 using Orchard.Workflows.Models;
 using Orchard.Workflows.Services;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Roles.Drivers {
     [OrchardFeature("Orchard.Roles.Workflows")]
@@ -84,7 +86,7 @@ namespace Orchard.Roles.Drivers {
         }
 
         protected override DriverResult Editor(ContentPart part, IUpdateModel updater, dynamic shapeHelper) {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             var name = httpContext.Request.Form["submit.Save"];
             if (!string.IsNullOrEmpty(name) && name.StartsWith("usertask-")) {
                 name = name.Substring("usertask-".Length);

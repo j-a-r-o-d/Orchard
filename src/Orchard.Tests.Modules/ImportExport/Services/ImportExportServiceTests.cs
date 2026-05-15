@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Autofac;
 using Moq;
 using NHibernate;
@@ -26,6 +26,8 @@ using Orchard.Tests.Environment.Extensions;
 using Orchard.Tests.Modules.Recipes.Services;
 using Orchard.Tests.Stubs;
 using Orchard.Tests.UI.Navigation;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.ImportExport.Services {
     [TestFixture]

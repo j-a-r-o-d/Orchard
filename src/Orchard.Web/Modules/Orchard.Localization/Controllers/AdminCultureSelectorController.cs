@@ -1,8 +1,9 @@
-using System.Web.Mvc;
 using Orchard.Environment.Extensions;
 using Orchard.Localization.Providers;
 using Orchard.Mvc.Extensions;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Localization.Controllers {
     [OrchardFeature("Orchard.Localization.CultureSelector")]

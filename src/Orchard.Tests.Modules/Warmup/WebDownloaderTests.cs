@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using System.Net;
 using NUnit.Framework;
 using Orchard.Warmup.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Warmup {
     public class WebDownloaderTests {

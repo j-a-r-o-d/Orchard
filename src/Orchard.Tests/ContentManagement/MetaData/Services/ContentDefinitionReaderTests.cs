@@ -1,9 +1,11 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Xml.Linq;
 using NUnit.Framework;
 using Orchard.ContentManagement.MetaData;
 using Orchard.ContentManagement.MetaData.Builders;
 using Orchard.ContentManagement.MetaData.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement.MetaData.Services {
     [TestFixture]

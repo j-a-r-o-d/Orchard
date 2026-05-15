@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
+using System.Collections.Generic;
 using Orchard.Azure.MediaServices.Models;
 using Orchard;
 using Orchard.ContentManagement;
 using Orchard.Localization;
 using Orchard.UI.Admin.Notification;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Azure.MediaServices.Services.Wams {
     public class MissingSettingsBanner : INotificationProvider {

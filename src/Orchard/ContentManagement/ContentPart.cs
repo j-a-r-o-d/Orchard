@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Web.Mvc;
 using Autofac;
 using Orchard.ContentManagement.MetaData.Models;
 using Orchard.ContentManagement.Records;
 using Orchard.ContentManagement.Utilities;
 using Orchard.UI;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.ContentManagement {
     public class ContentPart : DynamicObject, IContent {

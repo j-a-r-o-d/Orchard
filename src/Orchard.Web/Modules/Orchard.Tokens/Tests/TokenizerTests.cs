@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using Autofac;
 using NUnit.Framework;
 using Orchard.Tokens.Implementation;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tokens.Tests {
     [TestFixture]

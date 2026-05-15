@@ -1,7 +1,5 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Autofac.Features.Metadata;
 using Orchard;
 using Orchard.Caching;
@@ -14,6 +12,10 @@ using Orchard.OutputCache.ViewModels;
 using Orchard.Security;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.OutputCache.Controllers {
     [Admin]

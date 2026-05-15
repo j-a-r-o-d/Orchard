@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Aspects;
 using Orchard.ContentManagement.Handlers;
@@ -21,9 +20,11 @@ using Orchard.UI.Navigation;
 using Orchard.UI.Notify;
 using Orchard.Utility;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Navigation.Controllers {
-    [ValidateInput(false)]
+[IgnoreAntiforgeryToken]
     public class AdminController : Controller, IUpdateModel {
         private readonly IContentManager _contentManager;
         private readonly ITransactionManager _transactionManager;

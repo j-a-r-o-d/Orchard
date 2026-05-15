@@ -1,7 +1,8 @@
-﻿using System;
-using System.Web;
+using System;
 using Orchard.Logging;
 using Orchard.Exceptions;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Time {
     /// <summary>
@@ -18,7 +19,7 @@ namespace Orchard.Time {
 
         public ILogger Logger { get; set; }
 
-        public TimeZoneSelectorResult GetTimeZone(HttpContextBase context) {
+        public TimeZoneSelectorResult GetTimeZone(HttpContext context) {
             
             try {
                 var siteTimeZoneId = _workContextAccessor.GetContext().CurrentSite.SiteTimeZone;

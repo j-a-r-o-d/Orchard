@@ -1,9 +1,10 @@
-﻿using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.Core.Common.Models;
 using Orchard.Localization;
 using Orchard.Mvc;
 using Orchard.Themes;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Contents.Controllers {
     [Themed]

@@ -1,6 +1,7 @@
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement.Handlers;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.ContentManagement.Drivers {
     public class ContentItemTemplateResult<TContent> : DriverResult where TContent : class, IContent {

@@ -1,4 +1,4 @@
-﻿@{
+@{
     var requirementsMessage = T.Plural("The password can't be empty", "Passwords are required to be a minimum of {0} characters in length", (int)ViewData["PasswordLength"]).Text;
     var additionalRequirementsMessage = new List<string>();
     if ((bool)ViewData["LowercaseRequirement"]) {

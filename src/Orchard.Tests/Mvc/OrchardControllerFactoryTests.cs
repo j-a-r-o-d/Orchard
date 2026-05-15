@@ -1,14 +1,18 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reflection;
-using System.Web.Mvc;
-using System.Web.Routing;
 using NUnit.Framework;
 using Orchard.Environment.Extensions.Models;
 using Orchard.Mvc;
 using Orchard.Tests.DisplayManagement;
 using Orchard.Tests.Stubs;
 using Autofac;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Mvc {
     [TestFixture]

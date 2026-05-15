@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Web.Mvc;
 using System.Xml.Linq;
 using Orchard.MediaLibrary.Models;
 using Orchard.MediaLibrary.ViewModels;
@@ -12,6 +11,8 @@ using Orchard.ContentManagement;
 using Orchard.MediaLibrary.Services;
 using Orchard.Localization;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaLibrary.Controllers {
     [Admin, Themed(false)]

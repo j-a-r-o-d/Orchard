@@ -2,6 +2,8 @@ using NUnit.Framework;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.Handlers;
 using Orchard.ContentManagement.MetaData.Builders;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement.Handlers {
 

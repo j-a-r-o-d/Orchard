@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,6 +11,8 @@ using Orchard.ContentManagement.MetaData.Models;
 using Orchard.DesignerTools.Services;
 using Orchard.DisplayManagement;
 using Orchard.DisplayManagement.Shapes;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.DesignerTools.Services
 {

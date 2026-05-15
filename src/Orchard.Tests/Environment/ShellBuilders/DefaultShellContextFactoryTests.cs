@@ -1,4 +1,4 @@
-﻿using System.Web;
+using System.Web;
 using Autofac;
 using Moq;
 using NUnit.Framework;
@@ -11,6 +11,8 @@ using Orchard.Environment.ShellBuilders.Models;
 using Orchard.Mvc;
 using Orchard.Tests.Stubs;
 using Orchard.Tests.Utility;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.ShellBuilders {
     [TestFixture]

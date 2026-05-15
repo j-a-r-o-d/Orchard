@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -18,6 +18,8 @@ using Orchard.Tests.Stubs;
 using Orchard.Tests.UI.Navigation;
 using Orchard.Warmup.Models;
 using Orchard.Warmup.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Warmup {
     public class WarmupUpdaterTests {

@@ -95,7 +95,7 @@ namespace Orchard.Environment {
 
                         T value;
                         if (!workValues.Values.TryGetValue(w, out value)) {
-                            value = (T)workValues.ComponentContext.ResolveComponent(valueRegistration, p);
+                            value = (T)workValues.ComponentContext.ResolveComponent(new Autofac.Core.Resolving.Pipeline.ResolveRequest(valueRegistration.Services.First(), valueRegistration, p));
                             workValues.Values[w] = value;
                         }
                         return value;

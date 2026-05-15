@@ -1,6 +1,8 @@
-﻿using System;
+using System;
 using NUnit.Framework;
 using Orchard.Localization.Models;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Localization {
 

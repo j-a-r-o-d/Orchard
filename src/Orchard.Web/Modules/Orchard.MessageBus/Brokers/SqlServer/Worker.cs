@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.SqlClient;
 using System.Linq;
 using System.Threading;
 using System.Web;
@@ -11,6 +10,8 @@ using Orchard.Environment.Extensions;
 using Orchard.Logging;
 using Orchard.MessageBus.Models;
 using Orchard.MessageBus.Services;
+using Microsoft.Data.SqlClient;
+
 
 namespace Orchard.MessageBus.Brokers.SqlServer {
     public interface IWorker : IDependency {

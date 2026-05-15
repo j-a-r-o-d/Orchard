@@ -1,6 +1,5 @@
 using System;
 using System.Web;
-using System.Web.Mvc;
 using Autofac;
 using Orchard.DisplayManagement;
 using Orchard.DisplayManagement.Shapes;
@@ -10,6 +9,8 @@ using Orchard.Mvc.Spooling;
 using Orchard.Security;
 using Orchard.Security.Permissions;
 using Orchard.UI.Resources;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc {
     public class ViewUserControl<TModel> : System.Web.Mvc.ViewUserControl<TModel>,IOrchardViewPage {

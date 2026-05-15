@@ -1,13 +1,85 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Data.Services;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
 using NHibernate.Metadata;
 
 namespace NHibernate.Linq
 {
+	/// <summary>
+	/// Exception thrown by data service operations.
+	/// </summary>
+	public class DataServiceException : Exception
+	{
+		public int StatusCode { get; private set; }
+
+		public DataServiceException(string message) : base(message)
+		{
+			StatusCode = 500;
+		}
+
+		public DataServiceException(string message, Exception innerException) : base(message, innerException)
+		{
+			StatusCode = 500;
+		}
+
+		public DataServiceException(int statusCode, string message) : base(message)
+		{
+			StatusCode = statusCode;
+		}
+	}
+
+	/// <summary>
+	/// Interface for updating resources in a data service.
+	/// </summary>
+	public interface IUpdatable
+	{
+		object CreateResource(string containerName, string fullTypeName);
+		object GetResource(IQueryable query, string fullTypeName);
+		object ResetResource(object resource);
+		void SetValue(object targetResource, string propertyName, object propertyValue);
+		object GetValue(object targetResource, string propertyName);
+		void SetReference(object targetResource, string propertyName, object propertyValue);
+		void AddReferenceToCollection(object targetResource, string propertyName, object resourceToBeAdded);
+		void RemoveReferenceFromCollection(object targetResource, string propertyName, object resourceToBeRemoved);
+		void DeleteResource(object targetResource);
+		void SaveChanges();
+		object ResolveResource(object resource);
+		void ClearChanges();
+	}
+
+	/// <summary>
+	/// Represents a single expand segment.
+	/// </summary>
+	public class ExpandSegment
+	{
+		public string Name { get; private set; }
+		public bool HasFilter { get; private set; }
+
+		public ExpandSegment(string name, bool hasFilter = false)
+		{
+			Name = name;
+			HasFilter = hasFilter;
+		}
+	}
+
+	/// <summary>
+	/// Represents a collection of expand segments.
+	/// </summary>
+	public class ExpandSegmentCollection : Collection<ExpandSegment>
+	{
+	}
+
+	/// <summary>
+	/// Interface for providing expand functionality in a data service.
+	/// </summary>
+	public interface IExpandProvider
+	{
+		IEnumerable ApplyExpansions(IQueryable queryable, ICollection<ExpandSegmentCollection> expandPaths);
+	}
+
 	/// <summary>
 	/// Wraps an <see cref="T:NHibernate.ISession"/> object to provide base functionality
 	/// for custom, database-specific context classes.
@@ -56,8 +128,8 @@ namespace NHibernate.Linq
 
 
 		/// <summary>
-		/// Allows for empty construction but provides an interface for an interface to have the derived 
-		/// classes provide a session object late in the cycle. 
+		/// Allows for empty construction but provides an interface for an interface to have the derived
+		/// classes provide a session object late in the cycle.
 		/// </summary>
 		/// <returns>The Required <see cref="T:NHibernate.ISession"/> object.</returns>
 		protected virtual ISession ProvideSession()
@@ -178,7 +250,7 @@ namespace NHibernate.Linq
 			// So we save them to a local cache.  Only when SaveAll happens will be push them to the Session
 			UpdateCache.Add(newResource);
 
-			// Returns the new resource 
+			// Returns the new resource
 			return newResource;
 		}
 
@@ -243,7 +315,7 @@ namespace NHibernate.Linq
 				throw new DataServiceException("Type not recognized as a valid type for this Context");
 			}
 
-			// If 
+			// If
 			if (metadata.IdentifierPropertyName == propertyName)
 			{
 				return metadata.GetIdentifier(targetResource);
@@ -297,7 +369,7 @@ namespace NHibernate.Linq
 			IUpdatable update = this;
 
 			// Create a new resource of the same type
-			// but only make a local copy as we're only using it to set the default fields
+// but only make a local copy as we're only using it to set the default fields
 			// Get the metadata
 			IClassMetadata metadata = session.SessionFactory.GetClassMetadata(resource.GetType().ToString());
 			object tempCopy = metadata.Instantiate(null);
@@ -321,7 +393,7 @@ namespace NHibernate.Linq
 		object IUpdatable.ResolveResource(object resource)
 		{
 			// Resolve Resource always just returns the resource
-			// since we not using tokens or cookies to the actual objects
+// since we not using tokens or cookies to the actual objects
 			// the resources are always the actual CLR objects
 			return resource;
 		}

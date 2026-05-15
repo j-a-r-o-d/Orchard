@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.Web;
-using System.Web.Mvc;
 using Orchard.Utility.Extensions;
 using Orchard.Environment.Configuration;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.Extensions {
     public static class ControllerExtensions {

@@ -1,8 +1,9 @@
-﻿using Orchard.ContentManagement;
+using Orchard.ContentManagement;
 using Orchard.Data;
 using Orchard.ContentManagement.Handlers;
 using Orchard.Users.Models;
-using System.Web.Routing;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Users.Handlers {
     public class UserPartHandler : ContentHandler {

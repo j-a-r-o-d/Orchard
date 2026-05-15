@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Localization;
 using Orchard.Mvc.Filters;
 using Orchard.Security;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.UI.Admin {
     public class AdminFilter : FilterProvider, IAuthorizationFilter {
@@ -24,7 +27,7 @@ namespace Orchard.UI.Admin {
                 Apply(filterContext.RequestContext);
 
                 if (!_authorizer.Authorize(StandardPermissions.AccessAdminPanel, T("Can't access the admin"))) {
-                    filterContext.Result = new HttpUnauthorizedResult();
+            filterContext.Result = new UnauthorizedResult();
                 }
             }
         }
@@ -38,7 +41,7 @@ namespace Orchard.UI.Admin {
             return IsApplied(context.HttpContext);
         }
 
-        public static bool IsApplied(HttpContextBase context) {
+        public static bool IsApplied(HttpContext context) {
             return context.Items.Contains(typeof(AdminFilter));
         }
 

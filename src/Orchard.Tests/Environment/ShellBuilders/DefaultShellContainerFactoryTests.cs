@@ -1,7 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http.Controllers;
-using System.Web.Mvc;
 using Autofac;
 using Autofac.Core;
 using Autofac.Core.Lifetime;
@@ -17,6 +16,10 @@ using Orchard.Environment.ShellBuilders;
 using Orchard.Environment.Descriptor.Models;
 using Orchard.Environment.ShellBuilders.Models;
 using Orchard.Events;
+using Microsoft.AspNetCore.Mvc;
+
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Environment.ShellBuilders {
     [TestFixture]

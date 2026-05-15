@@ -1,6 +1,8 @@
-﻿using Moq;
+using Moq;
 using NUnit.Framework;
 using Orchard.FileSystems.VirtualPath;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.FileSystems.VirtualPath {
     [TestFixture]

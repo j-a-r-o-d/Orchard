@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using Orchard.DisplayManagement;
 using Orchard.Environment.Extensions;
@@ -7,6 +7,8 @@ using Orchard.Layouts.Framework.Display;
 using Orchard.Layouts.Framework.Drivers;
 using Orchard.Mvc;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Layouts.Drivers {
     [OrchardFeature("Orchard.Layouts.UI")]
@@ -23,7 +25,7 @@ namespace Orchard.Layouts.Drivers {
             if (context.DisplayType == "Design")
                 return;
 
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             if (httpContext == null)
                 return;
 
@@ -33,7 +35,7 @@ namespace Orchard.Layouts.Drivers {
         }
 
         protected override void OnDisplaying(Notifications element, ElementDisplayingContext context) {
-            var httpContext = _httpContextAccessor.Current();
+            HttpContext httpContext = _httpContextAccessor.Current();
             var messageEntries = httpContext.Items[NotifyFilter.TempDataMessages] as IList<NotifyEntry> ?? new List<NotifyEntry>();
             var shapes = messageEntries.Select(x => New.Message(x)).ToList();
 

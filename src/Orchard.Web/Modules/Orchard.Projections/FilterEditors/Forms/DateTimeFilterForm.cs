@@ -1,13 +1,14 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.DisplayManagement;
 using Orchard.Environment;
 using Orchard.Forms.Services;
 using Orchard.Localization;
 using Orchard.UI.Resources;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Projections.FilterEditors.Forms {
     public class DateTimeFilterForm : IFormProvider {

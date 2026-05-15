@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Web.Mvc;
 using Orchard.Data.Migration;
 using Orchard.Environment.Descriptor.Models;
 using Orchard.Environment.Extensions;
@@ -21,6 +20,8 @@ using Orchard.Themes.ViewModels;
 using Orchard.UI.Notify;
 using Orchard.Utility.Extensions;
 using Orchard.Environment.Configuration;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Themes.Controllers {
     [ValidateInput(false)]

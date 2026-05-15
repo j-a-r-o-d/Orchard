@@ -1,8 +1,10 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Xml.Linq;
 using NUnit.Framework;
 using Orchard.ContentManagement;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.ContentManagement {
     [TestFixture]

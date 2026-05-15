@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autofac;
@@ -25,6 +25,8 @@ using Orchard.Projections.Services;
 using Orchard.Tests;
 using Orchard.Tests.Stubs;
 using Orchard.UI.PageClass;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Projections.Tests.Services {
     public class FieldIndexStorageTests : DatabaseEnabledTestsBase {

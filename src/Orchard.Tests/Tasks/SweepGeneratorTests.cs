@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Autofac;
 using Moq;
 using NUnit.Framework;
@@ -7,6 +7,8 @@ using Orchard.Mvc;
 using Orchard.Tasks;
 using Orchard.Tests.Stubs;
 using Orchard.Tests.Utility;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Tasks {
     [TestFixture]

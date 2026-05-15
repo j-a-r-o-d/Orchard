@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.Email.Models;
 using Orchard.Email.Services;
 using Orchard.Localization;
 using Orchard.Logging;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Email.Controllers {
     [Admin]

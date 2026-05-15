@@ -1,9 +1,11 @@
-﻿using System;
+using System;
 using log4net.Util;
 using Moq;
 using Moq.Protected;
 using NUnit.Framework;
 using Orchard.Logging;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Logging {
     [TestFixture]

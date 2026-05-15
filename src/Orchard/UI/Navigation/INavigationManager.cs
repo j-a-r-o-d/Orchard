@@ -1,6 +1,7 @@
 using System.Collections.Generic;
-using System.Web.Routing;
 using Orchard.ContentManagement;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.UI.Navigation {
     public interface INavigationManager : IDependency {

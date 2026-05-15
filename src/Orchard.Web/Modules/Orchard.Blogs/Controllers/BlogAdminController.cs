@@ -1,5 +1,4 @@
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Blogs.Extensions;
 using Orchard.Blogs.Models;
 using Orchard.Blogs.Services;
@@ -13,6 +12,8 @@ using Orchard.UI.Navigation;
 using Orchard.UI.Notify;
 using Orchard.Settings;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Blogs.Controllers {
 

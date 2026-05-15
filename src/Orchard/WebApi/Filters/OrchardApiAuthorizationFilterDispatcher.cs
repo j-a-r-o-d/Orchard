@@ -4,23 +4,24 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Web.Http.Controllers;
-using System.Web.Http.Filters;
+using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace Orchard.WebApi.Filters {
     public class OrchardApiAuthorizationFilterDispatcher : IAuthorizationFilter {
+        private readonly IWorkContextAccessor _workContextAccessor;
+
         public bool AllowMultiple { get; private set; }
-        public async Task<HttpResponseMessage> ExecuteAuthorizationFilterAsync(HttpActionContext actionContext, CancellationToken cancellationToken, Func<Task<HttpResponseMessage>> continuation) {
-            var workContext = actionContext.ControllerContext.GetWorkContext();
+
+        public OrchardApiAuthorizationFilterDispatcher(IWorkContextAccessor workContextAccessor) {
+            _workContextAccessor = workContextAccessor;
+        }
+
+        public void OnAuthorization(AuthorizationFilterContext context) {
+            var workContext = _workContextAccessor.GetContext();
 
             foreach (var actionFilter in workContext.Resolve<IEnumerable<IApiFilterProvider>>().OfType<IAuthorizationFilter>()) {
-                var tempContinuation = continuation;
-                continuation = () => {
-                    return actionFilter.ExecuteAuthorizationFilterAsync(actionContext, cancellationToken, tempContinuation);
-                };
+                actionFilter.OnAuthorization(context);
             }
-
-            return await continuation();
         }
     }
 }

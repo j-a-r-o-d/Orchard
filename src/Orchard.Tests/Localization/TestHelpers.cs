@@ -1,10 +1,11 @@
-﻿using System;
-using System.Web;
+using System;
 using Autofac;
 using Moq;
 using Orchard.Localization.Services;
 using Orchard.Services;
 using Orchard.Tests.Stubs;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Tests.Localization {
 
@@ -77,11 +78,11 @@ namespace Orchard.Tests.Localization {
             _workContext = workContext;
         }
 
-        public WorkContext GetContext(HttpContextBase httpContext) {
+        public WorkContext GetContext(HttpContext httpContext) {
             throw new NotImplementedException();
         }
 
-        public IWorkContextScope CreateWorkContextScope(HttpContextBase httpContext) {
+        public IWorkContextScope CreateWorkContextScope(HttpContext httpContext) {
             throw new NotImplementedException();
         }
 

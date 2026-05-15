@@ -18,12 +18,12 @@ namespace Lucene.Models {
 
         public int GetInt(string name) {
             var field = _doc.GetField(name);
-            return field == null ? 0 : Int32.Parse(field.StringValue);
+            return field == null ? 0 : Int32.Parse(field.GetStringValue());
         }
 
         public double GetDouble(string name) {
             var field = _doc.GetField(name);
-            return field == null ? 0 : double.Parse(field.StringValue);
+            return field == null ? 0 : double.Parse(field.GetStringValue());
         }
 
         public bool GetBoolean(string name) {
@@ -32,12 +32,12 @@ namespace Lucene.Models {
 
         public string GetString(string name) {
             var field = _doc.GetField(name);
-            return field == null ? null : field.StringValue;
+            return field == null ? null : field.GetStringValue();
         }
 
         public DateTime GetDateTime(string name) {
             var field = _doc.GetField(name);
-            return field == null ? DateTime.MinValue : DateTools.StringToDate(field.StringValue);
+            return field == null ? DateTime.MinValue : DateTools.StringToDate(field.GetStringValue());
         }
     }
 }

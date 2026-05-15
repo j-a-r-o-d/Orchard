@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using System.Web.Routing;
 using Autofac;
 using Moq;
 using NUnit.Framework;
@@ -35,10 +34,15 @@ using Orchard.Tasks.Scheduling;
 using Orchard.Tests.DisplayManagement;
 using Orchard.Tests.DisplayManagement.Descriptors;
 using Orchard.Tests.Modules;
-using System.Web.Mvc;
 using Orchard.Tests.Stubs;
 using Orchard.Themes;
 using Orchard.UI.PageClass;
+using Microsoft.AspNetCore.Routing;
+
+using NUnit.Framework.Legacy;
+
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Core.Tests.Common.Providers {
     [TestFixture]

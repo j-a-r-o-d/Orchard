@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Linq;
-using System.ServiceModel;
-using System.ServiceModel.Activation;
+using CoreWCF;
 using Autofac;
 using Autofac.Core;
 using Orchard.Environment;

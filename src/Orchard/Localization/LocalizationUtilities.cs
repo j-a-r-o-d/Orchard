@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
+using System.Collections.Generic;
 using Autofac;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Localization {
     public class LocalizationUtilities {

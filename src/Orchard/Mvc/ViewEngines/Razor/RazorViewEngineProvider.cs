@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.DisplayManagement.Descriptors.ShapeTemplateStrategy;
 using Orchard.Logging;
 using Orchard.Mvc.ViewEngines.ThemeAwareness;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Mvc.ViewEngines.Razor {
     public class RazorViewEngineProvider : IViewEngineProvider, IShapeTemplateViewEngine {

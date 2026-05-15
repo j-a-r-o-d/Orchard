@@ -1,9 +1,10 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
 using Orchard.DisplayManagement.Shapes;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.DisplayManagement.Implementation {
 

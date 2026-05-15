@@ -1,4 +1,4 @@
-﻿@using Orchard.Layouts.Framework.Elements
+@using Orchard.Layouts.Framework.Elements
 @using Orchard.Utility.Extensions
 @{
     var categories = ((IEnumerable<CategoryDescriptor>)Model.Categories).Where(x => x.Elements.Any()).ToArray();

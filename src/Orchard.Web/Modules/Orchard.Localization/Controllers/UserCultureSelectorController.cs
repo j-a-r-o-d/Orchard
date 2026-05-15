@@ -1,11 +1,12 @@
 using System;
-using System.Web.Mvc;
 using Orchard.Autoroute.Models;
 using Orchard.CulturePicker.Services;
 using Orchard.Environment.Extensions;
 using Orchard.Localization.Providers;
 using Orchard.Localization.Services;
 using Orchard.Mvc.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Localization.Controllers {
     [OrchardFeature("Orchard.Localization.CultureSelector")]

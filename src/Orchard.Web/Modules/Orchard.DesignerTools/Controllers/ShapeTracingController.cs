@@ -1,5 +1,4 @@
-﻿using System.IO;
-using System.Web.Mvc;
+using System.IO;
 using Orchard.FileSystems.WebSite;
 using Orchard.Localization;
 using Orchard.Security;
@@ -7,6 +6,8 @@ using Orchard.Mvc.Extensions;
 using Orchard.Themes;
 using Orchard.ContentManagement;
 using Orchard.DesignerTools.Models;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.DesignerTools.Controllers {
     [Themed]

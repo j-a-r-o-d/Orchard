@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
 using System.Linq;
 using System.Security.Permissions;
 using System.Threading.Tasks;
@@ -13,6 +12,8 @@ using Orchard.Logging;
 using Orchard.MessageBus.Models;
 using Orchard.MessageBus.Services;
 using Orchard.Services;
+using Microsoft.Data.SqlClient;
+
 
 namespace Orchard.MessageBus.Brokers.SqlServer {
     /// <summary>

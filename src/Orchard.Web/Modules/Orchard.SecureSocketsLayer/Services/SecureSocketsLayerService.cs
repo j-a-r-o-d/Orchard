@@ -1,13 +1,17 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Caching;
 using Orchard.ContentManagement;
 using Orchard.SecureSocketsLayer.Models;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.SecureSocketsLayer.Services {
     public class SecureSocketsLayerService : ISecureSocketsLayerService {
@@ -150,7 +154,7 @@ namespace Orchard.SecureSocketsLayer.Services {
             string controllerName,
             RouteValueDictionary routeValues) {
             
-            var httpContext = _workContextAccessor.GetContext().HttpContext;
+            HttpContext httpContext = _workContextAccessor.GetContext().HttpContext;
             var routeData = new RouteData();
             foreach (var routeValue in routeValues) {
                 routeData.Values[routeValue.Key] = routeValue.Value;

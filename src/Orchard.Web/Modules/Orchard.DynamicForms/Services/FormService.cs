@@ -5,7 +5,6 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -26,6 +25,8 @@ using Orchard.Layouts.Services;
 using Orchard.Localization.Services;
 using Orchard.Services;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.DynamicForms.Services {
     public class FormService : IFormService {
@@ -231,8 +232,6 @@ namespace Orchard.DynamicForms.Services {
                     }
                 }
             }
-
-            workbookpart.Workbook.Save();
 
             // Close the document.
             spreadsheetDocument.Dispose();

@@ -1,9 +1,11 @@
-﻿using System.IO;
+using System.IO;
 using Autofac;
 using Moq;
 using NUnit.Framework;
 using Orchard.Packaging.Services;
 using Orchard.UI.Notify;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Packaging.Services {
     [TestFixture]

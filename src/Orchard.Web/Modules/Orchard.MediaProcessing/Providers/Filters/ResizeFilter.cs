@@ -1,13 +1,15 @@
 ﻿using System;
-using System.Drawing;
 using System.IO;
-using System.Web.Mvc;
-using ImageResizer;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Processing;
+using SixLabors.ImageSharp.Formats.Jpeg;
 using Orchard.DisplayManagement;
 using Orchard.Forms.Services;
 using Orchard.Localization;
 using Orchard.MediaProcessing.Descriptors.Filter;
 using Orchard.MediaProcessing.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.MediaProcessing.Providers.Filters {
     public class ResizeFilter : IImageFilterProvider {
@@ -34,55 +36,84 @@ namespace Orchard.MediaProcessing.Providers.Filters {
             string padcolor = context.State.PadColor;
             string scale = context.State.Scale;
 
-            var settings = new ResizeSettings {
-                Mode = FitMode.Max,
-                Height = height,
-                Width = witdh
-            };
-
-            switch (mode) {
-                case "max": settings.Mode = FitMode.Max; break;
-                case "pad": 
-                    settings.Mode = FitMode.Pad; 
-                    settings.Scale = ScaleMode.Both; 
-                    break;
-                case "crop": settings.Mode = FitMode.Crop; break;
-                case "stretch": settings.Mode = FitMode.Stretch; break;
-            }
-
-            switch (alignment) {
-                case "topleft": settings.Anchor = ContentAlignment.TopLeft; break;
-                case "topcenter": settings.Anchor = ContentAlignment.TopCenter; break;
-                case "topright": settings.Anchor = ContentAlignment.TopRight; break;
-                case "middleleft": settings.Anchor = ContentAlignment.MiddleLeft; break;
-                case "middlecenter": settings.Anchor = ContentAlignment.MiddleCenter; break;
-                case "middleright": settings.Anchor = ContentAlignment.MiddleRight; break;
-                case "bottomleft": settings.Anchor = ContentAlignment.BottomLeft; break;
-                case "bottomcenter": settings.Anchor = ContentAlignment.BottomCenter; break;
-                case "bottomright": settings.Anchor = ContentAlignment.BottomRight; break;
-            }
-
-            if (!String.IsNullOrWhiteSpace(padcolor)) {
-                if (padcolor.StartsWith("#")) {
-                    settings.BackgroundColor = ColorTranslator.FromHtml(padcolor);
-                }
-                else {
-                    settings.BackgroundColor = Color.FromName(padcolor);
-                }
-            }
-
-            switch (scale) {
-                case "downscaleOnly": settings.Scale = ScaleMode.DownscaleOnly; break;
-                case "upscaleOnly": settings.Scale = ScaleMode.UpscaleOnly; break;
-                case "both": settings.Scale = ScaleMode.Both; break;
-                case "upscaleCanvas": settings.Scale = ScaleMode.UpscaleCanvas; break;
-            }
-
             var result = new MemoryStream();
             if (context.Media.CanSeek) {
                 context.Media.Seek(0, SeekOrigin.Begin);
             }
-            ImageBuilder.Current.Build(context.Media, result, settings, true);
+
+            using (var image = Image.Load(context.Media)) {
+                var resizeOptions = new ResizeOptions {
+                    Size = new Size(witdh, height)
+                };
+
+                // Determine whether scaling should be applied
+                bool allowUpscale = true;
+                bool allowDownscale = true;
+                switch (scale) {
+                    case "downscaleOnly":
+                        allowUpscale = false;
+                        break;
+                    case "upscaleOnly":
+                        allowDownscale = false;
+                        break;
+                    case "upscaleCanvas":
+                        // Canvas upscale is treated as pad with upscale allowed
+                        allowUpscale = true;
+                        allowDownscale = false;
+                        break;
+                    // "both" and default: allow both
+                }
+
+                switch (mode) {
+                    case "max":
+                        resizeOptions.Mode = ResizeMode.Max;
+                        break;
+                    case "pad":
+                        resizeOptions.Mode = ResizeMode.Pad;
+                        break;
+                    case "crop":
+                        resizeOptions.Mode = ResizeMode.Crop;
+                        break;
+                    case "stretch":
+                        resizeOptions.Mode = ResizeMode.Stretch;
+                        break;
+                    default:
+                        resizeOptions.Mode = ResizeMode.Max;
+                        break;
+                }
+
+                // Apply anchor/alignment for crop and pad modes
+                switch (alignment) {
+                    case "topleft":      resizeOptions.Position = AnchorPositionMode.TopLeft;      break;
+                    case "topcenter":    resizeOptions.Position = AnchorPositionMode.Top;           break;
+                    case "topright":     resizeOptions.Position = AnchorPositionMode.TopRight;      break;
+                    case "middleleft":   resizeOptions.Position = AnchorPositionMode.Left;          break;
+                    case "middlecenter": resizeOptions.Position = AnchorPositionMode.Center;        break;
+                    case "middleright":  resizeOptions.Position = AnchorPositionMode.Right;         break;
+                    case "bottomleft":   resizeOptions.Position = AnchorPositionMode.BottomLeft;    break;
+                    case "bottomcenter": resizeOptions.Position = AnchorPositionMode.Bottom;        break;
+                    case "bottomright":  resizeOptions.Position = AnchorPositionMode.BottomRight;   break;
+                }
+
+                image.Mutate(x => {
+                    x.Resize(resizeOptions);
+
+                    // Apply background color for pad mode
+                    if (mode == "pad" && !String.IsNullOrWhiteSpace(padcolor)) {
+                        Color bgColor;
+                        if (Color.TryParseHex(padcolor.TrimStart('#'), out bgColor)) {
+                            x.BackgroundColor(bgColor);
+                        }
+                        else if (Color.TryParse(padcolor, out bgColor)) {
+                            x.BackgroundColor(bgColor);
+                        }
+                    }
+                });
+
+                // Encode using the same format as the source
+                image.Save(result, image.Metadata.DecodedImageFormat ?? new JpegFormat());
+            }
+
             context.Media = result;
         }
 

@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.Data;
 using Orchard.DisplayManagement;
 using Orchard.Forms.Services;
@@ -12,6 +11,8 @@ using Orchard.Projections.Services;
 using Orchard.Projections.ViewModels;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Projections.Controllers {
     [ValidateInput(false), Admin]

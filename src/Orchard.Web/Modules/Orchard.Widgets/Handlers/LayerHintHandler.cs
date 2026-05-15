@@ -1,11 +1,13 @@
-﻿using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Environment.Extensions;
 using Orchard.Localization;
 using Orchard.UI.Notify;
 using Orchard.Events;
 using Orchard.ContentManagement;
 using System;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Widgets.Handlers {
 

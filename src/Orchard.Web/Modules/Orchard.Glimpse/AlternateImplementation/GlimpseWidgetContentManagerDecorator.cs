@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Web.Mvc;
+using System.Collections.Generic;
 using System.Xml.Linq;
 using Orchard.ContentManagement;
 using Orchard.ContentManagement.MetaData.Models;
@@ -9,6 +8,8 @@ using Orchard.Glimpse.Tabs.Widgets;
 using Orchard.Indexing;
 using Orchard.Mvc.Html;
 using Orchard.Widgets.Models;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Glimpse.AlternateImplementation {
     [OrchardFeature(FeatureNames.Widgets)]

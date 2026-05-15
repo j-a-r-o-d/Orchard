@@ -1,5 +1,4 @@
-﻿using System;
-using System.Web.Mvc;
+using System;
 using System.Xml.Linq;
 using Orchard.Mvc.Extensions;
 using Orchard.Taxonomies.Models;
@@ -9,6 +8,8 @@ using Orchard.Core.Feeds;
 using Orchard.Core.Feeds.Models;
 using Orchard.Core.Feeds.StandardBuilders;
 using Orchard.Utility.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Taxonomies.StandardQueries {
     public class TermFeedQuery : IFeedQueryProvider, IFeedQuery {

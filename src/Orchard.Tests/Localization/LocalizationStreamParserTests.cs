@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Text;
 using NUnit.Framework;
 using Orchard.Localization.Services;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Localization {
 

@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Web.Mvc;
 using Orchard.Azure.MediaServices.Helpers;
 using Orchard.Azure.MediaServices.Infrastructure.Assets;
 using Orchard.Azure.MediaServices.Models.Assets;
@@ -19,6 +18,8 @@ using Orchard.Security;
 using Orchard.UI.Admin;
 using Orchard.UI.Notify;
 using System.Net;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Azure.MediaServices.Controllers {
 

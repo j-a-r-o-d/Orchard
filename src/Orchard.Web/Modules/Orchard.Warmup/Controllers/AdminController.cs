@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Web.Mvc;
 using Orchard.ContentManagement;
 using Orchard.Localization;
 using Orchard.Mvc;
@@ -10,6 +9,8 @@ using Orchard.Warmup.Models;
 using Orchard.UI.Notify;
 using Orchard.Warmup.Services;
 using Orchard.Warmup.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Warmup.Controllers {
     [ValidateInput(false)]

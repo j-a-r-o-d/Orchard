@@ -1,7 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
-using System.Web.Routing;
 using Orchard.Data.Migration;
 using Orchard.Environment;
 using Orchard.Environment.Extensions;
@@ -9,6 +7,10 @@ using Orchard.Localization;
 using Orchard.Modules.Extensions;
 using Orchard.UI.Admin.Notification;
 using Orchard.UI.Notify;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Modules.Data.Migration {
     /// <summary>

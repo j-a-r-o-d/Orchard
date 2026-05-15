@@ -1,16 +1,16 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web.Hosting;
-using System.Web.Http.Controllers;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Hosting;
+
 using Autofac;
 using Autofac.Builder;
 using Autofac.Configuration;
 using Autofac.Core;
 using Autofac.Features.Indexed;
+using Microsoft.Extensions.Configuration;
 using Orchard.Environment.AutofacUtil;
 using Orchard.Environment.AutofacUtil.DynamicProxy2;
 using Orchard.Environment.Configuration;
@@ -18,6 +18,8 @@ using Orchard.Environment.ShellBuilders.Models;
 using Orchard.Events;
 using Orchard.Localization;
 using Orchard.Logging;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Orchard.Environment.ShellBuilders {
 
@@ -72,7 +74,7 @@ namespace Orchard.Environment.ShellBuilders {
                     foreach (var item in blueprint.Dependencies.Where(t => typeof(IModule).IsAssignableFrom(t.Type))) {
                         builder.RegisterModule(moduleIndex[item.Type]);
                     }
-                    
+
                     var itemsToBeRegistered = new ConcurrentQueue<ItemToBeRegistered>();
                     var decorators = new ConcurrentQueue<DecoratorRegistration>();
 
@@ -92,7 +94,7 @@ namespace Orchard.Environment.ShellBuilders {
 
                             continue;
                         }
-                        
+
                         if (isDecorator) {
                             // If this service is a decorator, we need to determine which types it decorates
                             foreach (var itemToBeRegistered in itemsToBeRegistered) {
@@ -106,11 +108,11 @@ namespace Orchard.Environment.ShellBuilders {
                                         if (!itemToBeRegistered.DecoratedTypes.Contains(interfaceType)) {
                                             itemToBeRegistered.DecoratedTypes.Add(interfaceType);
                                         }
-                                    } 
+                                    }
                                 }
                             }
                         }
-                        
+
                         itemsToBeRegistered.Enqueue(new ItemToBeRegistered {Item = item, InterfaceTypes = GetInterfacesFromBlueprint(item), DecoratingTypes = decoratingTypes, IsEventHandler = isEventHandler});
                     }
 
@@ -127,7 +129,7 @@ namespace Orchard.Environment.ShellBuilders {
                         foreach (var interfaceType in itemToBeRegistered.InterfaceTypes) {
 
                             registration = SetRegistrationScope(interfaceType, registration);
-                            
+
                             var itemIsDecorator = itemToBeRegistered.IsDecorator(interfaceType);
                             var itemIsDecorated = itemToBeRegistered.IsDecorated(interfaceType);
 
@@ -234,17 +236,46 @@ namespace Orchard.Environment.ShellBuilders {
                     // Register code-only registrations specific to a shell
                     _shellContainerRegistrations.Registrations(builder);
 
-                    var optionalShellByNameConfig = HostingEnvironment.MapPath("~/Config/Sites." + settings.Name + ".config");
+                    var webRootPath = AppDomain.CurrentDomain.BaseDirectory;
+                    var optionalShellByNameConfig = Path.Combine(webRootPath, "Config", "Sites." + settings.Name + ".config");
                     if (File.Exists(optionalShellByNameConfig)) {
-                        builder.RegisterModule(new ConfigurationSettingsReader(ConfigurationSettingsReaderConstants.DefaultSectionName, optionalShellByNameConfig));
+                        var shellByNameConfig = new ConfigurationBuilder()
+                            .AddXmlFile(optionalShellByNameConfig)
+                            .Build();
+                        builder.RegisterModule(new ConfigurationModule(shellByNameConfig));
                     }
                     else {
-                        var optionalShellConfig = HostingEnvironment.MapPath("~/Config/Sites.config");
-                        if (File.Exists(optionalShellConfig))
-                            builder.RegisterModule(new ConfigurationSettingsReader(ConfigurationSettingsReaderConstants.DefaultSectionName, optionalShellConfig));
+                        var optionalShellConfig = Path.Combine(webRootPath, "Config", "Sites.config");
+                        if (File.Exists(optionalShellConfig)) {
+                            var shellConfig = new ConfigurationBuilder()
+                                .AddXmlFile(optionalShellConfig)
+                                .Build();
+                            builder.RegisterModule(new ConfigurationModule(shellConfig));
+                        }
                     }
 
-                    var optionalComponentsConfig = HostingEnvironment.MapPath("~/Config/HostComponents.config");
+                    var optionalComponentsConfig = Path.Combine(webRootPath, "Config", "HostComponents.config");
+                    if (File.Exists(optionalComponentsConfig))
+                        builder.RegisterModule(new HostComponentsConfigModule(optionalComponentsConfig));
+                    var webRootPath = AppDomain.CurrentDomain.BaseDirectory;
+                    var optionalShellByNameConfig = Path.Combine(webRootPath, "Config", "Sites." + settings.Name + ".config");
+                    if (File.Exists(optionalShellByNameConfig)) {
+                        var shellByNameConfig = new ConfigurationBuilder()
+                            .AddXmlFile(optionalShellByNameConfig)
+                            .Build();
+                        builder.RegisterModule(new ConfigurationModule(shellByNameConfig));
+                    }
+                    else {
+                        var optionalShellConfig = Path.Combine(webRootPath, "Config", "Sites.config");
+                        if (File.Exists(optionalShellConfig)) {
+                            var shellConfig = new ConfigurationBuilder()
+                                .AddXmlFile(optionalShellConfig)
+                                .Build();
+                            builder.RegisterModule(new ConfigurationModule(shellConfig));
+                        }
+                    }
+
+                    var optionalComponentsConfig = Path.Combine(webRootPath, "Config", "HostComponents.config");
                     if (File.Exists(optionalComponentsConfig))
                         builder.RegisterModule(new HostComponentsConfigModule(optionalComponentsConfig));
                 });
@@ -285,7 +316,7 @@ namespace Orchard.Environment.ShellBuilders {
                 concreteRegistrationNames[interfaceType] = new ConcurrentBag<NamedRegistration> {new NamedRegistration(registrationName, implementationType)};
             }
         }
-        
+
         private class ItemToBeRegistered {
             public DependencyBlueprint Item { get; set; }
             public IEnumerable<Type> InterfaceTypes { get; set; }

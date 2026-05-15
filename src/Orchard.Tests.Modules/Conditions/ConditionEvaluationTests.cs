@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using Autofac;
 using NUnit.Framework;
 using Orchard.Caching;
 using Orchard.Conditions.Services;
 using Orchard.Scripting;
 using Orchard.Tests.Stubs;
+using NUnit.Framework.Legacy;
+
 
 namespace Orchard.Tests.Modules.Conditions {
     [TestFixture]

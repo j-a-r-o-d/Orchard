@@ -1,13 +1,14 @@
 using System.Globalization;
-using System.Web;
 using Orchard.Environment.Extensions;
 using Orchard.Localization.Services;
 using Orchard.UI.Admin;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Localization.Selectors {
     [OrchardFeature("Orchard.Localization.CultureSelector")]
     public class RouteCultureSelector : ICultureSelector {
-        public CultureSelectorResult GetCulture(HttpContextBase context) {
+        public CultureSelectorResult GetCulture(HttpContext context) {
             if (context == null || AdminFilter.IsApplied(context)) return null;
 
             // Attempt to determine culture by route.

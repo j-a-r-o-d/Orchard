@@ -1,11 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Routing;
 using Orchard.Alias;
 using Orchard.Alias.Implementation.Holder;
 using Orchard.Autoroute.Models;
 using Orchard.ContentManagement;
+using Microsoft.AspNetCore.Routing;
+
 
 namespace Orchard.Autoroute.Services {
     public class HomeAliasService : IHomeAliasService {

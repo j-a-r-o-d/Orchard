@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Configuration;
 using Orchard.Environment.Configuration;
@@ -32,7 +32,7 @@ namespace Orchard.Redis.Configuration {
                 return null;
             }
 
-            return connectionStringSettings.ConnectionString;
+            return connectionStringSettings;
         }
 
         public ConnectionMultiplexer GetConnection(string connectionString) {

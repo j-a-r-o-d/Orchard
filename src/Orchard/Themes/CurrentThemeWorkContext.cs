@@ -1,15 +1,17 @@
-﻿using System;
+using System;
 using Orchard.Mvc;
 using Orchard.Mvc.Extensions;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Orchard.Themes
 {
     public class CurrentThemeWorkContext : IWorkContextStateProvider
     {
         private readonly IThemeManager _themeManager;
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly Microsoft.AspNetCore.Http.IHttpContextAccessor _httpContextAccessor;
 
-        public CurrentThemeWorkContext(IThemeManager themeManager, IHttpContextAccessor httpContextAccessor)
+        public CurrentThemeWorkContext(IThemeManager themeManager, Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor)
         {
             _themeManager = themeManager;
             _httpContextAccessor = httpContextAccessor;
@@ -18,7 +20,7 @@ namespace Orchard.Themes
         public Func<WorkContext, T> Get<T>(string name)
         {
             if (name == "CurrentTheme") {
-                var context = _httpContextAccessor.Current();
+                HttpContext context = _httpContextAccessor.HttpContext;
                 var currentTheme = context != null && context.Request != null
                     ? _themeManager.GetRequestTheme(context.Request.RequestContext)
                     : null;
